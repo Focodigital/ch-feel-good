@@ -1,7 +1,19 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { Play, Volume2 } from 'lucide-react';
 
 export default function VideoHeroSection() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const iframeRef = useRef(null);
+
+  const handlePlay = () => {
+    setIsPlaying(true);
+    // Recarrega o iframe com autoplay e som
+    if (iframeRef.current) {
+      iframeRef.current.src = "https://www.youtube.com/embed/eAZknIjJ5oI?autoplay=1&controls=1&modestbranding=1&rel=0";
+    }
+  };
+
   return (
     <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#2D8B5E] via-[#1B5E3B] to-[#0F3A24] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
@@ -34,14 +46,29 @@ export default function VideoHeroSection() {
                 }}
               >
                 <iframe
+                  ref={iframeRef}
                   width="100%"
                   height="100%"
-                  src="https://www.youtube.com/embed/eAZknIjJ5oI?autoplay=1&mute=1&controls=1&modestbranding=1&rel=0"
+                  src="https://www.youtube.com/embed/eAZknIjJ5oI?controls=1&modestbranding=1&rel=0"
                   title="Feel Good Video"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full"
                 />
+                
+                {/* Play Button Overlay */}
+                {!isPlaying && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm cursor-pointer group"
+                    onClick={handlePlay}>
+                    <div className="bg-white/90 rounded-full p-6 md:p-8 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-2xl">
+                      <Play className="w-8 h-8 md:w-12 md:h-12 text-[#1B5E3B] fill-[#1B5E3B]" />
+                    </div>
+                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 text-white text-sm bg-black/50 px-4 py-2 rounded-full">
+                      <Volume2 className="w-4 h-4" />
+                      <span>Clique para reproduzir com som</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

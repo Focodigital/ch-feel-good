@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight, Clock } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 
 export default function BlogSection({ posts }) {
   const featuredPosts = posts.filter(p => p.is_featured).slice(0, 3);
@@ -60,7 +59,7 @@ export default function BlogSection({ posts }) {
                   <div className="p-6 flex flex-col flex-1">
                     <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                       {post.published_date && (
-                        <span>{format(new Date(post.published_date), 'dd MMM yyyy', { locale: ptBR })}</span>
+                        <span>{format(new Date(post.published_date), 'dd MMM yyyy')}</span>
                       )}
                       {post.reading_time && (
                         <span className="flex items-center gap-1">

@@ -6,7 +6,6 @@ import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Clock, Calendar, ArrowLeft, Tag } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import ReactMarkdown from 'react-markdown';
 import FooterSection from '@/components/home/FooterSection';
 
@@ -84,7 +83,7 @@ export default function BlogPost() {
               {post.published_date && (
                 <div className="flex items-center gap-2">
                   <Calendar className="w-5 h-5" />
-                  <span>{format(new Date(post.published_date), 'dd MMMM yyyy', { locale: ptBR })}</span>
+                  <span>{format(new Date(post.published_date), 'dd MMMM yyyy')}</span>
                 </div>
               )}
               {post.reading_time && (

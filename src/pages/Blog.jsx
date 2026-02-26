@@ -6,7 +6,6 @@ import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import { Input } from '@/components/ui/input';
 import FooterSection from '@/components/home/FooterSection';
 
@@ -121,7 +120,7 @@ export default function Blog() {
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                         {post.published_date && (
-                          <span>{format(new Date(post.published_date), 'dd MMM yyyy', { locale: ptBR })}</span>
+                          <span>{format(new Date(post.published_date), 'dd MMM yyyy')}</span>
                         )}
                         {post.reading_time && (
                           <span className="flex items-center gap-1">

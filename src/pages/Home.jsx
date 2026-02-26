@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import useSiteContent from '../components/home/useSiteContent';
 import HeroSection from '../components/home/HeroSection';
+import VideoHeroSection from '../components/home/VideoHeroSection';
 import AboutSection from '../components/home/AboutSection';
 import ProductsSection from '../components/home/ProductsSection';
 import ManifestoSection from '../components/home/ManifestoSection';
@@ -29,6 +30,7 @@ export default function Home() {
   return (
     <div>
       <HeroSection get={get} />
+      <VideoHeroSection />
       <AboutSection get={get} />
       <ProductsSection get={get} products={products} />
       <ManifestoSection get={get} />

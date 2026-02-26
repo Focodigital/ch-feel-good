@@ -1,0 +1,39 @@
+import React from 'react';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+
+import useSiteContent from '../components/home/useSiteContent';
+import HeroSection from '../components/home/HeroSection';
+import AboutSection from '../components/home/AboutSection';
+import ProductsSection from '../components/home/ProductsSection';
+import ManifestoSection from '../components/home/ManifestoSection';
+import StoreLogosSection from '../components/home/StoreLogosSection';
+import FooterSection from '../components/home/FooterSection';
+
+export default function Home() {
+  const { get, loading: contentLoading } = useSiteContent();
+
+  const { data: products = [] } = useQuery({
+    queryKey: ['products'],
+    queryFn: () => base44.entities.Product.list(),
+  });
+
+  if (contentLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#1B5E3B]">
+        <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <HeroSection get={get} />
+      <AboutSection get={get} />
+      <ProductsSection get={get} products={products} />
+      <ManifestoSection get={get} />
+      <StoreLogosSection />
+      <FooterSection get={get} products={products} />
+    </div>
+  );
+}

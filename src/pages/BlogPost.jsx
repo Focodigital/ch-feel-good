@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Clock, Calendar, ArrowLeft, Tag } from 'lucide-react';
-import { format } from 'date-fns';
 import ReactMarkdown from 'react-markdown';
 import FooterSection from '@/components/home/FooterSection';
 

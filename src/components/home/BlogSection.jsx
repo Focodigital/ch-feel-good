@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight, Clock } from 'lucide-react';
-import { format } from 'date-fns';
 
 export default function BlogSection({ posts }) {
   const featuredPosts = posts.filter(p => p.is_featured).slice(0, 3);

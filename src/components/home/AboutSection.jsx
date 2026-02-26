@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export default function AboutSection({ get }) {
   return (
     <section id="sobre" className="py-24 md:py-32 bg-white">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -23,7 +23,7 @@ export default function AboutSection({ get }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-10 text-gray-600 text-lg md:text-xl leading-relaxed text-center max-w-3xl mx-auto"
+          className="mt-10 text-gray-600 text-lg md:text-xl leading-relaxed text-center max-w-5xl mx-auto"
         >
           {get('about_text')}
         </motion.p>
@@ -38,7 +38,7 @@ export default function AboutSection({ get }) {
           <img
             src={get('products_image')}
             alt="Produtos Feel Good"
-            className="w-full max-w-3xl"
+            className="w-full max-w-4xl"
           />
         </motion.div>
       </div>

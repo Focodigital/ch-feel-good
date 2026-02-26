@@ -26,11 +26,13 @@ export default function VideoHeroSection() {
             className="relative flex-shrink-0"
           >
             <div className="relative w-[280px] md:w-[400px] lg:w-[500px] aspect-[4/3]">
-              {/* Organic shape mask */}
-              <div className="absolute inset-0 overflow-hidden" style={{
-                clipPath: "path('M 50 0 C 80 0, 100 20, 100 50 C 100 80, 80 100, 50 100 C 20 100, 0 80, 0 50 C 0 20, 20 0, 50 0 Z')",
-                borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
-              }}>
+              {/* Organic shape container */}
+              <div 
+                className="absolute inset-0 overflow-hidden bg-white/10 backdrop-blur-sm shadow-2xl"
+                style={{
+                  borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
+                }}
+              >
                 <iframe
                   width="100%"
                   height="100%"
@@ -38,14 +40,9 @@ export default function VideoHeroSection() {
                   title="Feel Good Video"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{ transform: 'scale(1.2)' }}
+                  className="w-full h-full"
                 />
               </div>
-              {/* Shadow effect */}
-              <div className="absolute inset-0 shadow-2xl pointer-events-none" style={{
-                borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
-              }} />
             </div>
           </motion.div>
 

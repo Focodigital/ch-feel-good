@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Menu, X, Facebook, Instagram, Phone, Settings } from 'lucide-react';
@@ -7,8 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_ITEMS = [
   { label: 'Home', page: 'Home', anchor: '' },
-  { label: 'Sobre', page: 'Home', anchor: '#sobre' },
-  { label: 'Produtos', page: 'Home', anchor: '#produtos' },
+  { label: 'Sobre', page: 'Home', anchor: 'sobre' },
+  { label: 'Produtos', page: 'Home', anchor: 'produtos' },
   { label: 'Blog', page: 'Blog', anchor: '' },
   { label: 'Onde Encontrar', page: 'FindStore', anchor: '' },
 ];
@@ -18,6 +18,8 @@ export default function Layout({ children, currentPageName }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [logoUrl, setLogoUrl] = useState('https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png');
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const isHome = currentPageName === 'Home';
   const isAdmin_ = currentPageName === 'Admin';
@@ -45,6 +47,35 @@ export default function Layout({ children, currentPageName }) {
     loadLogo();
   }, []);
 
+  useEffect(() => {
+    const hash = location.hash.replace('#', '');
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  }, [location]);
+
+  const handleNavClick = (e, item) => {
+    e.preventDefault();
+    if (item.anchor) {
+      if (currentPageName === 'Home') {
+        const element = document.getElementById(item.anchor);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        navigate(createPageUrl('Home') + '#' + item.anchor);
+      }
+    } else {
+      navigate(createPageUrl(item.page));
+    }
+    setMobileOpen(false);
+  };
+
   if (isAdmin_) return <>{children}</>;
 
   const navBg = scrolled || !isHome
@@ -70,13 +101,14 @@ export default function Layout({ children, currentPageName }) {
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_ITEMS.map(item => (
-              <Link
+              <a
                 key={item.label}
-                to={createPageUrl(item.page) + item.anchor}
-                className={`text-sm font-medium tracking-wide hover:opacity-70 transition-opacity ${textColor}`}
+                href={item.anchor ? `#${item.anchor}` : createPageUrl(item.page)}
+                onClick={(e) => handleNavClick(e, item)}
+                className={`text-sm font-medium tracking-wide hover:opacity-70 transition-opacity cursor-pointer ${textColor}`}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
 
             <div className="flex items-center gap-3 ml-4">
@@ -94,11 +126,20 @@ export default function Layout({ children, currentPageName }) {
               </a>
             </div>
 
-            <a href="#feel-the-moment">
-              <button className="ml-2 px-6 py-2.5 bg-[#1B5E3B] text-white rounded-full text-sm font-medium hover:bg-[#0F3A24] transition-colors shadow-lg">
-                Feel the Moment
-              </button>
-            </a>
+            <button 
+              onClick={(e) => {
+                e.preventDefault();
+                if (currentPageName === 'Home') {
+                  const element = document.getElementById('feel-the-moment');
+                  if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                  navigate(createPageUrl('Home') + '#feel-the-moment');
+                }
+              }}
+              className="ml-2 px-6 py-2.5 bg-[#1B5E3B] text-white rounded-full text-sm font-medium hover:bg-[#0F3A24] transition-colors shadow-lg cursor-pointer"
+            >
+              Feel the Moment
+            </button>
 
             {isAdmin && (
               <Link to={createPageUrl('Admin')}
@@ -128,14 +169,14 @@ export default function Layout({ children, currentPageName }) {
             >
               <div className="px-6 py-6 space-y-4">
                 {NAV_ITEMS.map(item => (
-                  <Link
+                  <a
                     key={item.label}
-                    to={createPageUrl(item.page) + item.anchor}
-                    onClick={() => setMobileOpen(false)}
-                    className="block text-[#1B5E3B] font-medium text-lg"
+                    href={item.anchor ? `#${item.anchor}` : createPageUrl(item.page)}
+                    onClick={(e) => handleNavClick(e, item)}
+                    className="block text-[#1B5E3B] font-medium text-lg cursor-pointer"
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 ))}
                 {isAdmin && (
                   <Link to={createPageUrl('Admin')} onClick={() => setMobileOpen(false)}

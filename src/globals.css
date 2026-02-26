@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fg-green: #1B5E3B;
+  --fg-green-light: #2D8B5E;
+  --fg-green-dark: #0F3A24;
+  --fg-teal: #0D9488;
+  --fg-cream: #F8F6F0;
+  --fg-white: #FFFFFF;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 152 60% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 152 60% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 152 60% 10%;
+    --primary: 152 53% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 20% 96%;
+    --secondary-foreground: 152 60% 10%;
+    --muted: 40 10% 95%;
+    --muted-foreground: 152 10% 45%;
+    --accent: 40 20% 96%;
+    --accent-foreground: 152 60% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 152 10% 90%;
+    --input: 152 10% 90%;
+    --ring: 152 53% 24%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Hide scrollbar for carousel */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet map overrides */
+.leaflet-container {
+  border-radius: 0.75rem;
+  z-index: 0;
+}

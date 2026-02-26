@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { ArrowLeft, Save, Plus, Trash2, Pencil, Image, Type, MapPin, Package, Upload } from 'lucide-react';
+import { ArrowLeft, Save, Plus, Trash2, Pencil, Image, Type, MapPin, Package, Upload, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 
 function FileUpload({ value, onChange, label }) {
@@ -83,6 +83,12 @@ export default function Admin() {
     enabled: isAdmin,
   });
 
+  const { data: blogPosts = [] } = useQuery({
+    queryKey: ['admin-blog'],
+    queryFn: () => base44.entities.BlogPost.list('-published_date'),
+    enabled: isAdmin,
+  });
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -112,6 +118,7 @@ export default function Admin() {
           <TabsList className="mb-8 bg-white">
             <TabsTrigger value="content" className="gap-2"><Type className="w-4 h-4" /> Conteúdo do Site</TabsTrigger>
             <TabsTrigger value="products" className="gap-2"><Package className="w-4 h-4" /> Produtos</TabsTrigger>
+            <TabsTrigger value="blog" className="gap-2"><FileText className="w-4 h-4" /> Blog</TabsTrigger>
             <TabsTrigger value="stores" className="gap-2"><MapPin className="w-4 h-4" /> Pontos de Venda</TabsTrigger>
           </TabsList>
 
@@ -120,6 +127,9 @@ export default function Admin() {
           </TabsContent>
           <TabsContent value="products">
             <ProductsTab products={products} queryClient={queryClient} />
+          </TabsContent>
+          <TabsContent value="blog">
+            <BlogTab blogPosts={blogPosts} queryClient={queryClient} />
           </TabsContent>
           <TabsContent value="stores">
             <StoresTab stores={stores} queryClient={queryClient} />
@@ -133,8 +143,7 @@ export default function Admin() {
 function ContentTab({ siteContents, queryClient }) {
   const textContents = siteContents.filter(c => c.content_type === 'text');
   const imageContents = siteContents.filter(c => c.content_type === 'image' || c.content_type === 'video');
-  const videoUrl = siteContents.find(c => c.section_key === 'video_url');
-  const videoThumbnail = siteContents.find(c => c.section_key === 'video_thumbnail');
+  const videoEmbed = siteContents.find(c => c.section_key === 'video_embed');
 
   const updateContent = async (id, value) => {
     await base44.entities.SiteContent.update(id, { value });
@@ -142,14 +151,14 @@ function ContentTab({ siteContents, queryClient }) {
     toast.success('Conteúdo salvo');
   };
 
-  const createVideoContent = async (key, name) => {
-    const existing = siteContents.find(c => c.section_key === key);
+  const createVideoEmbed = async () => {
+    const existing = siteContents.find(c => c.section_key === 'video_embed');
     if (!existing) {
       await base44.entities.SiteContent.create({
-        section_key: key,
-        section_name: name,
-        content_type: key === 'video_url' ? 'text' : 'image',
-        value: key === 'video_url' ? 'https://youtu.be/eAZknIjJ5oI' : 'https://img.youtube.com/vi/eAZknIjJ5oI/maxresdefault.jpg'
+        section_key: 'video_embed',
+        section_name: 'Código Embed do Vídeo',
+        content_type: 'text',
+        value: '<iframe width="560" height="315" src="https://www.youtube.com/embed/eAZknIjJ5oI?si=SGg7Iqlta8p9oD3e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
       });
       queryClient.invalidateQueries({ queryKey: ['admin-content'] });
     }
@@ -160,7 +169,7 @@ function ContentTab({ siteContents, queryClient }) {
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2"><Type className="w-5 h-5" /> Textos</CardTitle></CardHeader>
         <CardContent className="space-y-6">
-          {textContents.map(c => (
+          {textContents.filter(c => c.section_key !== 'video_embed').map(c => (
             <ContentField key={c.id} content={c} onSave={updateContent} />
           ))}
         </CardContent>
@@ -169,26 +178,29 @@ function ContentTab({ siteContents, queryClient }) {
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2"><Image className="w-5 h-5" /> Vídeo Principal</CardTitle></CardHeader>
         <CardContent className="space-y-6">
-          {!videoUrl && (
-            <Button onClick={() => createVideoContent('video_url', 'URL do Vídeo')} variant="outline" size="sm">
-              <Plus className="w-4 h-4 mr-2" /> Criar campo de URL do vídeo
+          {!videoEmbed && (
+            <Button onClick={createVideoEmbed} variant="outline" size="sm">
+              <Plus className="w-4 h-4 mr-2" /> Criar campo de vídeo
             </Button>
           )}
-          {videoUrl && <ContentField content={videoUrl} onSave={updateContent} />}
-          
-          {!videoThumbnail && (
-            <Button onClick={() => createVideoContent('video_thumbnail', 'Capa do Vídeo')} variant="outline" size="sm">
-              <Plus className="w-4 h-4 mr-2" /> Criar campo de capa do vídeo
-            </Button>
+          {videoEmbed && (
+            <div className="space-y-2">
+              <Label className="text-sm font-medium text-gray-700">{videoEmbed.section_name}</Label>
+              <Textarea 
+                value={videoEmbed.value} 
+                onChange={(e) => updateContent(videoEmbed.id, e.target.value)} 
+                rows={4}
+                placeholder="Cole o código iframe do YouTube aqui"
+              />
+              <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                <p className="font-semibold mb-1">💡 Como obter o código:</p>
+                <p>1. Vá ao vídeo no YouTube</p>
+                <p>2. Clique em "Compartilhar" → "Incorporar"</p>
+                <p>3. Copie todo o código &lt;iframe...&gt;&lt;/iframe&gt;</p>
+                <p>4. Cole aqui e clique em Salvar</p>
+              </div>
+            </div>
           )}
-          {videoThumbnail && <MediaField content={videoThumbnail} onSave={updateContent} />}
-          
-          <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
-            <p className="font-semibold mb-1">💡 Dica:</p>
-            <p>• Para YouTube: cole o link completo (ex: https://youtu.be/eAZknIjJ5oI)</p>
-            <p>• Para outros vídeos: cole a URL direta do arquivo .mp4</p>
-            <p>• Miniatura: faça upload de uma imagem ou cole a URL</p>
-          </div>
         </CardContent>
       </Card>
 
@@ -410,6 +422,118 @@ function StoresTab({ stores, queryClient }) {
           {showDialog && <StoreForm store={editingStore} onSave={saveStore} />}
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function BlogTab({ blogPosts, queryClient }) {
+  const [editingPost, setEditingPost] = useState(null);
+  const [showDialog, setShowDialog] = useState(false);
+
+  const savePost = async (data) => {
+    if (editingPost?.id) {
+      await base44.entities.BlogPost.update(editingPost.id, data);
+    } else {
+      await base44.entities.BlogPost.create(data);
+    }
+    queryClient.invalidateQueries({ queryKey: ['admin-blog'] });
+    setShowDialog(false);
+    setEditingPost(null);
+    toast.success('Post salvo');
+  };
+
+  const deletePost = async (id) => {
+    if (!confirm('Tem certeza que deseja excluir este post?')) return;
+    await base44.entities.BlogPost.delete(id);
+    queryClient.invalidateQueries({ queryKey: ['admin-blog'] });
+    toast.success('Post excluído');
+  };
+
+  return (
+    <div>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-bold text-gray-900">Posts do Blog ({blogPosts.length})</h2>
+        <Button onClick={() => { setEditingPost({}); setShowDialog(true); }}
+          className="bg-[#1B5E3B] hover:bg-[#0F3A24]">
+          <Plus className="w-4 h-4 mr-2" /> Novo Post
+        </Button>
+      </div>
+      <div className="grid md:grid-cols-2 gap-4">
+        {blogPosts.map(p => (
+          <Card key={p.id}>
+            <CardContent className="p-4">
+              <div className="flex gap-4">
+                {p.featured_image && (
+                  <img src={p.featured_image} alt={p.title} className="h-20 w-20 object-cover rounded" />
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-sm line-clamp-1">{p.title}</p>
+                  <p className="text-xs text-gray-500 line-clamp-2">{p.excerpt}</p>
+                  {p.category && <span className="inline-block mt-1 text-xs bg-[#1B5E3B]/10 text-[#1B5E3B] px-2 py-0.5 rounded">{p.category}</span>}
+                </div>
+                <div className="flex gap-1">
+                  <Button variant="ghost" size="icon"
+                    onClick={() => { setEditingPost(p); setShowDialog(true); }}>
+                    <Pencil className="w-4 h-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" onClick={() => deletePost(p.id)}>
+                    <Trash2 className="w-4 h-4 text-red-500" />
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Dialog open={showDialog} onOpenChange={setShowDialog}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{editingPost?.id ? 'Editar Post' : 'Novo Post'}</DialogTitle>
+          </DialogHeader>
+          {showDialog && <BlogPostForm post={editingPost} onSave={savePost} />}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function BlogPostForm({ post, onSave }) {
+  const [data, setData] = useState(post || {});
+  const set = (k, v) => setData({ ...data, [k]: v });
+
+  return (
+    <div className="space-y-4">
+      <div><Label>Título</Label><Input value={data.title||''} onChange={e => set('title', e.target.value)} /></div>
+      <div><Label>Slug (URL amigável)</Label><Input value={data.slug||''} onChange={e => set('slug', e.target.value)} placeholder="ex: beneficios-cha-verde" /></div>
+      <div><Label>Resumo</Label><Textarea value={data.excerpt||''} onChange={e => set('excerpt', e.target.value)} rows={2} /></div>
+      <div><Label>Conteúdo (markdown)</Label><Textarea value={data.content||''} onChange={e => set('content', e.target.value)} rows={8} /></div>
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <Label>Categoria</Label>
+          <Select value={data.category||''} onValueChange={v => set('category', v)}>
+            <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Benefícios">Benefícios</SelectItem>
+              <SelectItem value="Receitas">Receitas</SelectItem>
+              <SelectItem value="Saúde">Saúde</SelectItem>
+              <SelectItem value="Curiosidades">Curiosidades</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div><Label>Data de Publicação</Label><Input type="date" value={data.published_date||''} onChange={e => set('published_date', e.target.value)} /></div>
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <div><Label>Tempo de Leitura (min)</Label><Input type="number" value={data.reading_time||''} onChange={e => set('reading_time', parseInt(e.target.value))} /></div>
+        <div className="flex items-center gap-2 pt-6">
+          <input type="checkbox" checked={data.is_featured||false} onChange={e => set('is_featured', e.target.checked)} id="featured" />
+          <Label htmlFor="featured">Post em destaque</Label>
+        </div>
+      </div>
+      <FileUpload value={data.featured_image} onChange={v => set('featured_image', v)} label="Imagem de Destaque" />
+      <Button onClick={() => onSave(data)} className="w-full bg-[#1B5E3B] hover:bg-[#0F3A24]">
+        <Save className="w-4 h-4 mr-2" /> Salvar Post
+      </Button>
     </div>
   );
 }

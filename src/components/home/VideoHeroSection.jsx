@@ -41,8 +41,19 @@ export default function VideoHeroSection() {
                 style={{
                   borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
                 }}
-                dangerouslySetInnerHTML={{ __html: videoEmbedCode }}
-              />
+              >
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/eAZknIjJ5oI?si=SGg7Iqlta8p9oD3e"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
+              </div>
             </div>
           </motion.div>
 

@@ -15,26 +15,16 @@ export default function HeroSection({ get }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-white" />
       </div>
 
-      {/* Logo centered */}
+      {/* Centered content */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: 'easeOut' }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.8 }}
         className="relative z-10 flex flex-col items-center"
       >
-        <img
-          src={get('logo')}
-          alt="Feel Good Logo"
-          className="w-48 md:w-72 lg:w-80 drop-shadow-2xl"
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-6 text-white/90 text-lg md:text-xl font-light tracking-widest uppercase"
-        >
+        <p className="text-white/90 text-lg md:text-xl font-light tracking-widest uppercase">
           Uma onda de refresco
-        </motion.p>
+        </p>
       </motion.div>
 
       {/* Scroll indicator */}

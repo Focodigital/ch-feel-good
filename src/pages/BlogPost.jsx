@@ -83,7 +83,7 @@ export default function BlogPost() {
               {post.published_date && (
                 <div className="flex items-center gap-2">
                   <Calendar className="w-5 h-5" />
-                  <span>{format(new Date(post.published_date), 'dd MMMM yyyy')}</span>
+                  <span>{new Date(post.published_date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}</span>
                 </div>
               )}
               {post.reading_time && (

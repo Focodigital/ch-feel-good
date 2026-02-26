@@ -59,7 +59,7 @@ export default function BlogSection({ posts }) {
                   <div className="p-6 flex flex-col flex-1">
                     <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                       {post.published_date && (
-                        <span>{format(new Date(post.published_date), 'dd MMM yyyy')}</span>
+                        <span>{new Date(post.published_date).toLocaleDateString('pt-BR')}</span>
                       )}
                       {post.reading_time && (
                         <span className="flex items-center gap-1">

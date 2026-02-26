@@ -15,10 +15,21 @@ export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const { data: posts = [], isLoading } = useQuery({
+  const { data: posts = [], isLoading, error } = useQuery({
     queryKey: ['blog-posts'],
     queryFn: () => base44.entities.BlogPost.list('-published_date'),
   });
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4 text-red-600">Erro ao carregar posts</h1>
+          <p className="text-gray-600">{error.message}</p>
+        </div>
+      </div>
+    );
+  }
 
   const filteredPosts = posts.filter(post => {
     const matchesCategory = selectedCategory === 'Todos' || post.category === selectedCategory;
@@ -120,7 +131,7 @@ export default function Blog() {
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                         {post.published_date && (
-                          <span>{format(new Date(post.published_date), 'dd MMM yyyy')}</span>
+                          <span>{new Date(post.published_date).toLocaleDateString('pt-BR')}</span>
                         )}
                         {post.reading_time && (
                           <span className="flex items-center gap-1">

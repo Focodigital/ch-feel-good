@@ -12,7 +12,7 @@ export default function HeroSection({ get }) {
           alt="Feel Good"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-white" />
       </div>
 
       {/* Logo centered */}

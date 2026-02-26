@@ -133,11 +133,26 @@ export default function Admin() {
 function ContentTab({ siteContents, queryClient }) {
   const textContents = siteContents.filter(c => c.content_type === 'text');
   const imageContents = siteContents.filter(c => c.content_type === 'image' || c.content_type === 'video');
+  const videoUrl = siteContents.find(c => c.section_key === 'video_url');
+  const videoThumbnail = siteContents.find(c => c.section_key === 'video_thumbnail');
 
   const updateContent = async (id, value) => {
     await base44.entities.SiteContent.update(id, { value });
     queryClient.invalidateQueries({ queryKey: ['admin-content'] });
     toast.success('Conteúdo salvo');
+  };
+
+  const createVideoContent = async (key, name) => {
+    const existing = siteContents.find(c => c.section_key === key);
+    if (!existing) {
+      await base44.entities.SiteContent.create({
+        section_key: key,
+        section_name: name,
+        content_type: key === 'video_url' ? 'text' : 'image',
+        value: key === 'video_url' ? 'https://youtu.be/eAZknIjJ5oI' : 'https://img.youtube.com/vi/eAZknIjJ5oI/maxresdefault.jpg'
+      });
+      queryClient.invalidateQueries({ queryKey: ['admin-content'] });
+    }
   };
 
   return (
@@ -150,6 +165,33 @@ function ContentTab({ siteContents, queryClient }) {
           ))}
         </CardContent>
       </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="flex items-center gap-2"><Image className="w-5 h-5" /> Vídeo Principal</CardTitle></CardHeader>
+        <CardContent className="space-y-6">
+          {!videoUrl && (
+            <Button onClick={() => createVideoContent('video_url', 'URL do Vídeo')} variant="outline" size="sm">
+              <Plus className="w-4 h-4 mr-2" /> Criar campo de URL do vídeo
+            </Button>
+          )}
+          {videoUrl && <ContentField content={videoUrl} onSave={updateContent} />}
+          
+          {!videoThumbnail && (
+            <Button onClick={() => createVideoContent('video_thumbnail', 'Capa do Vídeo')} variant="outline" size="sm">
+              <Plus className="w-4 h-4 mr-2" /> Criar campo de capa do vídeo
+            </Button>
+          )}
+          {videoThumbnail && <MediaField content={videoThumbnail} onSave={updateContent} />}
+          
+          <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+            <p className="font-semibold mb-1">💡 Dica:</p>
+            <p>• Para YouTube: cole o link completo (ex: https://youtu.be/eAZknIjJ5oI)</p>
+            <p>• Para outros vídeos: cole a URL direta do arquivo .mp4</p>
+            <p>• Miniatura: faça upload de uma imagem ou cole a URL</p>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader><CardTitle className="flex items-center gap-2"><Image className="w-5 h-5" /> Imagens e Mídia</CardTitle></CardHeader>
         <CardContent className="space-y-6">

@@ -1,18 +1,40 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Volume2 } from 'lucide-react';
+import { Play } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 
 export default function VideoHeroSection() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const iframeRef = useRef(null);
+  const videoRef = useRef(null);
+
+  const { data: siteContents = [] } = useQuery({
+    queryKey: ['site-content-video'],
+    queryFn: () => base44.entities.SiteContent.list(),
+  });
+
+  const videoUrl = siteContents.find(c => c.section_key === 'video_url')?.value || 'https://www.youtube.com/embed/eAZknIjJ5oI';
+  const videoThumbnail = siteContents.find(c => c.section_key === 'video_thumbnail')?.value || 'https://img.youtube.com/vi/eAZknIjJ5oI/maxresdefault.jpg';
 
   const handlePlay = () => {
-    setIsPlaying(true);
-    // Recarrega o iframe com autoplay e som
-    if (iframeRef.current) {
-      iframeRef.current.src = "https://www.youtube.com/embed/eAZknIjJ5oI?autoplay=1&controls=1&modestbranding=1&rel=0";
+    if (videoRef.current) {
+      videoRef.current.play();
+      setIsPlaying(true);
     }
   };
+
+  // Extrai ID do YouTube se for URL do YouTube
+  const getYouTubeEmbedUrl = (url) => {
+    const youtubeRegex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+    const match = url?.match(youtubeRegex);
+    if (match && match[1]) {
+      return `https://www.youtube.com/embed/${match[1]}?autoplay=1&controls=1&modestbranding=1&rel=0`;
+    }
+    return url;
+  };
+
+  const isYouTube = videoUrl?.includes('youtube') || videoUrl?.includes('youtu.be');
+  const embedUrl = isYouTube ? getYouTubeEmbedUrl(videoUrl) : videoUrl;
 
   return (
     <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#2D8B5E] via-[#1B5E3B] to-[#0F3A24] overflow-hidden">
@@ -45,29 +67,54 @@ export default function VideoHeroSection() {
                   borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
                 }}
               >
-                <iframe
-                  ref={iframeRef}
-                  width="100%"
-                  height="100%"
-                  src="https://www.youtube.com/embed/eAZknIjJ5oI?controls=1&modestbranding=1&rel=0"
-                  title="Feel Good Video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-                
-                {/* Play Button Overlay */}
-                {!isPlaying && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm cursor-pointer group"
-                    onClick={handlePlay}>
-                    <div className="bg-white/90 rounded-full p-6 md:p-8 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-2xl">
-                      <Play className="w-8 h-8 md:w-12 md:h-12 text-[#1B5E3B] fill-[#1B5E3B]" />
-                    </div>
-                    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 text-white text-sm bg-black/50 px-4 py-2 rounded-full">
-                      <Volume2 className="w-4 h-4" />
-                      <span>Clique para reproduzir com som</span>
-                    </div>
-                  </div>
+                {isYouTube ? (
+                  <>
+                    {!isPlaying && (
+                      <div className="absolute inset-0 cursor-pointer group" onClick={handlePlay}>
+                        <img 
+                          src={videoThumbnail} 
+                          alt="Video thumbnail" 
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                          <div className="bg-white/90 rounded-full p-6 md:p-8 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-2xl">
+                            <Play className="w-8 h-8 md:w-12 md:h-12 text-[#1B5E3B] fill-[#1B5E3B]" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    {isPlaying && (
+                      <iframe
+                        width="100%"
+                        height="100%"
+                        src={embedUrl}
+                        title="Feel Good Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                      />
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <video
+                      ref={videoRef}
+                      className="w-full h-full object-cover"
+                      controls={isPlaying}
+                      poster={videoThumbnail}
+                      onPlay={() => setIsPlaying(true)}
+                    >
+                      <source src={embedUrl} type="video/mp4" />
+                    </video>
+                    {!isPlaying && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer group"
+                        onClick={handlePlay}>
+                        <div className="bg-white/90 rounded-full p-6 md:p-8 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-2xl">
+                          <Play className="w-8 h-8 md:w-12 md:h-12 text-[#1B5E3B] fill-[#1B5E3B]" />
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             </div>

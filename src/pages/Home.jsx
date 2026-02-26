@@ -9,6 +9,7 @@ import AboutSection from '../components/home/AboutSection';
 import ProductsSection from '../components/home/ProductsSection';
 import ManifestoSection from '../components/home/ManifestoSection';
 import StoreLogosSection from '../components/home/StoreLogosSection';
+import BlogSection from '../components/home/BlogSection';
 import FooterSection from '../components/home/FooterSection';
 
 export default function Home() {
@@ -17,6 +18,11 @@ export default function Home() {
   const { data: products = [] } = useQuery({
     queryKey: ['products'],
     queryFn: () => base44.entities.Product.list(),
+  });
+
+  const { data: blogPosts = [] } = useQuery({
+    queryKey: ['blog-posts-home'],
+    queryFn: () => base44.entities.BlogPost.list('-published_date', 6),
   });
 
   if (contentLoading) {
@@ -35,6 +41,7 @@ export default function Home() {
       <ProductsSection get={get} products={products} />
       <ManifestoSection get={get} />
       <StoreLogosSection />
+      <BlogSection posts={blogPosts} />
       <FooterSection get={get} products={products} />
     </div>
   );

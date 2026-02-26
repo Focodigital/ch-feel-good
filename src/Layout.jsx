@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'Home', page: 'Home', anchor: '' },
   { label: 'Sobre', page: 'Home', anchor: '#sobre' },
   { label: 'Produtos', page: 'Home', anchor: '#produtos' },
+  { label: 'Blog', page: 'Blog', anchor: '' },
   { label: 'Onde Encontrar', page: 'FindStore', anchor: '' },
 ];
 

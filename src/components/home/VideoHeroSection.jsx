@@ -34,10 +34,10 @@ export default function VideoHeroSection() {
             transition={{ duration: 0.8 }}
             className="relative flex-shrink-0"
           >
-            <div className="relative w-[280px] md:w-[400px] lg:w-[500px] aspect-[4/3]">
+            <div className="relative w-[320px] md:w-[480px] lg:w-[560px] aspect-video">
               {/* Organic shape container */}
               <div 
-                className="absolute inset-0 overflow-hidden bg-white/10 backdrop-blur-sm shadow-2xl"
+                className="absolute inset-0 overflow-hidden bg-black/20 backdrop-blur-sm shadow-2xl"
                 style={{
                   borderRadius: "40% 60% 60% 40% / 50% 50% 50% 50%",
                 }}
@@ -51,7 +51,7 @@ export default function VideoHeroSection() {
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
-                  className="w-full h-full"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>

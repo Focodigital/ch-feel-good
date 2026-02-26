@@ -20,7 +20,7 @@ export default function HeroSection({ get }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8 }}
-        className="relative z-10 flex flex-col items-center"
+        className="relative z-10 flex flex-col items-center mt-32"
       >
         <p className="text-white/90 text-lg md:text-xl font-light tracking-widest uppercase">
           Uma onda de refresco

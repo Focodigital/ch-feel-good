@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Clock, Calendar, ArrowLeft, Tag } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import FooterSection from '@/components/home/FooterSection';
+import useSiteContent from '@/components/home/useSiteContent';
 
 export default function BlogPost() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -159,7 +160,7 @@ export default function BlogPost() {
         </section>
       )}
 
-      <FooterSection />
+      <FooterSection get={get} products={products} />
     </div>
   );
 }

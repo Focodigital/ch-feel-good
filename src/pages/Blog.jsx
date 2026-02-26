@@ -7,16 +7,23 @@ import { motion } from 'framer-motion';
 import { Clock, ArrowRight, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import FooterSection from '@/components/home/FooterSection';
+import useSiteContent from '@/components/home/useSiteContent';
 
 const CATEGORIES = ['Todos', 'Benefícios', 'Receitas', 'Saúde', 'Curiosidades'];
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [searchQuery, setSearchQuery] = useState('');
+  const { get } = useSiteContent();
 
   const { data: posts = [], isLoading, error } = useQuery({
     queryKey: ['blog-posts'],
     queryFn: () => base44.entities.BlogPost.list('-published_date'),
+  });
+
+  const { data: products = [] } = useQuery({
+    queryKey: ['products'],
+    queryFn: () => base44.entities.Product.list(),
   });
 
   if (error) {
@@ -161,7 +168,7 @@ export default function Blog() {
         )}
       </div>
 
-      <FooterSection />
+      <FooterSection get={get} products={products} />
     </div>
   );
 }

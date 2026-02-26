@@ -12,6 +12,7 @@ import useSiteContent from '@/components/home/useSiteContent';
 export default function BlogPost() {
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get('id');
+  const { get } = useSiteContent();
 
   const { data: post, isLoading } = useQuery({
     queryKey: ['blog-post', postId],
@@ -26,6 +27,11 @@ export default function BlogPost() {
     queryKey: ['related-posts', post?.category],
     queryFn: () => base44.entities.BlogPost.filter({ category: post.category }, '-published_date', 3),
     enabled: !!post?.category,
+  });
+
+  const { data: products = [] } = useQuery({
+    queryKey: ['products'],
+    queryFn: () => base44.entities.Product.list(),
   });
 
   if (isLoading) {

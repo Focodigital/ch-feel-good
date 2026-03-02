@@ -83,6 +83,102 @@ function FloatingIngredient({ item, mouseX, mouseY }) {
   );
 }
 
+function AnimatedWaves({ logoUrl }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
+      <style>{`
+        @keyframes wave-move-1 {
+          0% { transform: translateX(0) scaleY(1); }
+          50% { transform: translateX(-5%) scaleY(1.08); }
+          100% { transform: translateX(0) scaleY(1); }
+        }
+        @keyframes wave-move-2 {
+          0% { transform: translateX(0) scaleY(1); }
+          50% { transform: translateX(4%) scaleY(0.95); }
+          100% { transform: translateX(0) scaleY(1); }
+        }
+        @keyframes wave-move-3 {
+          0% { transform: translateX(0) scaleY(1); }
+          50% { transform: translateX(-3%) scaleY(1.05); }
+          100% { transform: translateX(0) scaleY(1); }
+        }
+        .wave-1 { animation: wave-move-1 6s ease-in-out infinite; }
+        .wave-2 { animation: wave-move-2 8s ease-in-out infinite; }
+        .wave-3 { animation: wave-move-3 10s ease-in-out infinite; }
+      `}</style>
+
+      {/* Waves SVG stacked */}
+      <div className="absolute inset-0 w-full h-full">
+        {/* Wave 3 — deepest, darkest */}
+        <svg
+          className="wave-3 absolute bottom-0 left-0 w-full"
+          viewBox="0 0 1440 500"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,200 C200,320 400,80 600,220 C800,360 1000,120 1200,240 C1350,320 1440,200 1440,200 L1440,500 L0,500 Z"
+            fill="#0F3A24"
+            fillOpacity="0.55"
+          />
+        </svg>
+
+        {/* Wave 2 — mid */}
+        <svg
+          className="wave-2 absolute bottom-0 left-0 w-full"
+          viewBox="0 0 1440 500"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,250 C180,130 380,370 600,240 C820,110 1000,360 1200,220 C1340,130 1440,260 1440,260 L1440,500 L0,500 Z"
+            fill="#1B5E3B"
+            fillOpacity="0.60"
+          />
+        </svg>
+
+        {/* Wave 1 — top / lightest */}
+        <svg
+          className="wave-1 absolute bottom-0 left-0 w-full"
+          viewBox="0 0 1440 500"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,300 C240,180 420,420 660,280 C900,140 1100,380 1300,260 C1400,200 1440,300 1440,300 L1440,500 L0,500 Z"
+            fill="#2D8B5E"
+            fillOpacity="0.50"
+          />
+        </svg>
+      </div>
+
+      {/* Logo + Tagline centered on the wave area */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 1 }}
+        className="absolute bottom-[12%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-30"
+      >
+        {logoUrl && (
+          <img
+            src={logoUrl}
+            alt="Feel Good"
+            className="h-16 md:h-20 drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)]"
+          />
+        )}
+        <motion.p
+          initial={{ opacity: 0, letterSpacing: '0.15em' }}
+          animate={{ opacity: 1, letterSpacing: '0.3em' }}
+          transition={{ delay: 1.2, duration: 1 }}
+          className="text-white text-base md:text-xl font-light tracking-[0.3em] uppercase drop-shadow-lg"
+        >
+          Uma Onda de Refresco
+        </motion.p>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function HeroSection({ get }) {
   const sectionRef = useRef(null);
   const mouseX = useMotionValue(0);
@@ -94,6 +190,8 @@ export default function HeroSection({ get }) {
     mouseX.set(e.clientX - rect.left - rect.width / 2);
     mouseY.set(e.clientY - rect.top - rect.height / 2);
   };
+
+  const logoUrl = 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png';
 
   return (
     <section
@@ -108,7 +206,7 @@ export default function HeroSection({ get }) {
           alt="Feel Good"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-white" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-transparent" />
       </div>
 
       {/* Floating Ingredients */}
@@ -116,24 +214,15 @@ export default function HeroSection({ get }) {
         <FloatingIngredient key={i} item={item} mouseX={mouseX} mouseY={mouseY} />
       ))}
 
-      {/* Centered content */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-        className="relative z-10 flex flex-col items-center mt-32"
-      >
-        <p className="text-white/90 text-lg md:text-xl font-light tracking-widest uppercase">
-          Uma onda de refresco
-        </p>
-      </motion.div>
+      {/* Animated Waves with Logo */}
+      <AnimatedWaves logoUrl={logoUrl} />
 
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

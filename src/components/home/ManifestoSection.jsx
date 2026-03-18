@@ -47,7 +47,7 @@ export default function ManifestoSection({ get }) {
           >
             <img
               src={get('manifesto_image')}
-              alt="Feel Good"
+              alt="Pessoa desfrutando um momento de bem-estar com Feel Good"
               className="w-full max-w-md md:max-w-lg rounded-3xl"
             />
           </motion.div>

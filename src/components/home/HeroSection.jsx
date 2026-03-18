@@ -24,13 +24,8 @@ export default function HeroSection({ get }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.8 }}
-        className="relative z-10 flex flex-col items-center gap-6"
+        className="relative z-10 flex flex-col items-center mt-32"
       >
-        <img
-          src="https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png"
-          alt="Feel Good"
-          className="h-24 md:h-32 brightness-200 drop-shadow-2xl"
-        />
         <p className="text-white/90 text-lg md:text-xl font-light tracking-widest uppercase">
           Uma onda de refresco
         </p>

@@ -19,7 +19,7 @@ export default function BlogSection({ posts }) {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-4">
+          <h2 id="blog-title" className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-4">
             Blog Feel Good
           </h2>
           <div className="w-24 h-1 bg-[#0D9488] mx-auto mb-6" />

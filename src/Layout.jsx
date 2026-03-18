@@ -152,9 +152,12 @@ export default function Layout({ children, currentPageName }) {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`md:hidden ${textColor}`}
+            className={`md:hidden ${textColor} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3B] rounded`}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
           </button>
         </div>
 

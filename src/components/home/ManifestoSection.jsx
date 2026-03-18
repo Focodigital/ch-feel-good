@@ -13,7 +13,7 @@ export default function ManifestoSection({ get }) {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="font-playfair text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
+            <h2 id="manifesto-title" className="font-playfair text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
               {get('manifesto_title_1', 'Feel Good.')}
               <br />
               <span className="text-[#0D9488]">

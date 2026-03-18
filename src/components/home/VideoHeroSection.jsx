@@ -46,12 +46,13 @@ export default function VideoHeroSection() {
                   width="100%"
                   height="100%"
                   src="https://www.youtube.com/embed/eAZknIjJ5oI?autoplay=1&mute=1&controls=1&showinfo=0&modestbranding=1&loop=1&playlist=eAZknIjJ5oI&rel=0&enablejsapi=1"
-                  title="YouTube video player"
+                  title="Vídeo institucional Feel Good - Feel Good, Feel The Moment"
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                   className="w-full h-full object-cover"
+                  aria-label="Vídeo institucional Feel Good no YouTube"
                 />
               </div>
             </div>

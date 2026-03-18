@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function ManifestoSection({ get }) {
   return (
-    <section id="feel-the-moment" className="py-24 md:py-32 bg-white overflow-hidden">
+    <section id="feel-the-moment" className="py-24 md:py-32 bg-white overflow-hidden" aria-labelledby="manifesto-title">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
           {/* Text content */}

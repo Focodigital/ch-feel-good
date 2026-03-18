@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function ProductsSection({ get, products }) {
   return (
-    <section id="produtos" className="py-24 md:py-32 bg-[#F8F6F0] overflow-hidden">
+    <section id="produtos" className="py-24 md:py-32 bg-[#F8F6F0] overflow-hidden" aria-labelledby="produtos-title">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -15,7 +15,7 @@ export default function ProductsSection({ get, products }) {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
+          <h2 id="produtos-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
             {get('products_title', 'Um Feel Good para cada momento.')}
           </h2>
           <p className="mt-6 text-gray-600 text-lg max-w-2xl mx-auto">
@@ -23,9 +23,9 @@ export default function ProductsSection({ get, products }) {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8">
+        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8 list-none p-0" role="list" aria-label="Lista de produtos Feel Good">
           {products.sort((a, b) => (a.order || 0) - (b.order || 0)).map((product, i) => (
-            <motion.div
+            <motion.li
               key={product.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -34,13 +34,15 @@ export default function ProductsSection({ get, products }) {
             >
               <Link
                 to={createPageUrl('ProductDetail') + `?id=${product.id}`}
-                className="group block text-center"
+                className="group block text-center focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1B5E3B] focus-visible:ring-offset-2 rounded-2xl"
+                aria-label={`Ver detalhes de ${product.name} - ${product.tea_type}, sabor ${product.flavor}`}
               >
                 {/* Card */}
                 <div className="relative bg-white rounded-2xl p-4 md:p-6 shadow-sm overflow-hidden transition-all duration-500 group-hover:-translate-y-4 group-hover:shadow-2xl">
                   {/* Color glow bg */}
-                  <motion.div
+                  <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    aria-hidden="true"
                     style={{
                       background: product.color
                         ? `radial-gradient(ellipse at 50% 80%, ${product.color}30 0%, transparent 70%)`
@@ -52,7 +54,7 @@ export default function ProductsSection({ get, products }) {
                   <div className="relative overflow-visible">
                     <motion.img
                       src={product.image_url}
-                      alt={product.name}
+                      alt={`${product.name} - ${product.tea_type} sabor ${product.flavor}`}
                       className="w-full h-40 md:h-56 object-contain relative z-10"
                       whileHover={{ scale: 1.12, y: -8 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -60,8 +62,9 @@ export default function ProductsSection({ get, products }) {
                   </div>
 
                   {/* Hover arrow */}
-                  <motion.div
+                  <div
                     className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0"
+                    aria-hidden="true"
                   >
                     <div
                       className="w-7 h-7 rounded-full flex items-center justify-center"
@@ -69,7 +72,7 @@ export default function ProductsSection({ get, products }) {
                     >
                       <ArrowRight className="w-3.5 h-3.5 text-white" />
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Labels */}
@@ -82,9 +85,9 @@ export default function ProductsSection({ get, products }) {
                   </p>
                 </div>
               </Link>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

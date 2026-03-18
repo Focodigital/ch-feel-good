@@ -79,9 +79,9 @@ export default function BlogSection({ posts }) {
                       {post.excerpt}
                     </p>
 
-                    <div className="flex items-center text-[#0D9488] font-medium group-hover:gap-3 gap-2 transition-all">
+                    <div className="flex items-center text-[#0D9488] font-medium group-hover:gap-3 gap-2 transition-all" aria-hidden="true">
                       Ler mais
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </div>
                   </div>
                 </div>

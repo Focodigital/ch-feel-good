@@ -206,6 +206,8 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Page content */}
       <main id="main-content" tabIndex={-1}>{children}</main>
+
+      <AccessibilityToolbar />
     </div>
   );
 }

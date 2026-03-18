@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Menu, X, Facebook, Instagram, Phone, Settings } from 'lucide-react';
+import AccessibilityToolbar from './components/AccessibilityToolbar';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_ITEMS = [

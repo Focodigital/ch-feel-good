@@ -206,7 +206,7 @@ export default function Layout({ children, currentPageName }) {
       </nav>
 
       {/* Page content */}
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
     </div>
   );
 }

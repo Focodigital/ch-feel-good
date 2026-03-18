@@ -92,9 +92,7 @@ export default function Layout({ children, currentPageName }) {
             <img
               src={logoUrl}
               alt="Feel Good"
-              className={`h-10 md:h-12 transition-all duration-300 ${
-                scrolled || !isHome ? '' : 'brightness-200 opacity-0'
-              } ${scrolled && isHome ? 'opacity-100' : ''} ${!isHome ? 'opacity-100' : ''}`}
+              className="h-10 md:h-12 transition-all duration-300"
             />
           </Link>
 

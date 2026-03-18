@@ -65,8 +65,8 @@ export default function BlogSection({ posts }) {
                       )}
                       {post.reading_time && (
                         <span className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          {post.reading_time} min
+                          <Clock className="w-4 h-4" aria-hidden="true" />
+                          <span>{post.reading_time} min de leitura</span>
                         </span>
                       )}
                     </div>

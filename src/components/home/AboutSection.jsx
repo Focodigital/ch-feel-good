@@ -12,7 +12,7 @@ export default function AboutSection({ get }) {
           transition={{ duration: 0.8 }}
           className="text-center"
         >
-          <h2 className="font-playfair text-3xl md:text-5xl lg:text-6xl font-bold text-[#1B5E3B] leading-tight">
+          <h2 id="sobre-title" className="font-playfair text-3xl md:text-5xl lg:text-6xl font-bold text-[#1B5E3B] leading-tight">
             {get('about_title', 'Feel Good. Deliciosamente refrescante.')}
           </h2>
           <div className="mt-2 mx-auto w-20 h-1 bg-gradient-to-r from-[#1B5E3B] to-[#0D9488] rounded-full" />

@@ -4,15 +4,19 @@ import { ChevronDown } from 'lucide-react';
 
 export default function HeroSection({ get }) {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Video */}
-      <div className="absolute inset-0">
+    <section
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      aria-label="Banner principal - Uma onda de refresco"
+    >
+      {/* Background Video - decorative, hidden from screen readers */}
+      <div className="absolute inset-0" aria-hidden="true">
         <video
           autoPlay
           loop
           muted
           playsInline
           className="w-full h-full object-cover"
+          aria-hidden="true"
         >
           <source src="https://cdn.pixabay.com/video/2024/03/13/204034-923133955_large.mp4" type="video/mp4" />
         </video>
@@ -37,6 +41,7 @@ export default function HeroSection({ get }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        aria-hidden="true"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

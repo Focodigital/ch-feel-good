@@ -47,7 +47,7 @@ export default function BlogSection({ posts }) {
                   <div className="relative h-64 overflow-hidden">
                     <img
                       src={post.featured_image || 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800'}
-                      alt={post.title}
+                      alt={`Imagem de capa: ${post.title}`}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     {post.category && (

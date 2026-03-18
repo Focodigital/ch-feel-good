@@ -11,7 +11,6 @@ export default function BlogSection({ posts }) {
   return (
     <section id="blog" className="py-24 bg-gradient-to-b from-white to-[#F8F6F0]" aria-labelledby="blog-title">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -28,11 +27,11 @@ export default function BlogSection({ posts }) {
           </p>
         </motion.div>
 
-        {/* Posts Grid */}
-        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 list-none p-0" role="list" aria-label="Posts do blog">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" role="list" aria-label="Posts do blog">
           {displayPosts.map((post, index) => (
-            <motion.li
+            <motion.div
               key={post.id}
+              role="listitem"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -43,7 +42,6 @@ export default function BlogSection({ posts }) {
                 aria-label={`Ler post: ${post.title}${post.reading_time ? `, tempo de leitura: ${post.reading_time} minutos` : ''}`}
               >
                 <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
-                  {/* Image */}
                   <div className="relative h-64 overflow-hidden">
                     <img
                       src={post.featured_image || 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=800'}
@@ -57,7 +55,6 @@ export default function BlogSection({ posts }) {
                     )}
                   </div>
 
-                  {/* Content */}
                   <div className="p-6 flex flex-col flex-1">
                     <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
                       {post.published_date && (
@@ -86,11 +83,10 @@ export default function BlogSection({ posts }) {
                   </div>
                 </div>
               </Link>
-            </motion.li>
+            </motion.div>
           ))}
-        </ul>
+        </div>
 
-        {/* Ver todos button */}
         {posts.length > 3 && (
           <motion.div
             initial={{ opacity: 0 }}

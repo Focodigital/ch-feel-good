@@ -86,9 +86,9 @@ export default function BlogSection({ posts }) {
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ul>
 
         {/* Ver todos button */}
         {posts.length > 3 && (

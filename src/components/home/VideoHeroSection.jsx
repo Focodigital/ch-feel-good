@@ -12,7 +12,7 @@ export default function VideoHeroSection() {
   const videoEmbedCode = siteContents.find(c => c.section_key === 'video_embed')?.value || '<iframe width="560" height="315" src="https://www.youtube.com/embed/eAZknIjJ5oI?si=SGg7Iqlta8p9oD3e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
 
   return (
-    <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#2D8B5E] via-[#1B5E3B] to-[#0F3A24] overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-gradient-to-br from-[#2D8B5E] via-[#1B5E3B] to-[#0F3A24] overflow-hidden" aria-label="Vídeo Feel Good">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between gap-8 md:gap-16">
           {/* Left text */}

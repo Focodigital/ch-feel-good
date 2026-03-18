@@ -29,16 +29,19 @@ export default function BlogSection({ posts }) {
         </motion.div>
 
         {/* Posts Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 list-none p-0" role="list" aria-label="Posts do blog">
           {displayPosts.map((post, index) => (
-            <motion.div
+            <motion.li
               key={post.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
-              <Link to={createPageUrl('BlogPost') + `?id=${post.id}`}>
+              <Link
+                to={createPageUrl('BlogPost') + `?id=${post.id}`}
+                aria-label={`Ler post: ${post.title}${post.reading_time ? `, tempo de leitura: ${post.reading_time} minutos` : ''}`}
+              >
                 <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden">

@@ -37,7 +37,7 @@ export default function AboutSection({ get }) {
         >
           <img
             src={get('products_image')}
-            alt="Produtos Feel Good"
+            alt="Linha completa de produtos Feel Good - chás naturais em diversas opções de sabores"
             className="w-full max-w-4xl"
           />
         </motion.div>

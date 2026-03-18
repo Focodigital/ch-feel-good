@@ -9,7 +9,7 @@ export default function BlogSection({ posts }) {
   const displayPosts = featuredPosts.length > 0 ? featuredPosts : posts.slice(0, 3);
 
   return (
-    <section id="blog" className="py-24 bg-gradient-to-b from-white to-[#F8F6F0]">
+    <section id="blog" className="py-24 bg-gradient-to-b from-white to-[#F8F6F0]" aria-labelledby="blog-title">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <motion.div

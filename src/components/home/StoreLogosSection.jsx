@@ -35,9 +35,9 @@ export default function StoreLogosSection() {
         </motion.div>
 
         {/* Logo grid */}
-        <div className="grid grid-cols-3 md:grid-cols-7 gap-8 items-center">
+        <ul className="grid grid-cols-3 md:grid-cols-7 gap-8 items-center list-none p-0" role="list" aria-label="Lojas parceiras">
           {logos.map((logo, i) => (
-            <motion.div
+            <motion.li
               key={logo.name}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -45,10 +45,10 @@ export default function StoreLogosSection() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
             >
-              <img src={logo.url} alt={logo.name} className="h-10 md:h-14 object-contain" />
-            </motion.div>
+              <img src={logo.url} alt={`Logo ${logo.name}`} className="h-10 md:h-14 object-contain" />
+            </motion.li>
           ))}
-        </div>
+        </ul>
 
         {/* CTA to find stores */}
         <motion.div

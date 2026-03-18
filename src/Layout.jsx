@@ -86,7 +86,7 @@ export default function Layout({ children, currentPageName }) {
   return (
     <div className="min-h-screen">
       {/* Navbar */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${navBg}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${navBg}`} aria-label="Navegação principal">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link to={createPageUrl('Home')}>
             <img

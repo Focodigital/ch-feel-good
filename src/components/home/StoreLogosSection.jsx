@@ -58,9 +58,9 @@ export default function StoreLogosSection() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-16 text-center"
         >
-          <Link to={createPageUrl('FindStore')}>
+          <Link to={createPageUrl('FindStore')} aria-label="Encontre o ponto de venda mais próximo de você">
             <Button size="lg" className="bg-[#1B5E3B] hover:bg-[#0F3A24] text-white px-10 py-6 text-base rounded-full shadow-lg hover:shadow-xl transition-all">
-              <MapPin className="w-5 h-5 mr-2" />
+              <MapPin className="w-5 h-5 mr-2" aria-hidden="true" />
               Encontre o ponto de venda mais próximo
             </Button>
           </Link>

@@ -1,17 +1,25 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function ManifestoSection({ get }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+
+  // Texto e imagem se movem em direções opostas
+  const textY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+
   return (
-    <section id="feel-the-moment" className="py-24 md:py-32 bg-white overflow-hidden" aria-labelledby="manifesto-title">
+    <section ref={ref} id="feel-the-moment" className="py-24 md:py-32 bg-white overflow-hidden" aria-labelledby="manifesto-title">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          {/* Text content */}
+          {/* Text content com Parallax */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            style={{ y: textY }}
           >
             <h2 id="manifesto-title" className="font-playfair text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
               {get('manifesto_title_1', 'Feel Good.')}
@@ -37,12 +45,13 @@ export default function ManifestoSection({ get }) {
             </p>
           </motion.div>
 
-          {/* Image */}
+          {/* Image com Parallax oposto */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            style={{ y: imageY }}
             className="flex justify-center"
           >
             <img

@@ -77,7 +77,7 @@ export default function HeroSection({ get }) {
         </motion.div>
 
         {/* Frases em parallax sincronizadas com scroll */}
-        <div className="relative z-10 w-full" style={{ height: '100vh', pointerEvents: 'none' }}>
+        <div className="relative z-10 w-full h-screen flex items-center justify-center" style={{ pointerEvents: 'none' }}>
           {PHRASES.map((phrase, i) => (
             <PhraseItem
               key={i}

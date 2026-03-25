@@ -1,15 +1,23 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function AboutSection({ get }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+
+  // Imagem sobe mais lentamente criando profundidade
+  const imageY = useTransform(scrollYProgress, [0, 1], ['8%', '-8%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['4%', '-4%']);
+
   return (
-    <section id="sobre" className="py-24 md:py-32 bg-white" aria-labelledby="sobre-title">
+    <section ref={ref} id="sobre" className="py-24 md:py-32 bg-white overflow-hidden" aria-labelledby="sobre-title">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
+          style={{ y: textY }}
           className="text-center"
         >
           <h2 id="sobre-title" className="font-playfair text-3xl md:text-5xl lg:text-6xl font-bold text-[#1B5E3B] leading-tight">
@@ -23,6 +31,7 @@ export default function AboutSection({ get }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
+          style={{ y: textY }}
           className="mt-10 text-gray-600 text-lg md:text-xl leading-relaxed text-center max-w-5xl mx-auto"
         >
           {get('about_text')}
@@ -33,6 +42,7 @@ export default function AboutSection({ get }) {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.4 }}
+          style={{ y: imageY }}
           className="mt-16 flex justify-center"
         >
           <img

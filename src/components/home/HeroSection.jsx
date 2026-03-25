@@ -29,7 +29,7 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
   return (
     <motion.p
       style={{ opacity, y }}
-      className="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-5xl font-playfair font-bold text-center px-6 drop-shadow-lg"
+      className="absolute inset-0 flex items-center justify-center text-white text-xl sm:text-3xl md:text-5xl font-playfair font-bold text-center px-8 md:px-16 leading-tight drop-shadow-lg"
     >
       {text}
     </motion.p>

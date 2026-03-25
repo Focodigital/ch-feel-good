@@ -57,22 +57,20 @@ export default function HeroSection({ get }) {
         className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"
         aria-label="Banner principal"
       >
-        {/* Background Video com Parallax */}
+        {/* Background Video YouTube com Parallax */}
         <motion.div
           className="absolute inset-0 w-full h-full"
           style={{ y: videoY, scale: 1.15 }}
           aria-hidden="true"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-            aria-hidden="true"
-          >
-            <source src="https://cdn.pixabay.com/video/2024/03/13/204034-923133955_large.mp4" type="video/mp4" />
-          </video>
+          <iframe
+            src="https://www.youtube.com/embed/y9ShiMRs8a0?autoplay=1&mute=1&loop=1&playlist=y9ShiMRs8a0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] h-[100vh] min-w-full min-h-full"
+            style={{ border: 'none', pointerEvents: 'none' }}
+            allow="autoplay; encrypted-media"
+            allowFullScreen
+            title="Hero background video"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
         </motion.div>
 

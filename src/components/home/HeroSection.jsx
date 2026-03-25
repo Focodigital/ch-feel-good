@@ -2,69 +2,114 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-export default function HeroSection({ get }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+const PHRASES = [
+  'Estou testando o paralax',
+  'Principalmente para mobile',
+  'Espero conseguir',
+];
 
-  // Parallax: o vídeo se move mais lentamente que o scroll
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '60%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+// Cada frase ocupa 1/3 do scroll da seção
+// Frase 1: 0.0 → 0.33, Frase 2: 0.33 → 0.66, Frase 3: 0.66 → 1.0
+function PhraseItem({ text, scrollYProgress, index, total }) {
+  const start = index / total;
+  const mid = start + 0.5 / total;
+  const end = (index + 1) / total;
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [start, start + 0.08, mid, end - 0.08, end],
+    [0, 1, 1, 1, 0]
+  );
+  const y = useTransform(
+    scrollYProgress,
+    [start, start + 0.08, end - 0.08, end],
+    [40, 0, 0, -40]
+  );
 
   return (
-    <section
-      ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      aria-label="Banner principal - Uma onda de refresco"
+    <motion.p
+      style={{ opacity, y }}
+      className="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-5xl font-playfair font-bold text-center px-6 drop-shadow-lg"
     >
-      {/* Background Video com Parallax */}
-      <motion.div
-        className="absolute inset-0 w-full h-full"
-        style={{ y: videoY, scale: 1.15 }}
-        aria-hidden="true"
+      {text}
+    </motion.p>
+  );
+}
+
+export default function HeroSection({ get }) {
+  const containerRef = useRef(null);
+
+  // O container tem altura = 100vh (sticky) + 200vh de scroll space = 300vh total
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const subOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+  const chevronOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
+
+  return (
+    // Container alto para criar o espaço de scroll
+    <div ref={containerRef} style={{ height: '300vh' }}>
+      {/* Seção sticky que permanece visível durante o scroll */}
+      <section
+        className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"
+        aria-label="Banner principal"
       >
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
+        {/* Background Video com Parallax */}
+        <motion.div
+          className="absolute inset-0 w-full h-full"
+          style={{ y: videoY, scale: 1.15 }}
           aria-hidden="true"
         >
-          <source src="https://cdn.pixabay.com/video/2024/03/13/204034-923133955_large.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-white" />
-      </motion.div>
-
-      {/* Centered content com Parallax */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-        style={{ y: textY, opacity }}
-        className="relative z-10 flex flex-col items-center mt-32"
-      >
-        <p className="text-white/90 text-lg md:text-xl font-light tracking-widest uppercase">
-          Uma onda de refresco
-        </p>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        style={{ opacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        aria-hidden="true"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          <ChevronDown className="w-8 h-8 text-white/70" />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            aria-hidden="true"
+          >
+            <source src="https://cdn.pixabay.com/video/2024/03/13/204034-923133955_large.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
         </motion.div>
-      </motion.div>
-    </section>
+
+        {/* Frases em parallax sincronizadas com scroll */}
+        <div className="relative z-10 w-full" style={{ height: '100vh', pointerEvents: 'none' }}>
+          {PHRASES.map((phrase, i) => (
+            <PhraseItem
+              key={i}
+              text={phrase}
+              scrollYProgress={scrollYProgress}
+              index={i}
+              total={PHRASES.length}
+            />
+          ))}
+        </div>
+
+        {/* Subtítulo original - some logo ao rolar */}
+        <motion.div
+          style={{ opacity: subOpacity }}
+          className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 text-center"
+        >
+          <p className="text-white/80 text-sm md:text-base font-light tracking-widest uppercase">
+            Uma onda de refresco
+          </p>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          style={{ opacity: chevronOpacity }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+          aria-hidden="true"
+        >
+          <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
+            <ChevronDown className="w-8 h-8 text-white/70" />
+          </motion.div>
+        </motion.div>
+      </section>
+    </div>
   );
 }

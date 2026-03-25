@@ -1,8 +1,38 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ArrowRight } from 'lucide-react';
+
+function ScrollRevealTitle({ text }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'start 0.2'] });
+
+  const words = text.split(' ');
+
+  return (
+    <h2 ref={ref} id="produtos-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B] flex flex-wrap justify-center gap-x-3">
+      {words.map((word, wi) => {
+        const start = wi / words.length;
+        const end = (wi + 1) / words.length;
+        return (
+          <WordReveal key={wi} word={word} scrollYProgress={scrollYProgress} start={start} end={end} />
+        );
+      })}
+    </h2>
+  );
+}
+
+function WordReveal({ word, scrollYProgress, start, end }) {
+  const opacity = useTransform(scrollYProgress, [start, end], [0.1, 1]);
+  const y = useTransform(scrollYProgress, [start, end], [20, 0]);
+
+  return (
+    <motion.span style={{ opacity, y }} className="inline-block">
+      {word}
+    </motion.span>
+  );
+}
 
 export default function ProductsSection({ get, products }) {
   return (

@@ -45,9 +45,7 @@ export default function ProductsSection({ get, products }) {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 id="produtos-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
-            {get('products_title', 'Um Feel Good para cada momento.')}
-          </h2>
+          <ScrollRevealTitle text={get('products_title', 'Um Feel Good para cada momento.')} />
           <p className="mt-6 text-gray-600 text-lg max-w-2xl mx-auto">
             {get('products_text')}
           </p>

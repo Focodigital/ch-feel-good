@@ -37,9 +37,10 @@ export default function Home() {
   return (
     <div>
       <HeroSection get={get} />
-      <VideoHeroSection />
       <AboutSection get={get} />
       <ProductsSection get={get} products={products} />
+      <WhyFeelGoodSection />
+      <NovidadesSection />
       <ManifestoSection get={get} />
       <StoreLogosSection />
       <BlogSection posts={blogPosts} />

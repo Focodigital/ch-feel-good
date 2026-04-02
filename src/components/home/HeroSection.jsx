@@ -64,10 +64,11 @@ export default function HeroSection({ get }) {
           aria-hidden="true"
         >
           <iframe
-            src="https://www.youtube-nocookie.com/embed/Z5rkilyY8Ro?autoplay=1&mute=1&loop=1&playlist=Z5rkilyY8Ro&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+            key="hero-video-Z5rkilyY8Ro"
+            src="https://www.youtube.com/embed/Z5rkilyY8Ro?autoplay=1&mute=1&loop=1&playlist=Z5rkilyY8Ro&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0"
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full md:w-[177.78vh] md:h-[56.25vw] md:min-w-full md:min-h-full"
             style={{ border: 'none', pointerEvents: 'none', minHeight: '100%', minWidth: '100%' }}
-            allow="autoplay; encrypted-media"
+            allow="autoplay; encrypted-media; fullscreen"
             allowFullScreen
             title="Hero background video"
           />

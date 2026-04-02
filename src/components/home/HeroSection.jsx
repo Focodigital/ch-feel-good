@@ -4,9 +4,8 @@ import { ChevronDown } from 'lucide-react';
 
 const LOGO_URL = 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png';
 
-// index 0 = logo, index 1-8 = frases
 const PHRASES = [
-  null, // logo
+  null,
   'Viva o momento',
   'A vida é feita de pausas boas.',
   'Respirar. Sentir. Brindar.',
@@ -33,7 +32,6 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
     [40, 0, 0, -40]
   );
 
-  // Logo
   if (text === null) {
     return (
       <motion.div
@@ -58,7 +56,6 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
 export default function HeroSection({ get }) {
   const containerRef = useRef(null);
 
-  // O container tem altura = 100vh (sticky) + 200vh de scroll space = 300vh total
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -69,21 +66,17 @@ export default function HeroSection({ get }) {
   const chevronOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
   return (
-    // Container alto para criar o espaço de scroll
     <div ref={containerRef} style={{ height: '900vh' }}>
-      {/* Seção sticky que permanece visível durante o scroll */}
       <section
         className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"
         aria-label="Banner principal"
       >
-        {/* Background Video YouTube com Parallax */}
         <motion.div
           className="absolute inset-0 w-full h-full"
           style={{ y: videoY, scale: 1.15 }}
           aria-hidden="true"
         >
           <iframe
-            key="hero-video-Z5rkilyY8Ro"
             src="https://www.youtube.com/embed/Z5rkilyY8Ro?autoplay=1&mute=1&loop=1&playlist=Z5rkilyY8Ro&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0"
             style={{
               border: 'none',
@@ -104,7 +97,6 @@ export default function HeroSection({ get }) {
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
         </motion.div>
 
-        {/* Frases em parallax sincronizadas com scroll */}
         <div className="relative z-10 w-full h-screen flex items-center justify-center" style={{ pointerEvents: 'none' }}>
           {PHRASES.map((phrase, i) => (
             <PhraseItem
@@ -117,7 +109,6 @@ export default function HeroSection({ get }) {
           ))}
         </div>
 
-        {/* Subtítulo original - some logo ao rolar */}
         <motion.div
           style={{ opacity: subOpacity }}
           className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 text-center"
@@ -127,7 +118,6 @@ export default function HeroSection({ get }) {
           </p>
         </motion.div>
 
-        {/* Scroll indicator */}
         <motion.div
           style={{ opacity: chevronOpacity }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"

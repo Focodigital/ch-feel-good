@@ -2,14 +2,21 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
+const LOGO_URL = 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png';
+
+// index 0 = logo, index 1-8 = frases
 const PHRASES = [
-  'Estou testando o paralax',
-  'Principalmente para mobile',
-  'Espero conseguir',
+  null, // logo
+  'Viva o momento',
+  'A vida é feita de pausas boas.',
+  'Respirar. Sentir. Brindar.',
+  'Um gole. Um instante só seu.',
+  'Chá de verdade. Sabores naturais de frutas.',
+  'Sem açúcar.',
+  'Sem conservantes.',
+  'Bora! Tem um Feel Good esperando por você.',
 ];
 
-// Cada frase ocupa 1/3 do scroll da seção
-// Frase 1: 0.0 → 0.33, Frase 2: 0.33 → 0.66, Frase 3: 0.66 → 1.0
 function PhraseItem({ text, scrollYProgress, index, total }) {
   const start = index / total;
   const mid = start + 0.5 / total;
@@ -17,19 +24,31 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
 
   const opacity = useTransform(
     scrollYProgress,
-    [start, start + 0.08, mid, end - 0.08, end],
+    [start, start + 0.06, mid, end - 0.06, end],
     [0, 1, 1, 1, 0]
   );
   const y = useTransform(
     scrollYProgress,
-    [start, start + 0.08, end - 0.08, end],
+    [start, start + 0.06, end - 0.06, end],
     [40, 0, 0, -40]
   );
+
+  // Logo
+  if (text === null) {
+    return (
+      <motion.div
+        style={{ opacity, y }}
+        className="absolute inset-0 flex items-center justify-center"
+      >
+        <img src={LOGO_URL} alt="Feel Good" className="w-48 md:w-72 drop-shadow-2xl" />
+      </motion.div>
+    );
+  }
 
   return (
     <motion.p
       style={{ opacity, y }}
-      className="absolute inset-0 flex items-center justify-center text-white text-xl sm:text-3xl md:text-5xl font-playfair font-bold text-center px-8 md:px-16 leading-tight drop-shadow-lg"
+      className="absolute inset-0 flex items-center justify-center text-white text-2xl sm:text-4xl md:text-6xl font-playfair font-bold text-center px-8 md:px-24 leading-tight drop-shadow-lg"
     >
       {text}
     </motion.p>
@@ -51,7 +70,7 @@ export default function HeroSection({ get }) {
 
   return (
     // Container alto para criar o espaço de scroll
-    <div ref={containerRef} style={{ height: '300vh' }}>
+    <div ref={containerRef} style={{ height: '900vh' }}>
       {/* Seção sticky que permanece visível durante o scroll */}
       <section
         className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"

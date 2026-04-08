@@ -44,12 +44,14 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
   }
 
   return (
-    <motion.p
+    <motion.div
       style={{ opacity, y }}
-      className="absolute inset-0 flex items-center justify-center text-white text-2xl sm:text-4xl md:text-6xl font-playfair font-bold text-center px-8 md:px-24 leading-tight drop-shadow-lg whitespace-pre-line"
+      className="absolute inset-0 flex items-center justify-center"
     >
-      {text}
-    </motion.p>
+      <p className="text-white text-2xl sm:text-4xl md:text-6xl font-playfair font-bold text-center px-8 md:px-24 leading-tight drop-shadow-lg whitespace-pre-line">
+        {text}
+      </p>
+    </motion.div>
   );
 }
 

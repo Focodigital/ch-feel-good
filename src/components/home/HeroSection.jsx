@@ -10,10 +10,10 @@ const PHRASES = [
   'A vida é feita de pausas boas.',
   'Respirar. Sentir. Brindar.',
   'Um gole. Um instante só seu.',
-  'Chá de verdade. Sabores naturais de frutas.',
+  'Chá de verdade.\nSabores naturais de frutas.',
   'Sem açúcar.',
   'Sem conservantes.',
-  'Bora! Tem um Feel Good esperando por você.',
+  'Bora! Tem um Feel Good\nEsperando por você.',
 ];
 
 function PhraseItem({ text, scrollYProgress, index, total }) {
@@ -46,7 +46,7 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
   return (
     <motion.p
       style={{ opacity, y }}
-      className="absolute inset-0 flex items-center justify-center text-white text-2xl sm:text-4xl md:text-6xl font-playfair font-bold text-center px-8 md:px-24 leading-tight drop-shadow-lg"
+      className="absolute inset-0 flex items-center justify-center text-white text-2xl sm:text-4xl md:text-6xl font-playfair font-bold text-center px-8 md:px-24 leading-tight drop-shadow-lg whitespace-pre-line"
     >
       {text}
     </motion.p>

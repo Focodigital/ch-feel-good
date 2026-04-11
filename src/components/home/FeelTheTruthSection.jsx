@@ -20,7 +20,7 @@ export default function FeelTheTruthSection() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
 
         {/* Left: Text — wider column */}
-        <div className="w-full md:w-96 shrink-0 text-white">
+        <div className="w-full md:w-[480px] shrink-0 text-white">
           <h2 className="font-nunito font-extrabold leading-tight mb-4" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)' }}>
             Feel The Truth,<br />Feel The Moment
           </h2>
@@ -37,9 +37,8 @@ export default function FeelTheTruthSection() {
         </div>
 
         {/* Right: Icons grid 4+3 */}
-        <div className="flex-1 flex flex-col items-center gap-3">
-          {/* Row 1: 4 icons */}
-          <div className="grid grid-cols-4 gap-3 md:gap-5 w-full">
+        <div className="flex-1 flex flex-col items-center gap-1">
+          <div className="grid grid-cols-4 gap-1 md:gap-2 w-full">
             {ICONS.slice(0, 4).map((icon, i) => (
               <div key={i} className="flex justify-center">
                 <img
@@ -52,7 +51,7 @@ export default function FeelTheTruthSection() {
             ))}
           </div>
           {/* Row 2: 3 icons, aligned to left 3 cols */}
-          <div className="grid grid-cols-4 gap-3 md:gap-5 w-full">
+          <div className="grid grid-cols-4 gap-1 md:gap-2 w-full">
             {ICONS.slice(4).map((icon, i) => (
               <div key={i} className="flex justify-center">
                 <img

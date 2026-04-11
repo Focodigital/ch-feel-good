@@ -489,6 +489,7 @@ function StoresTab({ stores, queryClient }) {
 function BlogTab({ blogPosts, queryClient }) {
   const [editingPost, setEditingPost] = useState(null);
   const [showDialog, setShowDialog] = useState(false);
+  const [updatingImage, setUpdatingImage] = useState(false);
 
   const savePost = async (data) => {
     if (editingPost?.id) {
@@ -509,14 +510,33 @@ function BlogTab({ blogPosts, queryClient }) {
     toast.success('Post excluído');
   };
 
+  const updatePorQueFeelGoodImage = async () => {
+    setUpdatingImage(true);
+    try {
+      await base44.functions.invoke('updateBlogPostImage', {});
+      queryClient.invalidateQueries({ queryKey: ['admin-blog'] });
+      toast.success('Imagem atualizada com sucesso!');
+    } catch (error) {
+      toast.error('Erro ao atualizar imagem: ' + error.message);
+    } finally {
+      setUpdatingImage(false);
+    }
+  };
+
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-gray-900">Posts do Blog ({blogPosts.length})</h2>
-        <Button onClick={() => { setEditingPost({}); setShowDialog(true); }}
-          className="bg-[#1B5E3B] hover:bg-[#0F3A24]">
-          <Plus className="w-4 h-4 mr-2" /> Novo Post
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={updatePorQueFeelGoodImage} disabled={updatingImage}
+            className="bg-blue-600 hover:bg-blue-700">
+            {updatingImage ? 'Atualizando...' : '🖼️ Atualizar capa Por que Feel Good?'}
+          </Button>
+          <Button onClick={() => { setEditingPost({}); setShowDialog(true); }}
+            className="bg-[#1B5E3B] hover:bg-[#0F3A24]">
+            <Plus className="w-4 h-4 mr-2" /> Novo Post
+          </Button>
+        </div>
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         {blogPosts.map(p => (

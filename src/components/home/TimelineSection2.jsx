@@ -48,13 +48,7 @@ export default function TimelineSection2({ get }) {
   const item = ITEMS[current];
 
   return (
-    <section className="w-full bg-white py-8 md:py-16" aria-label="Nossa história">
-      <h2
-        className="text-center font-nunito font-extrabold text-[#1B5E3B] mb-8"
-        style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
-      >
-        Nossa história
-      </h2>
+    <section className="w-full bg-white pt-0 pb-6" aria-label="Nossa história">
 
       {/* Slide */}
       <div className="relative w-full select-none">

@@ -1,17 +1,23 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Instagram } from 'lucide-react';
-
-const photos = [
-  'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop',
-  'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop',
-  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop',
-  'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=400&fit=crop',
-  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop',
-  'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=400&fit=crop',
-];
+import { base44 } from '@/api/base44Client';
+import { ArrowRight } from 'lucide-react';
 
 export default function NovidadesSection() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchPosts() {
+      const data = await base44.entities.BlogPost.list('-published_date', 6);
+      setPosts(data || []);
+      setLoading(false);
+    }
+    fetchPosts();
+  }, []);
+
+  if (loading) return null;
+
   return (
     <section className="py-20 md:py-28 bg-white" aria-labelledby="novidades-title">
       <div className="max-w-7xl mx-auto px-6">
@@ -30,26 +36,31 @@ export default function NovidadesSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {photos.map((url, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="relative group overflow-hidden rounded-2xl aspect-square"
-            >
-              <img
-                src={url}
-                alt={`Novidade Feel Good ${i + 1}`}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-[#1B5E3B]/0 group-hover:bg-[#1B5E3B]/40 transition-all duration-300 flex items-center justify-center">
-                <Instagram className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 auto-rows-[200px] md:auto-rows-[250px]">
+          {posts.map((post, i) => {
+            const mosaicClass = i === 0 ? 'md:col-span-2 md:row-span-2' : i === 1 ? 'md:row-span-2' : '';
+            return (
+              <motion.a
+                key={post.id}
+                href={`/BlogPost?id=${post.id}`}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className={`relative group overflow-hidden rounded-2xl cursor-pointer ${mosaicClass}`}
+              >
+                <img
+                  src={post.featured_image}
+                  alt={post.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+                  <h3 className="text-white font-semibold text-center px-4 line-clamp-2 mb-2">{post.title}</h3>
+                  <ArrowRight className="w-6 h-6 text-white" />
+                </div>
+              </motion.a>
+            );
+          })}
         </div>
 
         <motion.div
@@ -60,13 +71,11 @@ export default function NovidadesSection() {
           className="mt-10 text-center"
         >
           <a
-            href="https://www.instagram.com/chafeelgood/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/Blog"
             className="inline-flex items-center gap-2 px-8 py-3 bg-[#1B5E3B] text-white rounded-full font-medium hover:bg-[#0F3A24] transition-colors shadow-lg"
           >
-            <Instagram className="w-5 h-5" />
-            Seguir no Instagram
+            Ver Todos os Posts
+            <ArrowRight className="w-5 h-5" />
           </a>
         </motion.div>
       </div>

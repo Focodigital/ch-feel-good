@@ -49,7 +49,6 @@ export default function Home() {
       <FindStoreSection />
       <ProductsSection get={get} products={products} />
       <ManifestoSection get={get} />
-      <StoreLogosSection />
       <BlogSection posts={blogPosts} />
       <FooterSection get={get} products={products} />
     </div>

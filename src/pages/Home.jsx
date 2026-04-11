@@ -15,6 +15,7 @@ import FooterSection from '../components/home/FooterSection';
 import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
 import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
+import FeelTheTruthSection from '../components/home/FeelTheTruthSection';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();
@@ -44,6 +45,7 @@ export default function Home() {
       <TimelineSection2 get={get} />
       <NossosSaboresSection products={products} />
       <PorQueFeelGoodSection />
+      <FeelTheTruthSection />
       <ProductsSection get={get} products={products} />
       <WhyFeelGoodSection />
       <NovidadesSection />

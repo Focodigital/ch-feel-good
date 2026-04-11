@@ -64,6 +64,7 @@ export default function TimelineSection2({ get }) {
           alt={item.year}
           className="w-full object-contain"
           draggable={false}
+          style={{ marginBottom: '-10%' }}
         />
 
         {/* Nav arrows */}
@@ -86,14 +87,14 @@ export default function TimelineSection2({ get }) {
       </div>
 
       {/* Text below image */}
-      <div className="flex justify-center mt-4 px-6">
+      <div className="flex justify-center mt-1 px-6">
         <p className="text-gray-600 text-sm md:text-base leading-relaxed text-center max-w-xl">
           {get(item.key, item.defaultText)}
         </p>
       </div>
 
       {/* Bullets */}
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center gap-2 mt-3">
         {ITEMS.map((_, i) => (
           <button
             key={i}

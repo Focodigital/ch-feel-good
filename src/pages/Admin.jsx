@@ -149,6 +149,15 @@ const TIMELINE_KEYS = [
   { key: 'timeline_2026_text', label: '📅 Linha do Tempo – 2026' },
 ];
 
+const TIMELINE2_KEYS = [
+  { key: 'timeline2_2007_text', label: '📅 Nova Linha do Tempo – 2007' },
+  { key: 'timeline2_2012_text', label: '📅 Nova Linha do Tempo – 2012-2014' },
+  { key: 'timeline2_2017_text', label: '📅 Nova Linha do Tempo – 2017-2018' },
+  { key: 'timeline2_2022_text', label: '📅 Nova Linha do Tempo – 2022' },
+  { key: 'timeline2_2023_text', label: '📅 Nova Linha do Tempo – 2023' },
+  { key: 'timeline2_2026_text', label: '📅 Nova Linha do Tempo – 2026' },
+];
+
 function ContentTab({ siteContents, queryClient }) {
   const textContents = siteContents.filter(c => c.content_type === 'text');
   const imageContents = siteContents.filter(c => c.content_type === 'image' || c.content_type === 'video');
@@ -225,6 +234,23 @@ function ContentTab({ siteContents, queryClient }) {
         <CardHeader><CardTitle className="flex items-center gap-2">📅 Linha do Tempo</CardTitle></CardHeader>
         <CardContent className="space-y-6">
           {TIMELINE_KEYS.map(({ key, label }) => {
+            const found = siteContents.find(c => c.section_key === key);
+            return found ? (
+              <ContentField key={found.id} content={found} onSave={updateContent} />
+            ) : (
+              <div key={key} className="flex items-center gap-3">
+                <span className="text-sm text-gray-500">{label}</span>
+                <Button size="sm" variant="outline" onClick={() => ensureTimelineField(key, label)}>+ Criar campo</Button>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="flex items-center gap-2">📅 Nova Linha do Tempo (v2)</CardTitle></CardHeader>
+        <CardContent className="space-y-6">
+          {TIMELINE2_KEYS.map(({ key, label }) => {
             const found = siteContents.find(c => c.section_key === key);
             return found ? (
               <ContentField key={found.id} content={found} onSave={updateContent} />

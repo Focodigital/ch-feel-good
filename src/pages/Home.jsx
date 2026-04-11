@@ -13,6 +13,7 @@ import StoreLogosSection from '../components/home/StoreLogosSection';
 import BlogSection from '../components/home/BlogSection';
 import FooterSection from '../components/home/FooterSection';
 import TimelineSection from '../components/home/TimelineSection';
+import TimelineSection2 from '../components/home/TimelineSection2';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();
@@ -40,6 +41,7 @@ export default function Home() {
       <HeroSection get={get} />
       <AboutSection get={get} />
       <TimelineSection get={get} />
+      <TimelineSection2 get={get} />
       <ProductsSection get={get} products={products} />
       <WhyFeelGoodSection />
       <NovidadesSection />

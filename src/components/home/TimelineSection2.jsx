@@ -58,7 +58,7 @@ export default function TimelineSection2({ get }) {
           alt={item.year}
           className="w-full object-contain"
           draggable={false}
-          style={{ marginBottom: '-10%' }}
+
         />
 
         {/* Nav arrows */}

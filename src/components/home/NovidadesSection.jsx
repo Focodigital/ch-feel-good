@@ -39,9 +39,12 @@ export default function NovidadesSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 auto-rows-[200px] md:auto-rows-[250px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 auto-rows-[180px] md:auto-rows-[220px]">
           {posts.map((post, i) => {
-            const mosaicClass = i === 0 ? 'md:col-span-2 md:row-span-2' : i === 1 ? 'md:row-span-2' : '';
+            let mosaicClass = '';
+            if (i === 0) mosaicClass = 'md:col-span-2 md:row-span-2';
+            if (i === 1) mosaicClass = 'md:col-span-1 md:row-span-2';
+            if (i === 3) mosaicClass = 'md:col-span-2';
             return (
               <motion.a
                 key={post.id}
@@ -50,38 +53,38 @@ export default function NovidadesSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
-                className={`relative group overflow-hidden rounded-2xl cursor-pointer ${mosaicClass}`}
+                className={`relative group overflow-hidden rounded-3xl cursor-pointer shadow-lg hover:shadow-xl transition-shadow ${mosaicClass}`}
               >
                 <img
                   src={post.featured_image}
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/60 group-hover:from-black/70 group-hover:to-black/80 transition-all duration-300 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
-                  <h3 className="text-white font-bold text-center px-4 text-lg leading-tight mb-3">{post.title}</h3>
-                  <ArrowRight className="w-6 h-6 text-white" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70 group-hover:from-black/60 group-hover:via-black/70 group-hover:to-black/90 transition-all duration-300 flex flex-col items-center justify-center">
+                  <h3 className="text-white font-bold text-center px-4 text-sm md:text-base leading-tight">{post.title}</h3>
+                  <ArrowRight className="w-5 h-5 md:w-6 md:h-6 text-white mt-2" />
                 </div>
               </motion.a>
             );
           })}
-        </div>
+          </div>
 
-        <motion.div
+          <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-10 text-center"
-        >
-          <a
-            href="/Blog"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-[#1B5E3B] text-white rounded-full font-medium hover:bg-[#0F3A24] transition-colors shadow-lg"
           >
-            Ver Todos os Posts
-            <ArrowRight className="w-5 h-5" />
+          <a
+           href="/Blog"
+           className="inline-flex items-center gap-2 px-8 py-3 bg-[#1B5E3B] text-white rounded-full font-medium hover:bg-[#0F3A24] transition-colors shadow-lg"
+          >
+           Ver Todos os Posts
+           <ArrowRight className="w-5 h-5" />
           </a>
-        </motion.div>
-      </div>
-    </section>
+          </motion.div>
+          </div>
+          </section>
   );
 }

@@ -3,37 +3,37 @@ import React, { useState } from 'react';
 const ITEMS = [
   {
     year: '2007',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7d02bb25b_1.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a91aeac73_1.png',
     defaultText: 'Sinal verde para o chá verde, o pioneiro em chás saudáveis zero caloria. Começava ali uma história de sucesso, do tamanho de uma lata 330 ml.',
     key: 'timeline2_2007_text',
   },
   {
     year: '2012-2014',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/bfe6e7a11_2.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c4dfc1c8_2.png',
     defaultText: 'As prateleiras já estavam coloridas: chá verde, branco, vermelho... um portfólio amplo e consolidado, com sucessos recentes como o queridinho chá branco com lichia.',
     key: 'timeline2_2012_text',
   },
   {
     year: '2017-2018',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/bdb65e8f7_3.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/87c0fc481_3.png',
     defaultText: 'O tempo das frutas exóticas. Chá amarelo com a superfruta Physalis, chá branco com Pitaya, a "fruta do dragão." Cores e sabores na boca do povo.',
     key: 'timeline2_2017_text',
   },
   {
     year: '2022',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/5e050b5c9_4.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a26b05f1c_4.png',
     defaultText: 'De cara nova! Aqui, ganhamos novas versões de embalagem. Por exemplo, o lançamento da de 200ml para o nosso público "on the go".',
     key: 'timeline2_2022_text',
   },
   {
     year: '2023',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f33344dd6_5.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/41f0a0fae_5.png',
     defaultText: 'O lançamento do Chá Verde com Yuzu, direto do Japão. A última tendência em sabores cítricos.',
     key: 'timeline2_2023_text',
   },
   {
     year: '2026',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ac08f7fcd_6.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ab7520a3f_6.png',
     defaultText: 'Aguarde novidades!',
     key: 'timeline2_2026_text',
   },

@@ -5,16 +5,15 @@ import { useQuery } from '@tanstack/react-query';
 import useSiteContent from '../components/home/useSiteContent';
 import HeroSection from '../components/home/HeroSection';
 import AboutSection from '../components/home/AboutSection';
-import ProductsSection from '../components/home/ProductsSection';
 import NovidadesSection from '../components/home/NovidadesSection';
 import VideoHeroFullWidth from '../components/home/VideoHeroFullWidth';
 import FindStoreSection from '../components/home/FindStoreSection';
 import ManifestoSection from '../components/home/ManifestoSection';
 import StoreLogosSection from '../components/home/StoreLogosSection';
-import BlogSection from '../components/home/BlogSection';
 import FooterSection from '../components/home/FooterSection';
 import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
+import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();
@@ -46,9 +45,7 @@ export default function Home() {
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />
-      <ProductsSection get={get} products={products} />
-      <ManifestoSection get={get} />
-      <BlogSection posts={blogPosts} />
+      <PorQueFeelGoodSection />
       <FooterSection get={get} products={products} />
     </div>
   );

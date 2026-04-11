@@ -13,18 +13,18 @@ const ICONS = [
 export default function FeelTheTruthSection() {
   return (
     <section
-      className="w-full py-14 md:py-20 px-6 md:px-12"
+      className="w-full py-12 md:py-16 px-6 md:px-16"
       style={{ backgroundColor: '#1B5E3B' }}
       aria-label="Feel The Truth, Feel The Moment"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-12">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16">
 
-        {/* Left: Text */}
-        <div className="w-full md:w-80 text-white md:pr-4">
-          <h2 className="font-nunito font-extrabold leading-tight mb-4" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}>
+        {/* Left: Text — wider column */}
+        <div className="w-full md:w-96 shrink-0 text-white">
+          <h2 className="font-nunito font-extrabold leading-tight mb-4" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)' }}>
             Feel The Truth,<br />Feel The Moment
           </h2>
-          <p className="text-white/70 text-sm mb-5 font-medium tracking-wide">
+          <p className="text-white/70 text-sm mb-5 font-medium">
             Leveza de verdade não precisa esconder nada.
           </p>
           <p className="text-white/80 text-sm leading-relaxed mb-4">
@@ -36,33 +36,35 @@ export default function FeelTheTruthSection() {
           </p>
         </div>
 
-        {/* Right: Icons 4+3 grid */}
-        <div className="flex-1 flex flex-col items-center gap-4 md:gap-6">
+        {/* Right: Icons grid 4+3 */}
+        <div className="flex-1 flex flex-col items-center gap-3">
           {/* Row 1: 4 icons */}
-          <div className="flex justify-center gap-4 md:gap-8">
+          <div className="grid grid-cols-4 gap-3 md:gap-5 w-full">
             {ICONS.slice(0, 4).map((icon, i) => (
-              <div key={i} className="flex flex-col items-center">
+              <div key={i} className="flex justify-center">
                 <img
                   src={icon.src}
                   alt={icon.label}
-                  className="w-20 h-20 md:w-24 md:h-24 object-contain"
+                  className="w-24 h-24 md:w-28 md:h-28 object-contain"
                   draggable={false}
                 />
               </div>
             ))}
           </div>
-          {/* Row 2: 3 icons */}
-          <div className="flex justify-center gap-4 md:gap-8">
+          {/* Row 2: 3 icons, aligned to left 3 cols */}
+          <div className="grid grid-cols-4 gap-3 md:gap-5 w-full">
             {ICONS.slice(4).map((icon, i) => (
-              <div key={i} className="flex flex-col items-center">
+              <div key={i} className="flex justify-center">
                 <img
                   src={icon.src}
                   alt={icon.label}
-                  className="w-20 h-20 md:w-24 md:h-24 object-contain"
+                  className="w-24 h-24 md:w-28 md:h-28 object-contain"
                   draggable={false}
                 />
               </div>
             ))}
+            {/* empty placeholder to keep grid alignment */}
+            <div />
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const PRODUCTS = [
   {
@@ -53,9 +53,22 @@ const PRODUCTS = [
 
 export default function NossosSaboresSection() {
   const [current, setCurrent] = useState(0);
+  const timerRef = useRef(null);
 
-  const prev = () => setCurrent(i => Math.max(0, i - 1));
-  const next = () => setCurrent(i => Math.min(PRODUCTS.length - 1, i + 1));
+  const resetTimer = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setCurrent(i => (i + 1) % PRODUCTS.length);
+    }, 15000);
+  };
+
+  useEffect(() => {
+    resetTimer();
+    return () => clearInterval(timerRef.current);
+  }, []);
+
+  const prev = () => { setCurrent(i => Math.max(0, i - 1)); resetTimer(); };
+  const next = () => { setCurrent(i => Math.min(PRODUCTS.length - 1, i + 1)); resetTimer(); };
 
   const activeProduct = PRODUCTS[current];
 
@@ -140,7 +153,7 @@ export default function NossosSaboresSection() {
         {PRODUCTS.map((_, i) => (
           <button
             key={i}
-            onClick={() => setCurrent(i)}
+            onClick={() => { setCurrent(i); resetTimer(); }}
             className="w-2.5 h-2.5 rounded-full transition-colors"
             style={{ backgroundColor: i === current ? activeProduct.color : '#d1d5db' }}
             aria-label={`Produto ${i + 1}`}

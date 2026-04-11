@@ -4,13 +4,13 @@ import { MapPin } from 'lucide-react';
 import { createPageUrl } from '@/utils';
 
 const STORE_LOGOS = [
-  { name: 'St. Marche', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/st-marche-1.png' },
-  { name: 'SYM', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/sym-1.png' },
-  { name: 'Carrefour', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/carrefour-1.png' },
-  { name: 'Mambo', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/mambo-1.png' },
-  { name: 'Pão de Açúcar', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/pao-acucar-1.png' },
-  { name: 'GPA', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/gpa-1.png' },
-  { name: 'Murrato', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/murrato-1.png' },
+  { name: 'St. Marche', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/st_marche_logo.png' },
+  { name: 'Yamauchi', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/yamauchi_logo.png' },
+  { name: 'Carrefour', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/carrefour_logo.png' },
+  { name: 'Mambo', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/mambo_logo.png' },
+  { name: 'Giga', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/giga_logo.png' },
+  { name: 'GPA', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/gpa_logo.png' },
+  { name: 'Muffato', logo: 'https://chafeelgood.com.br/wp-content/uploads/2025/01/muffato_logo.png' },
 ];
 
 export default function FindStoreSection() {
@@ -52,22 +52,7 @@ export default function FindStoreSection() {
           ))}
         </div>
 
-        {/* CTA Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex justify-center"
-        >
-          <a
-            href={createPageUrl('FindStore')}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-[#1B5E3B] text-white rounded-full font-medium hover:bg-[#0F3A24] transition-colors shadow-lg"
-          >
-            <MapPin className="w-5 h-5" />
-            Encontre o ponto de venda mais próximo
-          </a>
-        </motion.div>
+
       </div>
     </section>
   );

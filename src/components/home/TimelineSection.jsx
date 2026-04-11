@@ -116,13 +116,7 @@ export default function TimelineSection({ get }) {
         {/* Track */}
         <div
           className="flex"
-          style={{
-            width: `${ITEMS.length * 100}vw`,
-            backgroundImage: `url(${WAVE_URL})`,
-            backgroundRepeat: 'repeat-x',
-            backgroundSize: '100vw 60px',
-            backgroundPosition: '0 80px',
-          }}
+          style={{ width: `${ITEMS.length * 100}vw` }}
         >
           {ITEMS.map((item) => (
             <div

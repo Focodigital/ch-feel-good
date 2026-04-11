@@ -16,7 +16,6 @@ import BlogSection from '../components/home/BlogSection';
 import FooterSection from '../components/home/FooterSection';
 import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
-import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
 import FeelTheTruthSection from '../components/home/FeelTheTruthSection';
 
 export default function Home() {
@@ -46,13 +45,11 @@ export default function Home() {
       <AboutSection get={get} />
       <TimelineSection2 get={get} />
       <NossosSaboresSection products={products} />
-      <PorQueFeelGoodSection />
       <FeelTheTruthSection />
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />
       <ProductsSection get={get} products={products} />
-      <WhyFeelGoodSection />
       <ManifestoSection get={get} />
       <StoreLogosSection />
       <BlogSection posts={blogPosts} />

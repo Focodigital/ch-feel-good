@@ -59,24 +59,27 @@ export default function TimelineSection2({ get }) {
       {/* Slide */}
       <div className="relative w-full select-none">
 
-        {/* Mobile: zoom in centered on the leaf/date */}
+        {/* Mobile */}
         <div className="block md:hidden overflow-hidden" style={{ height: '180px' }}>
           <img
             src={item.img}
             alt={item.year}
             className="w-full"
             draggable={false}
-            style={{ transform: 'scale(2.4)', transformOrigin: item.mobileOrigin, marginTop: '60px' }}
+            style={{ transform: 'scale(2.4)', transformOrigin: '50% 38%', marginTop: '60px' }}
           />
         </div>
 
-        {/* Desktop: full image */}
-        <img
-          src={item.img}
-          alt={item.year}
-          className="hidden md:block w-full object-contain"
-          draggable={false}
-        />
+        {/* Desktop: zoom centered on leaf+year */}
+        <div className="hidden md:block overflow-hidden" style={{ height: '320px' }}>
+          <img
+            src={item.img}
+            alt={item.year}
+            className="w-full"
+            draggable={false}
+            style={{ transform: 'scale(1.8)', transformOrigin: '50% 38%', marginTop: '80px' }}
+          />
+        </div>
 
         {/* Nav arrows */}
         <button

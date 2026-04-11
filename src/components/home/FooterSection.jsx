@@ -8,7 +8,7 @@ export default function FooterSection({ get, products }) {
     <footer className="relative bg-[#0F3A24] text-white overflow-hidden">
       {/* Decorative image */}
       <div className="absolute top-0 right-0 w-48 h-48 opacity-10">
-        <img src={get('footer_image')} alt="" className="w-full h-full object-contain" />
+        <img src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/e25023e67_img-rodape-inteira.png" alt="" className="w-full h-full object-contain" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">

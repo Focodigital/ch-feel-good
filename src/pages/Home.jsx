@@ -46,9 +46,9 @@ export default function Home() {
       <NossosSaboresSection products={products} />
       <PorQueFeelGoodSection />
       <FeelTheTruthSection />
+      <NovidadesSection />
       <ProductsSection get={get} products={products} />
       <WhyFeelGoodSection />
-      <NovidadesSection />
       <ManifestoSection get={get} />
       <StoreLogosSection />
       <BlogSection posts={blogPosts} />

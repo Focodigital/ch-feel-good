@@ -21,7 +21,7 @@ export default function FeelTheTruthSection() {
 
         {/* Left: Text — wider column */}
         <div className="w-full md:w-[480px] shrink-0 text-white">
-          <h2 className="font-nunito font-extrabold leading-tight mb-4" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)' }}>
+          <h2 className="font-nunito font-extrabold leading-tight mb-4 whitespace-nowrap" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)' }}>
             Feel The Truth,<br />Feel The Moment
           </h2>
           <p className="text-white/70 text-sm mb-5 font-medium">

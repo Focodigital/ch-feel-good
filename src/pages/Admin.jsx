@@ -140,6 +140,15 @@ export default function Admin() {
   );
 }
 
+const TIMELINE_KEYS = [
+  { key: 'timeline_2007_text', label: '📅 Linha do Tempo – 2007' },
+  { key: 'timeline_2012_text', label: '📅 Linha do Tempo – 2012-2014' },
+  { key: 'timeline_2017_text', label: '📅 Linha do Tempo – 2017-2018' },
+  { key: 'timeline_2022_text', label: '📅 Linha do Tempo – 2022' },
+  { key: 'timeline_2023_text', label: '📅 Linha do Tempo – 2023' },
+  { key: 'timeline_2026_text', label: '📅 Linha do Tempo – 2026' },
+];
+
 function ContentTab({ siteContents, queryClient }) {
   const textContents = siteContents.filter(c => c.content_type === 'text');
   const imageContents = siteContents.filter(c => c.content_type === 'image' || c.content_type === 'video');
@@ -149,6 +158,14 @@ function ContentTab({ siteContents, queryClient }) {
     await base44.entities.SiteContent.update(id, { value });
     queryClient.invalidateQueries({ queryKey: ['admin-content'] });
     toast.success('Conteúdo salvo');
+  };
+
+  const ensureTimelineField = async (key, label) => {
+    const existing = siteContents.find(c => c.section_key === key);
+    if (!existing) {
+      await base44.entities.SiteContent.create({ section_key: key, section_name: label, content_type: 'text', value: '' });
+      queryClient.invalidateQueries({ queryKey: ['admin-content'] });
+    }
   };
 
   const createVideoEmbed = async () => {
@@ -201,6 +218,23 @@ function ContentTab({ siteContents, queryClient }) {
               </div>
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="flex items-center gap-2">📅 Linha do Tempo</CardTitle></CardHeader>
+        <CardContent className="space-y-6">
+          {TIMELINE_KEYS.map(({ key, label }) => {
+            const found = siteContents.find(c => c.section_key === key);
+            return found ? (
+              <ContentField key={found.id} content={found} onSave={updateContent} />
+            ) : (
+              <div key={key} className="flex items-center gap-3">
+                <span className="text-sm text-gray-500">{label}</span>
+                <Button size="sm" variant="outline" onClick={() => ensureTimelineField(key, label)}>+ Criar campo</Button>
+              </div>
+            );
+          })}
         </CardContent>
       </Card>
 

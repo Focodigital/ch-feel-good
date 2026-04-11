@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 
 export default function AboutSection({ get }) {
   return (
-    <section id="sobre" className="bg-white overflow-hidden" aria-labelledby="sobre-title">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
+    <section id="sobre" className="bg-white overflow-hidden w-full" aria-labelledby="sobre-title">
+      <div className="w-full py-12 md:py-16 px-6 md:px-16">
         <div className="grid md:grid-cols-2 gap-0 items-center">
 
           {/* Texto esquerda */}

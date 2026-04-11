@@ -22,7 +22,7 @@ export default function NovidadesSection() {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 bg-white" aria-labelledby="novidades-title">
+    <section className="py-20 md:py-28" style={{ backgroundColor: '#E8F4A0' }} aria-labelledby="novidades-title">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -138,9 +138,7 @@ export default function TimelineSection({ get }) {
                 />
               </div>
 
-              <p className="font-nunito font-extrabold text-[#1B5E3B] mt-4 text-xl">
-                {item.year}
-              </p>
+
 
               <p
                 className="text-gray-600 text-sm leading-relaxed text-center mt-3 px-8"

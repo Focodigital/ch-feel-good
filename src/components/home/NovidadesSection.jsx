@@ -11,7 +11,8 @@ export default function NovidadesSection() {
     async function fetchPosts() {
       try {
         const data = await base44.entities.BlogPost.list('-published_date', 6);
-        setPosts(data || []);
+        const filtered = (data || []).filter(post => post.title !== 'Por que feel good?');
+        setPosts(filtered);
       } catch (error) {
         console.error('Erro ao buscar posts:', error);
       } finally {

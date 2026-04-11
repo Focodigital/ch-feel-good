@@ -49,7 +49,6 @@
  */
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
-import FindStore from './pages/FindStore';
 import Admin from './pages/Admin';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
@@ -59,7 +58,6 @@ import __Layout from './Layout.jsx';
 export const PAGES = {
     "Home": Home,
     "ProductDetail": ProductDetail,
-    "FindStore": FindStore,
     "Admin": Admin,
     "Blog": Blog,
     "BlogPost": BlogPost,

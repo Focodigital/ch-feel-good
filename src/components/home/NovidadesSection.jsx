@@ -9,14 +9,17 @@ export default function NovidadesSection() {
 
   useEffect(() => {
     async function fetchPosts() {
-      const data = await base44.entities.BlogPost.list('-published_date', 6);
-      setPosts(data || []);
-      setLoading(false);
+      try {
+        const data = await base44.entities.BlogPost.list('-published_date', 6);
+        setPosts(data || []);
+      } catch (error) {
+        console.error('Erro ao buscar posts:', error);
+      } finally {
+        setLoading(false);
+      }
     }
     fetchPosts();
   }, []);
-
-  if (loading) return null;
 
   return (
     <section className="py-20 md:py-28 bg-white" aria-labelledby="novidades-title">

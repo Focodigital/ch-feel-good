@@ -52,19 +52,19 @@ export default function TimelineSection({ get }) {
   return (
     <section className="w-full bg-white overflow-hidden py-8 md:py-12" aria-label="Linha do tempo">
       {/* Wave + Leaf */}
-      <div className="relative w-full" style={{ minHeight: 300 }}>
-        {/* Wave line */}
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full pointer-events-none">
+      <div className="relative w-full" style={{ minHeight: 260 }}>
+        {/* Wave line spans full width */}
+        <div className="absolute inset-x-0 pointer-events-none" style={{ top: '55%' }}>
           <img
-            src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2bb0a4d19_img-onda-linha-do-tempo.png"
+            src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/12ece1b66_img-onda-linha-do-tempo.png"
             alt=""
             className="w-full h-auto"
             aria-hidden="true"
           />
         </div>
 
-        {/* Leaf carousel item */}
-        <div className="relative z-10 flex flex-col items-center">
+        {/* Leaf sits centered on the wave */}
+        <div className="relative z-10 flex flex-col items-center" style={{ paddingTop: 16 }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -77,8 +77,7 @@ export default function TimelineSection({ get }) {
               <img
                 src={item.leafImg}
                 alt={item.year}
-                className="w-40 md:w-56 object-contain"
-                style={{ marginBottom: -8 }}
+                className="w-40 md:w-52 object-contain"
               />
             </motion.div>
           </AnimatePresence>

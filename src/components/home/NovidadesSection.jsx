@@ -40,7 +40,7 @@ export default function NovidadesSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 auto-rows-[180px] md:auto-rows-[220px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 auto-rows-[150px] md:auto-rows-[220px]">
           {posts.map((post, i) => {
             let mosaicClass = '';
             if (i === 0) mosaicClass = 'md:col-span-2 md:row-span-2';

@@ -58,8 +58,8 @@ export default function TimelineSection({ get }) {
           <img
             src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2bb0a4d19_img-onda-linha-do-tempo.png"
             alt=""
-            className="w-full object-cover"
-            style={{ height: 80 }}
+            className="w-full"
+            style={{ height: 60, objectFit: 'fill' }}
             aria-hidden="true"
           />
         </div>

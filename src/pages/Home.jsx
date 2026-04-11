@@ -42,10 +42,10 @@ export default function Home() {
       <AboutSection get={get} />
       <TimelineSection2 get={get} />
       <NossosSaboresSection products={products} />
+      <PorQueFeelGoodSection />
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />
-      <PorQueFeelGoodSection />
       <FooterSection get={get} products={products} />
     </div>
   );

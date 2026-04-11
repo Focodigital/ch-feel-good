@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function AboutSection({ get }) {
   return (
-    <section id="sobre" className="bg-white py-16 md:py-24 overflow-hidden" aria-labelledby="sobre-title">
+    <section id="sobre" className="bg-white py-20 md:py-32 overflow-hidden" aria-labelledby="sobre-title">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
 
@@ -45,9 +45,9 @@ export default function AboutSection({ get }) {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/836101d75_img-home-sobre.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f854d6cec_img-home-sobre.png"
               alt="Frutas naturais Feel Good"
-              className="w-full max-w-xl object-contain"
+              className="w-full max-w-2xl object-contain scale-110"
             />
           </motion.div>
 

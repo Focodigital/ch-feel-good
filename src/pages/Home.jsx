@@ -8,6 +8,7 @@ import AboutSection from '../components/home/AboutSection';
 import ProductsSection from '../components/home/ProductsSection';
 import WhyFeelGoodSection from '../components/home/WhyFeelGoodSection';
 import NovidadesSection from '../components/home/NovidadesSection';
+import VideoHeroFullWidth from '../components/home/VideoHeroFullWidth';
 import ManifestoSection from '../components/home/ManifestoSection';
 import StoreLogosSection from '../components/home/StoreLogosSection';
 import BlogSection from '../components/home/BlogSection';
@@ -47,6 +48,7 @@ export default function Home() {
       <PorQueFeelGoodSection />
       <FeelTheTruthSection />
       <NovidadesSection />
+      <VideoHeroFullWidth />
       <ProductsSection get={get} products={products} />
       <WhyFeelGoodSection />
       <ManifestoSection get={get} />

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const ITEMS = [
@@ -17,7 +17,7 @@ const ITEMS = [
   {
     year: '2017-2018',
     leafImg: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d278ce677_img-2017-2018.png',
-    defaultText: 'Eu sei o que vocês beberam nos verões passados. O tempo das frutas exóticas. Chá amarelo com a superfruta Physalis, chá branco com Pitaya, a "fruta do dragão."',
+    defaultText: 'O tempo das frutas exóticas. Chá amarelo com a superfruta Physalis, chá branco com Pitaya, a "fruta do dragão." Cores e sabores na boca do povo.',
     key: 'timeline_2017_text',
   },
   {
@@ -40,7 +40,6 @@ const ITEMS = [
   },
 ];
 
-const ITEM_WIDTH = 280;
 const WAVE_URL = 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/12ece1b66_img-onda-linha-do-tempo.png';
 
 export default function TimelineSection({ get }) {
@@ -69,8 +68,6 @@ export default function TimelineSection({ get }) {
     if (trackRef.current) trackRef.current.style.cursor = 'grab';
   };
 
-  const totalWidth = ITEMS.length * ITEM_WIDTH;
-
   return (
     <section className="w-full bg-white overflow-hidden py-8 md:py-16" aria-label="Linha do tempo">
       {/* Title */}
@@ -78,70 +75,72 @@ export default function TimelineSection({ get }) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-center font-nunito font-extrabold text-[#1B5E3B] mb-8 md:mb-12"
+        className="text-center font-nunito font-extrabold text-[#1B5E3B] mb-10"
         style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
       >
         Nossa história
       </motion.h2>
 
-      {/* Scrollable track */}
+      {/* Scrollable area */}
       <div
         ref={trackRef}
         className="overflow-x-auto hide-scrollbar"
-        style={{ cursor: 'grab', userSelect: 'none' }}
+        style={{
+          cursor: 'grab',
+          userSelect: 'none',
+          scrollSnapType: 'x mandatory',
+        }}
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUp}
         onMouseLeave={onMouseUp}
       >
-        {/* Inner container — wide enough for all items */}
-        <div className="relative" style={{ width: totalWidth, minWidth: '100%' }}>
-
-          {/* Wave line — positioned vertically in the middle of leaf area */}
-          <div
-            className="absolute left-0 right-0 pointer-events-none"
-            style={{ top: 60, height: 40 }}
-          >
-            <img
-              src={WAVE_URL}
-              alt=""
-              aria-hidden="true"
-              className="w-full h-full"
-              style={{ objectFit: 'fill' }}
-              draggable={false}
-            />
-          </div>
-
-          {/* Items row */}
-          <div className="flex" style={{ width: totalWidth }}>
-            {ITEMS.map((item, i) => (
-              <div
-                key={item.year}
-                className="flex flex-col items-center"
-                style={{ width: ITEM_WIDTH, flexShrink: 0, paddingTop: 0 }}
-              >
-                {/* Leaf image — sits on the wave */}
-                <div style={{ height: 140, display: 'flex', alignItems: 'flex-end' }}>
-                  <img
-                    src={item.leafImg}
-                    alt={item.year}
-                    draggable={false}
-                    style={{ width: 100, objectFit: 'contain', display: 'block' }}
-                  />
-                </div>
-
-                {/* Year */}
-                <p className="font-nunito font-extrabold text-[#1B5E3B] mt-3 text-lg">
-                  {item.year}
-                </p>
-
-                {/* Description */}
-                <p className="text-gray-600 text-xs leading-relaxed text-center mt-2 px-4" style={{ maxWidth: 220 }}>
-                  {get(item.key, item.defaultText)}
-                </p>
+        {/* Track: wave as repeating background behind items */}
+        <div
+          className="flex"
+          style={{
+            width: `${ITEMS.length * 100}vw`,
+            backgroundImage: `url(${WAVE_URL})`,
+            backgroundRepeat: 'repeat-x',
+            backgroundSize: 'auto 32px',
+            backgroundPosition: '0 140px', /* aligns wave at leaf base */
+          }}
+        >
+          {ITEMS.map((item) => (
+            <div
+              key={item.year}
+              className="flex flex-col items-center"
+              style={{
+                width: '100vw',
+                flexShrink: 0,
+                scrollSnapAlign: 'center',
+                paddingBottom: 40,
+              }}
+            >
+              {/* Leaf on top of wave */}
+              <div style={{ position: 'relative', zIndex: 2 }}>
+                <img
+                  src={item.leafImg}
+                  alt={item.year}
+                  draggable={false}
+                  style={{ width: 160, objectFit: 'contain', display: 'block' }}
+                />
               </div>
-            ))}
-          </div>
+
+              {/* Year label */}
+              <p className="font-nunito font-extrabold text-[#1B5E3B] mt-4 text-xl">
+                {item.year}
+              </p>
+
+              {/* Description */}
+              <p
+                className="text-gray-600 text-sm leading-relaxed text-center mt-3 px-8"
+                style={{ maxWidth: 360 }}
+              >
+                {get(item.key, item.defaultText)}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const ITEMS = [
@@ -43,6 +43,7 @@ const ITEMS = [
 const WAVE_URL = 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/12ece1b66_img-onda-linha-do-tempo.png';
 
 export default function TimelineSection({ get }) {
+  const [current, setCurrent] = useState(0);
   const trackRef = useRef(null);
   const isDragging = useRef(false);
   const startX = useRef(0);
@@ -66,6 +67,19 @@ export default function TimelineSection({ get }) {
   const onMouseUp = () => {
     isDragging.current = false;
     if (trackRef.current) trackRef.current.style.cursor = 'grab';
+    // detect current item by scroll position
+    if (trackRef.current) {
+      const itemW = trackRef.current.offsetWidth;
+      const idx = Math.round(trackRef.current.scrollLeft / itemW);
+      setCurrent(Math.max(0, Math.min(idx, ITEMS.length - 1)));
+    }
+  };
+
+  const goTo = (i) => {
+    setCurrent(i);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: i * trackRef.current.offsetWidth, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -84,7 +98,7 @@ export default function TimelineSection({ get }) {
       {/* Scrollable area */}
       <div
         ref={trackRef}
-        className="overflow-x-auto hide-scrollbar"
+        className="overflow-x-scroll hide-scrollbar"
         style={{
           cursor: 'grab',
           userSelect: 'none',
@@ -142,6 +156,17 @@ export default function TimelineSection({ get }) {
             </div>
           ))}
         </div>
+      </div>
+      {/* Bullets */}
+      <div className="flex justify-center gap-2 mt-6">
+        {ITEMS.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => goTo(i)}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? 'bg-[#1B5E3B]' : 'bg-gray-300'}`}
+            aria-label={`Ir para ${ITEMS[i].year}`}
+          />
+        ))}
       </div>
     </section>
   );

@@ -15,7 +15,6 @@ import BlogSection from '../components/home/BlogSection';
 import FooterSection from '../components/home/FooterSection';
 import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
-import FeelTheTruthSection from '../components/home/FeelTheTruthSection';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();

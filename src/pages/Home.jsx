@@ -14,6 +14,7 @@ import FooterSection from '../components/home/FooterSection';
 import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
 import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
+import IngredientsShowcaseSection from '../components/home/IngredientsShowcaseSection';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();
@@ -46,6 +47,7 @@ export default function Home() {
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />
+      <IngredientsShowcaseSection />
       <FooterSection get={get} products={products} />
     </div>
   );

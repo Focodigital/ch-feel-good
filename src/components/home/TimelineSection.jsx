@@ -120,8 +120,8 @@ export default function TimelineSection({ get }) {
             width: `${ITEMS.length * 100}vw`,
             backgroundImage: `url(${WAVE_URL})`,
             backgroundRepeat: 'repeat-x',
-            backgroundSize: 'auto 32px',
-            backgroundPosition: '0 140px',
+            backgroundSize: 'auto 48px',
+            backgroundPosition: '0 95px',
           }}
         >
           {ITEMS.map((item) => (

@@ -5,7 +5,7 @@ const ITEMS = [
   {
     year: '2007',
     leafImg: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2aa827a91_img-2007.png',
-    defaultText: 'Sinal verde para o chá verde, o pioneiro em chá saudáveis zero caloria. Começava ali uma história de sucesso, do tamanho de uma lata 330 ml.',
+    defaultText: 'Sinal verde para o chá verde, o pioneiro em chás saudáveis zero caloria. Começava ali uma história de sucesso, do tamanho de uma lata 330 ml.',
     key: 'timeline_2007_text',
   },
   {
@@ -66,9 +66,8 @@ export default function TimelineSection({ get }) {
 
   const onMouseUp = () => {
     isDragging.current = false;
-    if (trackRef.current) trackRef.current.style.cursor = 'grab';
-    // detect current item by scroll position
     if (trackRef.current) {
+      trackRef.current.style.cursor = 'grab';
       const itemW = trackRef.current.offsetWidth;
       const idx = Math.round(trackRef.current.scrollLeft / itemW);
       setCurrent(Math.max(0, Math.min(idx, ITEMS.length - 1)));
@@ -83,7 +82,7 @@ export default function TimelineSection({ get }) {
   };
 
   return (
-    <section className="w-full bg-white overflow-hidden py-8 md:py-16" aria-label="Linha do tempo">
+    <section className="w-full bg-white py-8 md:py-16" aria-label="Linha do tempo">
       {/* Title */}
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
@@ -95,21 +94,26 @@ export default function TimelineSection({ get }) {
         Nossa história
       </motion.h2>
 
-      {/* Scrollable area */}
+      {/* Scrollable area — scrollbar hidden via inline + class */}
       <div
         ref={trackRef}
-        className="overflow-x-scroll hide-scrollbar"
-        style={{
-          cursor: 'grab',
-          userSelect: 'none',
-          scrollSnapType: 'x mandatory',
-        }}
         onMouseDown={onMouseDown}
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUp}
         onMouseLeave={onMouseUp}
+        className="hide-scrollbar"
+        style={{
+          overflowX: 'auto',
+          overflowY: 'hidden',
+          cursor: 'grab',
+          userSelect: 'none',
+          scrollSnapType: 'x mandatory',
+          /* Hide scrollbar cross-browser */
+          msOverflowStyle: 'none',
+          scrollbarWidth: 'none',
+        }}
       >
-        {/* Track: wave as repeating background behind items */}
+        {/* Track */}
         <div
           className="flex"
           style={{
@@ -117,7 +121,7 @@ export default function TimelineSection({ get }) {
             backgroundImage: `url(${WAVE_URL})`,
             backgroundRepeat: 'repeat-x',
             backgroundSize: 'auto 32px',
-            backgroundPosition: '0 140px', /* aligns wave at leaf base */
+            backgroundPosition: '0 140px',
           }}
         >
           {ITEMS.map((item) => (
@@ -131,7 +135,6 @@ export default function TimelineSection({ get }) {
                 paddingBottom: 40,
               }}
             >
-              {/* Leaf on top of wave */}
               <div style={{ position: 'relative', zIndex: 2 }}>
                 <img
                   src={item.leafImg}
@@ -141,12 +144,10 @@ export default function TimelineSection({ get }) {
                 />
               </div>
 
-              {/* Year label */}
               <p className="font-nunito font-extrabold text-[#1B5E3B] mt-4 text-xl">
                 {item.year}
               </p>
 
-              {/* Description */}
               <p
                 className="text-gray-600 text-sm leading-relaxed text-center mt-3 px-8"
                 style={{ maxWidth: 360 }}
@@ -157,6 +158,7 @@ export default function TimelineSection({ get }) {
           ))}
         </div>
       </div>
+
       {/* Bullets */}
       <div className="flex justify-center gap-2 mt-6">
         {ITEMS.map((_, i) => (

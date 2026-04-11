@@ -47,7 +47,7 @@ export default function AboutSection({ get }) {
             <img
               src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f854d6cec_img-home-sobre.png"
               alt="Frutas naturais Feel Good"
-              className="w-full max-w-2xl object-contain scale-110"
+              className="w-full max-w-3xl object-contain scale-125"
             />
           </motion.div>
 

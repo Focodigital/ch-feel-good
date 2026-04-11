@@ -57,8 +57,8 @@ export default function NovidadesSection() {
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
-                  <h3 className="text-white font-semibold text-center px-4 line-clamp-2 mb-2">{post.title}</h3>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/60 group-hover:from-black/70 group-hover:to-black/80 transition-all duration-300 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100">
+                  <h3 className="text-white font-bold text-center px-4 text-lg leading-tight mb-3">{post.title}</h3>
                   <ArrowRight className="w-6 h-6 text-white" />
                 </div>
               </motion.a>

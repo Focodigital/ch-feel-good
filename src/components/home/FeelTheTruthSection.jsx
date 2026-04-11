@@ -45,7 +45,7 @@ export default function FeelTheTruthSection() {
                 <img
                   src={icon.src}
                   alt={icon.label}
-                  className="w-24 h-24 md:w-28 md:h-28 object-contain"
+                  className="w-24 h-24 md:w-28 md:h-28 object-contain transition-transform duration-300 hover:scale-125 cursor-pointer"
                   draggable={false}
                 />
               </div>
@@ -58,7 +58,7 @@ export default function FeelTheTruthSection() {
                 <img
                   src={icon.src}
                   alt={icon.label}
-                  className="w-24 h-24 md:w-28 md:h-28 object-contain"
+                  className="w-24 h-24 md:w-28 md:h-28 object-contain transition-transform duration-300 hover:scale-125 cursor-pointer"
                   draggable={false}
                 />
               </div>

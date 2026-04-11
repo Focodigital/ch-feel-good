@@ -52,13 +52,24 @@ export default function TimelineSection2({ get }) {
 
       {/* Slide */}
       <div className="relative w-full select-none">
-        {/* PNG full width */}
+
+        {/* Mobile: zoom in centered on the leaf/date */}
+        <div className="block md:hidden overflow-hidden" style={{ height: '180px' }}>
+          <img
+            src={item.img}
+            alt={item.year}
+            className="w-full"
+            draggable={false}
+            style={{ transform: 'scale(2.4)', transformOrigin: '50% 38%', marginTop: '60px' }}
+          />
+        </div>
+
+        {/* Desktop: full image */}
         <img
           src={item.img}
           alt={item.year}
-          className="w-full object-contain"
+          className="hidden md:block w-full object-contain"
           draggable={false}
-
         />
 
         {/* Nav arrows */}

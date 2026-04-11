@@ -47,55 +47,80 @@ export default function TimelineSection({ get }) {
   const prev = () => setCurrent(i => (i === 0 ? ITEMS.length - 1 : i - 1));
   const next = () => setCurrent(i => (i === ITEMS.length - 1 ? 0 : i + 1));
 
-  const item = ITEMS[current];
+  const nextIndex = (current + 1) % ITEMS.length;
+  const leftItem = ITEMS[current];
+  const rightItem = ITEMS[nextIndex];
 
   return (
     <section className="w-full bg-white overflow-hidden py-8 md:py-12" aria-label="Linha do tempo">
-      {/* Wave + Leaf */}
-      <div className="relative w-full" style={{ minHeight: 260 }}>
-        {/* Wave line spans full width */}
-        <div className="absolute inset-x-0 pointer-events-none" style={{ top: '55%' }}>
+      {/* Two leaves connected by wave */}
+      <div className="relative w-full flex items-end justify-between px-8 md:px-16" style={{ minHeight: 260 }}>
+        {/* Left leaf */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={'left-' + current}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col items-center z-10"
+            style={{ flex: '0 0 auto' }}
+          >
+            <img src={leftItem.leafImg} alt={leftItem.year} className="w-36 md:w-48 object-contain" />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Wave connecting the two leaves */}
+        <div className="flex-1 mx-0 relative" style={{ height: 60 }}>
           <img
             src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/12ece1b66_img-onda-linha-do-tempo.png"
             alt=""
-            className="w-full h-auto"
+            className="absolute inset-0 w-full h-full"
+            style={{ objectFit: 'fill' }}
             aria-hidden="true"
           />
         </div>
 
-        {/* Leaf sits centered on the wave */}
-        <div className="relative z-10 flex flex-col items-center" style={{ paddingTop: 16 }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
-              className="flex flex-col items-center"
-            >
-              <img
-                src={item.leafImg}
-                alt={item.year}
-                className="w-40 md:w-52 object-contain"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        {/* Right leaf */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={'right-' + current}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col items-center z-10"
+            style={{ flex: '0 0 auto' }}
+          >
+            <img src={rightItem.leafImg} alt={rightItem.year} className="w-36 md:w-48 object-contain" />
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Text */}
-      <div className="max-w-lg mx-auto px-6 text-center mt-6">
+      {/* Texts for both items */}
+      <div className="grid grid-cols-2 gap-8 px-8 md:px-16 mt-4">
         <AnimatePresence mode="wait">
           <motion.p
-            key={current}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            key={'lt-' + current}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="text-gray-700 text-base md:text-lg leading-relaxed"
+            className="text-gray-700 text-sm md:text-base leading-relaxed text-center"
           >
-            {get(item.key, item.defaultText)}
+            {get(leftItem.key, leftItem.defaultText)}
+          </motion.p>
+        </AnimatePresence>
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={'rt-' + current}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="text-gray-700 text-sm md:text-base leading-relaxed text-center"
+          >
+            {get(rightItem.key, rightItem.defaultText)}
           </motion.p>
         </AnimatePresence>
       </div>

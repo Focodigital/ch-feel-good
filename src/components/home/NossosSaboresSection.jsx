@@ -109,8 +109,8 @@ export default function NossosSaboresSection() {
                 alt={product.name}
                 className="object-contain drop-shadow-lg"
                 style={{
-                  height: isActive ? '220px' : '140px',
-                  maxWidth: isActive ? '280px' : '160px',
+                  height: isActive ? '300px' : '180px',
+                  maxWidth: isActive ? '360px' : '200px',
                   transition: 'height 0.3s, max-width 0.3s',
                 }}
                 draggable={false}

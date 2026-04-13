@@ -107,7 +107,7 @@ export default function Sobre() {
         </div>
         <div className="flex justify-center mt-10">
           <a
-            href="/NossosSabores"
+            href="/Produtos"
             className="inline-block border border-[#1B5E3B] text-[#1B5E3B] text-xs font-bold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-[#1B5E3B] hover:text-white transition-colors"
           >
             Conheça nossos produtos

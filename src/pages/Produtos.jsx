@@ -71,48 +71,52 @@ export default function Produtos() {
       </section>
 
       {/* Products Grid */}
-      <section className="bg-[#f9f7f3] py-16">
+      <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-8">
           {isLoading ? (
             <div className="flex justify-center py-20">
               <div className="w-10 h-10 border-4 border-[#1B5E3B]/30 border-t-[#1B5E3B] rounded-full animate-spin" />
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-14">
               {products.map((product, i) => (
                 <motion.div
                   key={product.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
                 >
                   <Link
                     to={createPageUrl('ProductDetail') + `?id=${product.id}`}
-                    className="block group"
+                    className="block group text-center"
                   >
-                    <div
-                      className="rounded-2xl overflow-hidden flex items-center justify-center p-6 h-64"
-                      style={{ background: product.color ? `${product.color}22` : '#e8f5e9' }}
-                    >
+                    {/* Card with leaf watermark */}
+                    <div className="relative flex items-center justify-center h-64 rounded-2xl overflow-hidden">
+                      {/* Leaf watermark */}
+                      <div
+                        className="absolute inset-0 flex items-center justify-center opacity-20"
+                        style={{ color: product.color || '#1B5E3B' }}
+                      >
+                        <svg viewBox="0 0 200 200" className="w-48 h-48" fill="currentColor">
+                          <path d="M100 10 C60 10, 10 50, 10 110 C10 160, 50 190, 100 190 C150 190, 190 160, 190 110 C190 50, 140 10, 100 10Z" opacity="0.4"/>
+                          <path d="M100 30 C70 30, 30 65, 30 110 C30 150, 65 175, 100 175 C135 175, 170 150, 170 110 C170 65, 130 30, 100 30Z" opacity="0.3"/>
+                        </svg>
+                      </div>
                       {product.image_url ? (
                         <img
                           src={product.image_url}
                           alt={product.name}
-                          className="h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                          className="relative z-10 h-56 w-full object-contain group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
                         <div className="w-24 h-24 bg-[#1B5E3B]/10 rounded-full" />
                       )}
                     </div>
-                    <div className="mt-4 text-center">
-                      <p
-                        className="text-base font-semibold"
-                        style={{ color: product.color || '#1B5E3B' }}
-                      >
-                        {product.tea_type} {product.flavor}
-                      </p>
-                    </div>
+                    {/* Name */}
+                    <p className="mt-3 text-base text-gray-700 font-medium group-hover:text-[#1B5E3B] transition-colors">
+                      {product.tea_type} {product.flavor}
+                    </p>
                   </Link>
                 </motion.div>
               ))}

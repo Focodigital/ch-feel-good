@@ -103,13 +103,15 @@ export default function Sobre() {
             <p className="text-gray-700 text-sm leading-relaxed mb-8">
               Afinal, não seguimos tendências.<br />A gente prefere criar.
             </p>
-            <a
-              href="/NossosSabores"
-              className="inline-block border border-[#1B5E3B] text-[#1B5E3B] text-xs font-bold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-[#1B5E3B] hover:text-white transition-colors"
-            >
-              Conheça nossos produtos
-            </a>
           </motion.div>
+        </div>
+        <div className="flex justify-center mt-10">
+          <a
+            href="/NossosSabores"
+            className="inline-block border border-[#1B5E3B] text-[#1B5E3B] text-xs font-bold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-[#1B5E3B] hover:text-white transition-colors"
+          >
+            Conheça nossos produtos
+          </a>
         </div>
       </section>
 

@@ -69,7 +69,7 @@ export default function Sobre() {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c088b54f4_image.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/21e0595bd_img-02-latas.png"
               alt="Produtos Feel Good"
               className="w-full max-w-md object-contain drop-shadow-xl"
             />

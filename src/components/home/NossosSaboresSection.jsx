@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 
 const PRODUCTS = [
   {
@@ -51,8 +53,9 @@ const PRODUCTS = [
   },
 ];
 
-export default function NossosSaboresSection() {
+export default function NossosSaboresSection({ products: dbProducts = [] }) {
   const [current, setCurrent] = useState(0);
+  const navigate = useNavigate();
   const timerRef = useRef(null);
 
   const resetTimer = () => {
@@ -106,10 +109,16 @@ export default function NossosSaboresSection() {
           return (
             <div
               key={product.id}
-              onClick={() => isActive
-                ? window.open(product.url, '_blank')
-                : setCurrent(idx)
-              }
+              onClick={() => {
+                if (isActive) {
+                  const dbProduct = dbProducts[idx];
+                  if (dbProduct?.id) {
+                    navigate(createPageUrl('ProductDetail') + `?id=${dbProduct.id}`);
+                  }
+                } else {
+                  setCurrent(idx);
+                }
+              }}
               className="flex flex-col items-center cursor-pointer transition-all duration-300"
               style={{
                 transform: isActive ? 'scale(1)' : 'scale(0.7)',

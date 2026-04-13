@@ -8,13 +8,13 @@ import FooterSection from '../components/home/FooterSection';
 import useSiteContent from '../components/home/useSiteContent';
 
 const BADGES = [
-  { icon: '🧂', label: 'Zero\nAçúcar' },
-  { icon: '💧', label: 'Zero\nSódio' },
-  { icon: '🚫', label: 'Zero\nConservantes' },
-  { icon: '🍃', label: 'Combinação\nde Chás' },
-  { icon: '⚡', label: 'Zero\nCalorias' },
-  { icon: '🌾', label: 'Sem\nGlúten' },
-  { icon: '🍊', label: 'Fonte de\nVitamina C' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/23f6b9590_img-01-zero-acucar.png', label: 'Zero Açúcar' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/0c83a0c2d_img-02-baixo-sodio.png', label: 'Baixo em Sódio' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/9cb509d43_img-03-zero-conservante.png', label: 'Zero Conservantes' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8dade7497_img-04-vitamina-c.png', label: 'Fonte de Vitamina C' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2ed1c1552_img-05-combinado-de-chas.png', label: 'Combinado de Chás' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a32ed89fa_img-06-zero-calorias.png', label: 'Zero Calorias' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3140cb352_img-07-sem-gluten.png', label: 'Sem Glúten' },
 ];
 
 export default function Produtos() {
@@ -63,12 +63,7 @@ export default function Produtos() {
           >
             {BADGES.map((badge, i) => (
               <div key={i} className="flex flex-col items-center gap-2">
-                <div className="w-16 h-16 rounded-full border-2 border-[#1B5E3B] flex items-center justify-center text-2xl bg-white shadow-sm">
-                  {badge.icon}
-                </div>
-                <p className="text-[10px] font-semibold text-[#1B5E3B] text-center uppercase tracking-wide leading-tight whitespace-pre-line">
-                  {badge.label}
-                </p>
+                <img src={badge.img} alt={badge.label} className="w-20 h-20 object-contain" />
               </div>
             ))}
           </motion.div>

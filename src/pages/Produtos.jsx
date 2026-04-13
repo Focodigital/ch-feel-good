@@ -1,0 +1,132 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import FooterSection from '../components/home/FooterSection';
+import useSiteContent from '../components/home/useSiteContent';
+
+const BADGES = [
+  { icon: '🧂', label: 'Zero\nAçúcar' },
+  { icon: '💧', label: 'Zero\nSódio' },
+  { icon: '🚫', label: 'Zero\nConservantes' },
+  { icon: '🍃', label: 'Combinação\nde Chás' },
+  { icon: '⚡', label: 'Zero\nCalorias' },
+  { icon: '🌾', label: 'Sem\nGlúten' },
+  { icon: '🍊', label: 'Fonte de\nVitamina C' },
+];
+
+export default function Produtos() {
+  const { get } = useSiteContent();
+
+  const { data: products = [], isLoading } = useQuery({
+    queryKey: ['products'],
+    queryFn: () => base44.entities.Product.list('order'),
+  });
+
+  return (
+    <div className="bg-white">
+      {/* Intro Section */}
+      <section className="bg-white pt-32 pb-16">
+        <div className="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
+          {/* Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <h1 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-4 leading-tight">
+              Nossos Sabores
+            </h1>
+            <p className="text-xs font-bold tracking-widest uppercase text-[#1B5E3B] mb-1">
+              Feel the Truth, Feel the Moment
+            </p>
+            <p className="text-sm font-semibold text-gray-700 mb-5">
+              Leveza de verdade não precisa esconder nada.
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed mb-4">
+              Nossa fórmula é simples – e transparente. Nada de açúcar, nem conservantes, nem falsas promessas. Tem chá de verdade, frutas de verdade e benefícios de verdade para o seu corpo.
+            </p>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              Nada além de tudo – tudo o que sua saúde agradece.<br />
+              <strong>Feel Good. Feel the Moment.</strong>
+            </p>
+          </motion.div>
+
+          {/* Badges */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="grid grid-cols-3 md:grid-cols-4 gap-4 justify-items-center"
+          >
+            {BADGES.map((badge, i) => (
+              <div key={i} className="flex flex-col items-center gap-2">
+                <div className="w-16 h-16 rounded-full border-2 border-[#1B5E3B] flex items-center justify-center text-2xl bg-white shadow-sm">
+                  {badge.icon}
+                </div>
+                <p className="text-[10px] font-semibold text-[#1B5E3B] text-center uppercase tracking-wide leading-tight whitespace-pre-line">
+                  {badge.label}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Products Grid */}
+      <section className="bg-[#f9f7f3] py-16">
+        <div className="max-w-7xl mx-auto px-8">
+          {isLoading ? (
+            <div className="flex justify-center py-20">
+              <div className="w-10 h-10 border-4 border-[#1B5E3B]/30 border-t-[#1B5E3B] rounded-full animate-spin" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+              {products.map((product, i) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                >
+                  <Link
+                    to={createPageUrl('ProductDetail') + `?id=${product.id}`}
+                    className="block group"
+                  >
+                    <div
+                      className="rounded-2xl overflow-hidden flex items-center justify-center p-6 h-64"
+                      style={{ background: product.color ? `${product.color}22` : '#e8f5e9' }}
+                    >
+                      {product.image_url ? (
+                        <img
+                          src={product.image_url}
+                          alt={product.name}
+                          className="h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                        />
+                      ) : (
+                        <div className="w-24 h-24 bg-[#1B5E3B]/10 rounded-full" />
+                      )}
+                    </div>
+                    <div className="mt-4 text-center">
+                      <p
+                        className="text-base font-semibold"
+                        style={{ color: product.color || '#1B5E3B' }}
+                      >
+                        {product.tea_type} {product.flavor}
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <FooterSection get={get} products={products} />
+    </div>
+  );
+}

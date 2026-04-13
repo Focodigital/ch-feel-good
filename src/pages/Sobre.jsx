@@ -51,7 +51,7 @@ export default function Sobre() {
             <img
               src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a9efb76af_Designsemnome.png"
               alt="Folhas de chá"
-              className="w-full max-w-sm md:max-w-md object-contain drop-shadow-xl"
+              className="w-full max-w-lg md:max-w-xl object-contain drop-shadow-xl"
             />
           </motion.div>
         </div>
@@ -71,7 +71,7 @@ export default function Sobre() {
             <img
               src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/21e0595bd_img-02-latas.png"
               alt="Produtos Feel Good"
-              className="w-full max-w-md object-contain drop-shadow-xl"
+              className="w-full max-w-xl object-contain drop-shadow-xl"
             />
           </motion.div>
 

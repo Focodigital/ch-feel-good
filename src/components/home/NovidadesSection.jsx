@@ -45,6 +45,7 @@ export default function NovidadesSection() {
             let mosaicClass = '';
             if (i === 0) mosaicClass = 'md:col-span-2 md:row-span-2';
             if (i === 1) mosaicClass = 'md:col-span-1 md:row-span-2';
+            if (i === 2) mosaicClass = 'md:col-span-1 md:row-span-2';
             if (i === 3) mosaicClass = 'md:col-span-2';
             if (i === 6) mosaicClass = 'md:col-span-2';
             if (i === 7) mosaicClass = 'md:col-span-2';

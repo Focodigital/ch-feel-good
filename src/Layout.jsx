@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_ITEMS = [
   { label: 'Home', page: 'Home', anchor: '' },
-  { label: 'Sobre', page: 'Home', anchor: 'sobre' },
+  { label: 'Sobre', page: 'Sobre', anchor: '' },
   { label: 'Produtos', page: 'Home', anchor: 'produtos' },
   { label: 'Blog', page: 'Blog', anchor: '' },
   { label: 'Onde Encontrar', page: 'FindStore', anchor: '' },

@@ -10,7 +10,7 @@ export default function NovidadesSection() {
   useEffect(() => {
     async function fetchPosts() {
       try {
-        const data = await base44.entities.BlogPost.list('-published_date', 7);
+        const data = await base44.entities.BlogPost.list('-published_date', 8);
         const filtered = (data || []).filter(post => post.title !== 'Por que feel good?');
         setPosts(filtered);
       } catch (error) {
@@ -46,6 +46,8 @@ export default function NovidadesSection() {
             if (i === 0) mosaicClass = 'md:col-span-2 md:row-span-2';
             if (i === 1) mosaicClass = 'md:col-span-1 md:row-span-2';
             if (i === 3) mosaicClass = 'md:col-span-2';
+            if (i === 6) mosaicClass = 'md:col-span-2';
+            if (i === 7) mosaicClass = 'md:col-span-2';
             return (
               <motion.a
                 key={post.id}

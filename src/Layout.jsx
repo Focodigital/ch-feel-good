@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: 'Sobre', page: 'Sobre', anchor: '' },
   { label: 'Produtos', page: 'Produtos', anchor: '' },
   { label: 'Novidades', page: 'Blog', anchor: '' },
-  { label: 'Onde Encontrar', page: 'FindStore', anchor: '' },
+  { label: 'Onde Encontrar', page: 'Home', anchor: 'onde-encontrar' },
 ];
 
 export default function Layout({ children, currentPageName }) {

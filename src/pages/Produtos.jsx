@@ -63,7 +63,7 @@ export default function Produtos() {
           >
             {BADGES.map((badge, i) => (
               <div key={i} className="flex flex-col items-center gap-2">
-                <img src={badge.img} alt={badge.label} className="w-20 h-20 object-contain" />
+                <img src={badge.img} alt={badge.label} className="w-28 h-28 object-contain" />
               </div>
             ))}
           </motion.div>

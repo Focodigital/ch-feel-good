@@ -104,7 +104,7 @@ export default function Layout({ children, currentPageName }) {
                 key={item.label}
                 href={item.anchor ? `#${item.anchor}` : createPageUrl(item.page)}
                 onClick={(e) => handleNavClick(e, item)}
-                className={`text-sm font-medium tracking-wide hover:opacity-70 transition-opacity cursor-pointer ${textColor}`}
+                className={`text-base font-medium tracking-wide hover:opacity-70 transition-opacity cursor-pointer ${textColor}`}
               >
                 {item.label}
               </a>

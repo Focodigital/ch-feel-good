@@ -49,7 +49,7 @@ export default function Sobre() {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3f2eda649_img-01-folhas.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a9efb76af_Designsemnome.png"
               alt="Folhas de chá"
               className="w-full max-w-sm md:max-w-md object-contain drop-shadow-xl"
             />

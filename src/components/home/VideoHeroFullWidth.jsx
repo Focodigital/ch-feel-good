@@ -7,7 +7,7 @@ export default function VideoHeroFullWidth() {
   const videoId = 'bjH0FixTXII';
 
   return (
-    <section className="w-full aspect-video bg-black relative overflow-hidden">
+    <section id="feel-the-moment" className="w-full aspect-video bg-black relative overflow-hidden">
       {!isPlaying ? (
         <div
           className="relative w-full h-full cursor-pointer group"

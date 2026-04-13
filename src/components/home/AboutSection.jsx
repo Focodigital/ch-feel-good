@@ -31,7 +31,7 @@ export default function AboutSection({ get }) {
             </p>
 
             <Link
-              to="/sobre"
+              to="/Sobre"
               className="inline-block mt-5 text-[#1B5E3B] font-semibold text-sm underline hover:opacity-70 transition-opacity"
             >
               Saiba mais &gt;

@@ -95,12 +95,12 @@ export default function Produtos() {
                     <div className="relative flex items-center justify-center h-64 rounded-2xl overflow-hidden">
                       {/* Leaf watermark */}
                       <div
-                        className="absolute inset-0 flex items-center justify-center opacity-20"
-                        style={{ color: product.color || '#1B5E3B' }}
+                        className="absolute inset-0 flex items-center justify-center"
+                        style={{ color: product.color || '#4caf7d', opacity: 0.18 }}
                       >
-                        <svg viewBox="0 0 200 200" className="w-48 h-48" fill="currentColor">
-                          <path d="M100 10 C60 10, 10 50, 10 110 C10 160, 50 190, 100 190 C150 190, 190 160, 190 110 C190 50, 140 10, 100 10Z" opacity="0.4"/>
-                          <path d="M100 30 C70 30, 30 65, 30 110 C30 150, 65 175, 100 175 C135 175, 170 150, 170 110 C170 65, 130 30, 100 30Z" opacity="0.3"/>
+                        <svg viewBox="0 0 220 220" className="w-56 h-56" fill="currentColor">
+                          <path d="M110 15 C75 15, 20 55, 20 120 C20 170, 60 205, 110 205 C160 205, 200 170, 200 120 C200 55, 145 15, 110 15Z"/>
+                          <path d="M95 25 C55 40, 15 80, 25 135 C35 185, 75 210, 110 205" fill="none" stroke="currentColor" strokeWidth="6" opacity="0.5"/>
                         </svg>
                       </div>
                       {product.image_url ? (

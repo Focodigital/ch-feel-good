@@ -79,7 +79,7 @@ export default function HeroSection({ get }) {
           aria-hidden="true"
         >
           <iframe
-            src="https://www.youtube.com/embed/ypnQ98ShdR0?autoplay=1&mute=1&loop=1&playlist=ypnQ98ShdR0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0"
+            src="https://www.youtube.com/embed/yHpSL2hUSu0?autoplay=1&mute=1&loop=1&playlist=yHpSL2hUSu0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0"
             style={{
               border: 'none',
               pointerEvents: 'none',

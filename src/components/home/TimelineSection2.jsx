@@ -57,7 +57,7 @@ export default function TimelineSection2() {
 
         {/* Wave — imagem oficial centralizada no meio da folha */}
         <img
-          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/59b495e89_LINHA_DO_TEMPO_INTEIRApdf.png"
+          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7cf0181f3_Designsemnome.png"
           alt=""
           className="absolute left-0 w-full"
           style={{ top: '50px', height: '120px', objectFit: 'fill', zIndex: 0, pointerEvents: 'none' }}

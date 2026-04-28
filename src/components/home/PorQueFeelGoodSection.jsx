@@ -59,7 +59,7 @@ export default function PorQueFeelGoodSection() {
 
       <div className="flex justify-center">
         <img
-          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/557553ae1_img-completa.png"
+          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/5a713b2bd_RODA_PORQUE_FG.png"
           alt="Por que escolher Feel Good - infográfico"
           className="w-full max-w-3xl object-contain"
           draggable={false}

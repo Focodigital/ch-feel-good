@@ -30,12 +30,12 @@ export default function UmaFolhaSection() {
             Um propósito.<br />
             Um estilo de vida.
           </h2>
-          <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
+          <p className="text-black text-sm md:text-base leading-relaxed mb-6">
             Nossa história começa com a tradição do chá. Da camellia sinensis nas montanhas da China ao pioneirismo no Brasil, o chá sempre foi símbolo de equilíbrio e bem-estar. Verde, branco ou vermelho, cada variedade inspira nossas combinações leves e saborosas.
           </p>
           <Link
             to={createPageUrl('Sobre')}
-            className="text-black font-semibold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
+            className="text-[#1B5E3B] font-bold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
           >
             Saiba mais &gt;
           </Link>

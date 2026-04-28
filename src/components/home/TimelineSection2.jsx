@@ -34,9 +34,9 @@ const ITEMS = [
   },
   {
     year: '2026',
-    icon: '⭐',
-    title: '',
-    text: '',
+    icon: '♾️',
+    title: 'A GENTE CONTINUA.',
+    text: 'Porque manter a leveza não é ponto de chegada. É uma escolha constante.',
   },
 ];
 

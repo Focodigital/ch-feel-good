@@ -10,9 +10,9 @@ const ITEMS = [
   },
   {
     year: '2012-2014',
-    icon: '🌿',
-    title: 'A LEVEZA GANHA MAIS SABOR.',
-    text: '',
+    icon: '🫖',
+    title: 'A LEVEZA GANHA NOVOS SABORES.',
+    text: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem abrir mão do que importa.',
   },
   {
     year: '2017-2018',

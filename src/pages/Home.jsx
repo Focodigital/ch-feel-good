@@ -50,7 +50,6 @@ export default function Home() {
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />
-      <IngredientsShowcaseSection />
       <FooterSection get={get} products={products} />
     </div>
   );

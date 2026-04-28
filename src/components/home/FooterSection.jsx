@@ -11,6 +11,15 @@ export default function FooterSection({ get, products }) {
         <img src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d62a6e476_image.png" alt="" className="w-full h-full object-contain" />
       </div>
 
+      {/* Ingredients image — sits right above the footer green, acts as visual transition */}
+      <div className="w-full -mt-2 bg-white flex justify-center">
+        <img
+          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/861b7bfaf_img-home-sobre.png"
+          alt="Ingredientes naturais Feel Good"
+          className="max-w-full h-auto object-contain"
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           {/* Logo & Description */}

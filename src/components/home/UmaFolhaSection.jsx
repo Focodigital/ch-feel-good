@@ -5,7 +5,7 @@ import { createPageUrl } from '@/utils';
 
 export default function UmaFolhaSection() {
   return (
-    <section className="relative w-full min-h-[480px] md:min-h-[600px] flex items-center overflow-hidden">
+    <section className="relative w-full min-h-[420px] md:min-h-[520px] overflow-hidden">
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-no-repeat"
@@ -16,13 +16,13 @@ export default function UmaFolhaSection() {
       />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-8 md:px-16 py-16 w-full">
+      <div className="relative z-10 w-full h-full absolute inset-0 flex items-start">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="max-w-md"
+          className="max-w-xs md:max-w-sm px-8 md:px-16 pt-10 md:pt-14"
         >
           <h2 className="font-playfair font-bold text-[#1B5E3B] text-4xl md:text-5xl leading-tight mb-5">
             Uma folha.<br />
@@ -41,5 +41,6 @@ export default function UmaFolhaSection() {
         </motion.div>
       </div>
     </section>
+
   );
 }

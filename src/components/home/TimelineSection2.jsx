@@ -22,9 +22,9 @@ const ITEMS = [
   },
   {
     year: '2022',
-    icon: '✨',
-    title: '',
-    text: '',
+    icon: '🧴',
+    title: 'MAIS LEVE ATÉ NA ROTINA.',
+    text: 'Novas embalagens e novos formatos pensados para acompanhar o dia de quem está sempre em movimento.',
   },
   {
     year: '2023',

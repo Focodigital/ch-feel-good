@@ -36,12 +36,9 @@ export default function Produtos() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="flex items-end gap-4 mb-4">
-              <span className="text-7xl font-bold text-[#1B5E3B]/10 font-playfair leading-none select-none">01</span>
-              <h1 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] leading-tight">
-                Nossos Sabores
-              </h1>
-            </div>
+            <h1 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-4 leading-tight">
+              Nossos Sabores
+            </h1>
             <p className="text-xs font-bold tracking-widest uppercase text-[#1B5E3B] mb-1">
               Feel the Truth, Feel the Moment
             </p>
@@ -76,10 +73,7 @@ export default function Produtos() {
       {/* Products Grid */}
       <section className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-8">
-          <div className="flex items-end gap-4 mb-12">
-            <span className="text-7xl font-bold text-[#1B5E3B]/10 font-playfair leading-none select-none">02</span>
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-[#1B5E3B] leading-tight">Nossa Linha</h2>
-          </div>
+
           {isLoading ? (
             <div className="flex justify-center py-20">
               <div className="w-10 h-10 border-4 border-[#1B5E3B]/30 border-t-[#1B5E3B] rounded-full animate-spin" />

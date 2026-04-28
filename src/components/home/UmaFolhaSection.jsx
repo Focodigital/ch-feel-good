@@ -23,17 +23,17 @@ export default function UmaFolhaSection() {
           transition={{ duration: 0.7 }}
           className="max-w-md"
         >
-          <h2 className="font-playfair font-bold text-white text-4xl md:text-5xl leading-tight mb-5">
+          <h2 className="font-playfair font-bold text-[#1B5E3B] text-4xl md:text-5xl leading-tight mb-5">
             Uma folha.<br />
             Um propósito.<br />
             Um estilo de vida.
           </h2>
-          <p className="text-white/90 text-sm md:text-base leading-relaxed mb-6">
+          <p className="text-black text-sm md:text-base leading-relaxed mb-6">
             Nossa história começa com a tradição do chá. Da camellia sinensis nas montanhas da China ao pioneirismo no Brasil, o chá sempre foi símbolo de equilíbrio e bem-estar. Verde, branco ou vermelho, cada variedade inspira nossas combinações leves e saborosas.
           </p>
           <Link
             to={createPageUrl('Sobre')}
-            className="text-white font-bold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
+            className="text-[#1B5E3B] font-bold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
           >
             Saiba mais &gt;
           </Link>

@@ -74,25 +74,21 @@ export default function TimelineSection2() {
         {/* Leaf + stem + icon — centered, above wave */}
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center" style={{ top: '10px', zIndex: 10 }}>
 
-          {/* Leaf */}
-          <div className="relative flex items-center justify-center" style={{ width: '110px', height: '120px' }}>
-            <svg viewBox="0 0 110 120" width="110" height="120">
-              {/* Leaf shape - pointed top, rounded bottom */}
+          {/* Leaf — forma fiel ao logo Feel Good: larga embaixo, ponta no topo */}
+          <div className="relative flex items-center justify-center" style={{ width: '130px', height: '110px' }}>
+            <svg viewBox="0 0 130 110" width="130" height="110">
+              {/* Leaf shape: base larga arredondada, ponta no topo-esquerdo, fiel ao logo Feel Good */}
               <path
-                d="M55 4 C55 4, 105 38, 105 75 C105 102, 82 118, 55 118 C28 118, 5 102, 5 75 C5 38, 55 4, 55 4 Z"
+                d="M20 105 C20 105, 5 70, 18 42 C28 20, 48 8, 65 6 C82 4, 122 10, 125 45 C128 75, 110 105, 80 105 Z"
                 fill="#1B5E3B"
               />
-              {/* Center vein */}
-              <line x1="55" y1="18" x2="55" y2="105" stroke="#2D8B5E" strokeWidth="1.5" opacity="0.4" />
-              <line x1="55" y1="48" x2="36" y2="68" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
-              <line x1="55" y1="62" x2="76" y2="78" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
             </svg>
             <span
               className="absolute inset-0 flex items-center justify-center text-white font-bold"
               style={{
-                fontSize: isLongYear ? '15px' : '21px',
+                fontSize: isLongYear ? '14px' : '20px',
                 letterSpacing: isLongYear ? '0px' : '0.5px',
-                paddingTop: '10px',
+                paddingTop: '14px',
               }}
             >
               {item.year}

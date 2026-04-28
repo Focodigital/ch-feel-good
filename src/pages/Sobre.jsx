@@ -108,7 +108,7 @@ export default function Sobre() {
         </div>
       </section>
 
-      <FooterSection get={get} products={products} />
+      <FooterSection get={get} products={products} imageBg="bg-[#D9E8D2]" />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Facebook, Instagram, Phone, Mail } from 'lucide-react';
 
-export default function FooterSection({ get, products }) {
+export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
   return (
     <footer className="relative bg-[#0F3A24] text-white">
       {/* Decorative image */}
@@ -12,7 +12,7 @@ export default function FooterSection({ get, products }) {
       </div>
 
       {/* Ingredients image — flush above footer, no gap */}
-      <div className="w-full block leading-none bg-[#D9E8D2]">
+      <div className={`w-full block leading-none ${imageBg}`}>
         <img
           src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7e62596d2_img-rodape-cortada.png"
           alt="Ingredientes naturais Feel Good"

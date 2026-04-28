@@ -14,7 +14,7 @@ export default function FooterSection({ get, products }) {
       {/* Ingredients image — flush above footer, no gap */}
       <div className="w-full block leading-none bg-white">
         <img
-          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/861b7bfaf_img-home-sobre.png"
+          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7e62596d2_img-rodape-cortada.png"
           alt="Ingredientes naturais Feel Good"
           className="w-full h-auto block"
           style={{ display: 'block', marginBottom: 0 }}

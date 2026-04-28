@@ -1,40 +1,88 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const ICONS = {
+  rocket: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <path d="M12 2C12 2 7 6 7 13l5 3 5-3c0-7-5-11-5-11z"/>
+      <path d="M7 13c-2 1-3 3-3 5h4"/>
+      <path d="M17 13c2 1 3 3 3 5h-4"/>
+      <circle cx="12" cy="13" r="1.5"/>
+    </svg>
+  ),
+  teapot: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <path d="M6 10h1a5 5 0 0 0 10 0h1a2 2 0 0 0 0-4h-1a6 6 0 0 0-11 0H5a2 2 0 0 0-1 3.7"/>
+      <path d="M6 10v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/>
+      <path d="M10 4v-1"/>
+      <path d="M14 4v-1"/>
+    </svg>
+  ),
+  flower: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <circle cx="12" cy="12" r="2"/>
+      <path d="M12 2a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3z"/>
+      <path d="M12 16a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3z"/>
+      <path d="M2 12a3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3z"/>
+      <path d="M16 12a3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3z"/>
+    </svg>
+  ),
+  bottle: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <path d="M9 2h6"/>
+      <path d="M10 2v3l-3 3v11a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8l-3-3V2"/>
+      <path d="M7 14h10"/>
+    </svg>
+  ),
+  fruit: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <circle cx="12" cy="14" r="7"/>
+      <path d="M12 7 C12 7 14 4 17 3"/>
+      <path d="M9 10 C9 10 8 8 9 6"/>
+    </svg>
+  ),
+  infinity: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E3B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+      <path d="M12 12c-2-2.5-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.5 6-4z"/>
+      <path d="M12 12c2 2.5 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.5-6 4z"/>
+    </svg>
+  ),
+};
+
 const ITEMS = [
   {
     year: '2007',
-    icon: '🚀',
+    icon: ICONS.rocket,
     title: 'O COMEÇO DE TUDO.',
     text: 'O primeiro chá verde gelado chega às prateleiras. Uma novidade para o mercado. Um novo jeito de se refrescar.',
   },
   {
     year: '2012-2014',
-    icon: '🫖',
+    icon: ICONS.teapot,
     title: 'A LEVEZA GANHA NOVOS SABORES.',
     text: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem abrir mão do que importa.',
   },
   {
     year: '2017-2018',
-    icon: '🌸',
+    icon: ICONS.flower,
     title: 'INOVAR TAMBÉM FAZ PARTE DO CAMINHO.',
     text: 'Frutas diferentes, combinações inesperadas. A leveza continua, o sabor evolui.',
   },
   {
     year: '2022',
-    icon: '🧴',
+    icon: ICONS.bottle,
     title: 'MAIS LEVE ATÉ NA ROTINA.',
     text: 'Novas embalagens e novos formatos pensados para acompanhar o dia de quem está sempre em movimento.',
   },
   {
     year: '2023',
-    icon: '🍈',
+    icon: ICONS.fruit,
     title: 'DE LONGE, MAS COM TUDO A VER.',
     text: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre: surpreender sem exagerar.',
   },
   {
     year: '2026',
-    icon: '♾️',
+    icon: ICONS.infinity,
     title: 'A GENTE CONTINUA.',
     text: 'Porque manter a leveza não é ponto de chegada. É uma escolha constante.',
   },
@@ -105,10 +153,12 @@ export default function TimelineSection2() {
 
           {/* Icon circle */}
           <div
-            className="flex items-center justify-center rounded-full border-2 border-[#1B5E3B] bg-white text-[#1B5E3B]"
-            style={{ width: '44px', height: '44px', fontSize: '18px' }}
+            className="flex items-center justify-center rounded-full border-2 border-[#1B5E3B] bg-[#1B5E3B]"
+            style={{ width: '44px', height: '44px' }}
           >
-            {item.icon}
+            <div style={{ filter: 'brightness(0) invert(1)' }}>
+              {item.icon}
+            </div>
           </div>
         </div>
 

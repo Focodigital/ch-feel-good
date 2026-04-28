@@ -12,7 +12,7 @@ export default function FooterSection({ get, products }) {
       </div>
 
       {/* Ingredients image — overlaps into footer from above */}
-      <div className="w-full bg-white overflow-hidden" style={{ marginBottom: '-30%' }}>
+      <div className="w-full bg-white overflow-hidden" style={{ marginBottom: '-50%' }}>
         <img
           src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/861b7bfaf_img-home-sobre.png"
           alt="Ingredientes naturais Feel Good"

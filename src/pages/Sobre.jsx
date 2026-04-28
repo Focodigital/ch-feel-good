@@ -50,7 +50,7 @@ export default function Sobre() {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ac16099b2_image.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/e941c9647_FOTO_MARCACAO_01.png"
               alt="Mulher fazendo yoga com Feel Good"
               className="w-full max-w-lg object-contain rounded-2xl"
             />

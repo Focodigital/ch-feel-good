@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
 const PRODUCTS = [
@@ -168,6 +168,16 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
             aria-label={`Produto ${i + 1}`}
           />
         ))}
+      </div>
+
+      {/* CTA Button */}
+      <div className="flex justify-center mt-8">
+        <Link
+          to={createPageUrl('Produtos')}
+          className="px-8 py-3 bg-[#1B5E3B] text-white rounded-full font-semibold text-base hover:bg-[#0F3A24] transition-colors shadow-md"
+        >
+          Conheça todos os produtos
+        </Link>
       </div>
     </section>
   );

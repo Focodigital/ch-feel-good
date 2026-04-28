@@ -43,9 +43,9 @@ export default function Home() {
       <HeroSection get={get} />
       <FeelTheMomentBar />
       <PorQueFeelGoodSection />
+      <NossosSaboresSection products={products} />
       <AboutSection get={get} />
       <TimelineSection2 get={get} />
-      <NossosSaboresSection products={products} />
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />

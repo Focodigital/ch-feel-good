@@ -10,7 +10,7 @@ export default function UmaFolhaSection() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/dbf7e9d8c_FOTO_CONSUMO_HOME_HISTORIA.png')`,
+          backgroundImage: `url('https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png')`,
         }}
       />
 

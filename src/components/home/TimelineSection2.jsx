@@ -40,26 +40,6 @@ const ITEMS = [
   },
 ];
 
-// Wave SVG - reusable, clips to show current item centered
-function WaveLine() {
-  return (
-    <svg
-      viewBox="0 0 1200 80"
-      preserveAspectRatio="none"
-      className="w-full"
-      style={{ height: '60px' }}
-    >
-      <path
-        d="M-100,50 C100,10 200,70 400,40 C600,10 700,70 900,40 C1100,10 1150,60 1300,40"
-        stroke="#C8E6A0"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export default function TimelineSection2() {
   const [current, setCurrent] = useState(0);
 
@@ -67,49 +47,65 @@ export default function TimelineSection2() {
   const next = () => setCurrent(i => Math.min(ITEMS.length - 1, i + 1));
 
   const item = ITEMS[current];
+  const isLongYear = item.year.length > 4;
 
   return (
-    <section className="w-full bg-white py-0 pb-12 overflow-hidden" aria-label="Nossa história">
+    <section className="w-full bg-white overflow-hidden" aria-label="Nossa história">
 
-      {/* Wave + Leaf + Icon layout */}
-      <div className="relative w-full" style={{ minHeight: '220px' }}>
+      {/* Wave + Leaf area */}
+      <div className="relative w-full" style={{ height: '220px' }}>
 
-        {/* Wave line */}
-        <div className="absolute left-0 right-0" style={{ top: '80px' }}>
-          <WaveLine />
-        </div>
+        {/* Wave SVG — behind everything */}
+        <svg
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+          className="absolute left-0 right-0 w-full"
+          style={{ top: '80px', height: '80px', zIndex: 0 }}
+        >
+          <path
+            d="M0,60 C150,20 250,100 400,60 C550,20 650,100 800,60 C950,20 1050,100 1200,60"
+            stroke="#C8E6A0"
+            strokeWidth="5"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </svg>
 
-        {/* Centered leaf + icon */}
-        <div className="relative z-10 flex flex-col items-center" style={{ paddingTop: '10px' }}>
+        {/* Leaf + stem + icon — centered, above wave */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center" style={{ top: '10px', zIndex: 10 }}>
 
-          {/* Leaf with year */}
-          <div className="relative flex items-center justify-center" style={{ width: '120px', height: '130px' }}>
-            <svg viewBox="0 0 120 130" width="120" height="130">
-              {/* Leaf shape */}
+          {/* Leaf */}
+          <div className="relative flex items-center justify-center" style={{ width: '110px', height: '120px' }}>
+            <svg viewBox="0 0 110 120" width="110" height="120">
+              {/* Leaf shape - pointed top, rounded bottom */}
               <path
-                d="M60 4 C60 4, 112 35, 112 75 C112 105, 88 126, 60 126 C32 126, 8 105, 8 75 C8 35, 60 4, 60 4 Z"
+                d="M55 4 C55 4, 105 38, 105 75 C105 102, 82 118, 55 118 C28 118, 5 102, 5 75 C5 38, 55 4, 55 4 Z"
                 fill="#1B5E3B"
               />
-              {/* Subtle vein line */}
-              <line x1="60" y1="20" x2="60" y2="110" stroke="#2D8B5E" strokeWidth="1.5" opacity="0.4" />
-              <line x1="60" y1="50" x2="40" y2="70" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
-              <line x1="60" y1="65" x2="82" y2="82" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
+              {/* Center vein */}
+              <line x1="55" y1="18" x2="55" y2="105" stroke="#2D8B5E" strokeWidth="1.5" opacity="0.4" />
+              <line x1="55" y1="48" x2="36" y2="68" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
+              <line x1="55" y1="62" x2="76" y2="78" stroke="#2D8B5E" strokeWidth="1" opacity="0.3" />
             </svg>
             <span
               className="absolute inset-0 flex items-center justify-center text-white font-bold"
-              style={{ fontSize: item.year.length > 4 ? '16px' : '22px', letterSpacing: '0.5px' }}
+              style={{
+                fontSize: isLongYear ? '15px' : '21px',
+                letterSpacing: isLongYear ? '0px' : '0.5px',
+                paddingTop: '10px',
+              }}
             >
               {item.year}
             </span>
           </div>
 
-          {/* Stem line from leaf to circle */}
-          <div style={{ width: '2px', height: '24px', background: '#C8E6A0' }} />
+          {/* Stem */}
+          <div style={{ width: '2px', height: '20px', background: '#1B5E3B', opacity: 0.5 }} />
 
           {/* Icon circle */}
           <div
-            className="flex items-center justify-center rounded-full border-4 border-[#1B5E3B] bg-[#1B5E3B] text-white"
-            style={{ width: '48px', height: '48px', fontSize: '20px' }}
+            className="flex items-center justify-center rounded-full border-2 border-[#1B5E3B] bg-white text-[#1B5E3B]"
+            style={{ width: '44px', height: '44px', fontSize: '18px' }}
           >
             {item.icon}
           </div>
@@ -119,16 +115,18 @@ export default function TimelineSection2() {
         <button
           onClick={prev}
           disabled={current === 0}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-[#1B5E3B] hover:bg-gray-50 disabled:opacity-20 transition text-2xl font-light"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-[#1B5E3B] hover:bg-gray-50 disabled:opacity-20 transition text-2xl"
           aria-label="Anterior"
+          style={{ zIndex: 20 }}
         >
           ‹
         </button>
         <button
           onClick={next}
           disabled={current === ITEMS.length - 1}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-[#1B5E3B] hover:bg-gray-50 disabled:opacity-20 transition text-2xl font-light"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-[#1B5E3B] hover:bg-gray-50 disabled:opacity-20 transition text-2xl"
           aria-label="Próximo"
+          style={{ zIndex: 20 }}
         >
           ›
         </button>
@@ -142,13 +140,13 @@ export default function TimelineSection2() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.3 }}
-          className="text-center px-6 mt-2"
+          className="text-center px-6 mt-2 pb-8"
         >
           {item.title && (
-            <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">{item.title}</p>
+            <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-2">{item.title}</p>
           )}
           {item.text && (
-            <p className="text-gray-500 text-sm md:text-base leading-relaxed max-w-sm mx-auto">
+            <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto">
               {item.text}
             </p>
           )}
@@ -156,12 +154,12 @@ export default function TimelineSection2() {
       </AnimatePresence>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center gap-2 pb-8">
         {ITEMS.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? 'bg-[#1B5E3B]' : 'bg-gray-300'}`}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? 'bg-[#1B5E3B]' : 'border border-[#1B5E3B] bg-transparent'}`}
             aria-label={`Ir para ${ITEMS[i].year}`}
           />
         ))}

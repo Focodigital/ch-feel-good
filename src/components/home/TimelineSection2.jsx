@@ -74,21 +74,18 @@ export default function TimelineSection2() {
         {/* Leaf + stem + icon — centered, above wave */}
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center" style={{ top: '10px', zIndex: 10 }}>
 
-          {/* Leaf — formato fiel ao logo Feel Good oficial */}
-          <div className="relative flex items-center justify-center" style={{ width: '140px', height: '115px' }}>
-            <svg viewBox="0 0 140 115" width="140" height="115">
-              {/* Forma da folha do logo Feel Good: base larga arredondada, ponta no topo direito, lado esquerdo mais vertical */}
-              <path
-                d="M30 108 C10 108, 2 85, 5 62 C8 38, 22 18, 45 8 C62 1, 95 2, 118 18 C135 30, 140 55, 132 78 C124 100, 102 112, 75 112 C55 112, 38 108, 30 108 Z"
-                fill="#1B5E3B"
-              />
-            </svg>
+          {/* Leaf — imagem oficial da folha Feel Good */}
+          <div className="relative flex items-center justify-center" style={{ width: '140px', height: '100px' }}>
+            <img
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f8cc26f42_folha.png"
+              alt=""
+              style={{ width: '140px', height: '100px', objectFit: 'contain' }}
+            />
             <span
               className="absolute inset-0 flex items-center justify-center text-white font-bold"
               style={{
                 fontSize: isLongYear ? '14px' : '22px',
                 letterSpacing: '0px',
-                paddingBottom: '4px',
               }}
             >
               {item.year}

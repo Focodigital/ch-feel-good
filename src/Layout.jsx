@@ -7,11 +7,12 @@ import AccessibilityToolbar from './components/AccessibilityToolbar';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_ITEMS = [
-  { label: 'Home', page: 'Home', anchor: '' },
   { label: 'Sobre', page: 'Sobre', anchor: '' },
   { label: 'Produtos', page: 'Produtos', anchor: '' },
+  { label: 'História', page: 'Home', anchor: 'historia' },
   { label: 'Novidades', page: 'Blog', anchor: '' },
-  { label: 'Onde Encontrar', page: 'Home', anchor: 'onde-encontrar' },
+  { label: 'Feel The Moment', page: 'Home', anchor: 'feel-the-moment' },
+  { label: 'Onde encontrar', page: 'Home', anchor: 'onde-encontrar' },
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -24,6 +25,11 @@ export default function Layout({ children, currentPageName }) {
 
   const isHome = currentPageName === 'Home';
   const isAdmin_ = currentPageName === 'Admin';
+
+  const isItemActive = (item) => {
+    if (item.anchor) return false;
+    return currentPageName === item.page;
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -79,85 +85,89 @@ export default function Layout({ children, currentPageName }) {
 
   if (isAdmin_) return <>{children}</>;
 
-  const navBg = scrolled || !isHome
-    ? 'bg-white/95 backdrop-blur-lg shadow-sm'
-    : 'bg-transparent';
-  const textColor = scrolled || !isHome ? 'text-[#1B5E3B]' : 'text-white';
+  // Mobile: transparent on home hero, white after scroll; Desktop: always sage green
+  const mobileNavBg = scrolled || !isHome ? 'bg-white/95 backdrop-blur-lg shadow-sm' : 'bg-transparent';
+  const mobileTextColor = scrolled || !isHome ? 'text-[#1B5E3B]' : 'text-white';
 
   return (
     <div className="min-h-screen">
       {/* Navbar */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${navBg}`} aria-label="Navegação principal">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to={createPageUrl('Home')}>
-            <img
-              src={logoUrl}
-              alt="Feel Good"
-              className="h-10 md:h-12 transition-all duration-300"
-            />
-          </Link>
+      <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500" aria-label="Navegação principal">
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
-            {NAV_ITEMS.map(item => (
-              <a
-                key={item.label}
-                href={item.anchor ? `#${item.anchor}` : createPageUrl(item.page)}
-                onClick={(e) => handleNavClick(e, item)}
-                className={`text-base font-medium tracking-wide hover:opacity-70 transition-opacity cursor-pointer ${textColor}`}
-              >
-                {item.label}
-              </a>
-            ))}
+        {/* Desktop bar — always sage green */}
+        <div className="hidden md:block bg-[#D6E4D0]">
+          <div className="max-w-7xl mx-auto px-8 py-3 flex items-center justify-between">
+            {/* Logo */}
+            <Link to={createPageUrl('Home')}>
+              <img src={logoUrl} alt="Feel Good" className="h-10 transition-all duration-300" />
+            </Link>
 
-            <div className="flex items-center gap-3 ml-4">
+            {/* Nav items with separators */}
+            <div className="flex items-center">
+              {NAV_ITEMS.map((item, idx) => (
+                <React.Fragment key={item.label}>
+                  {idx > 0 && <span className="text-[#1B5E3B]/40 mx-2 select-none">|</span>}
+                  <a
+                    href={item.anchor ? `#${item.anchor}` : createPageUrl(item.page)}
+                    onClick={(e) => handleNavClick(e, item)}
+                    className={`text-sm font-medium cursor-pointer transition-all px-1 ${
+                      isItemActive(item)
+                        ? 'text-[#1B5E3B] font-bold underline underline-offset-4'
+                        : 'text-[#1B5E3B] hover:opacity-70'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </React.Fragment>
+              ))}
+            </div>
+
+            {/* Right side: social icons + CTA */}
+            <div className="flex items-center gap-3">
               <a href="https://www.facebook.com/chafeelgood/" target="_blank" rel="noopener noreferrer"
-                className={`${textColor} hover:opacity-70 transition-opacity`}>
+                className="text-[#1B5E3B] hover:opacity-70 transition-opacity">
                 <Facebook className="w-4 h-4" />
               </a>
               <a href="https://www.instagram.com/chafeelgood/" target="_blank" rel="noopener noreferrer"
-                className={`${textColor} hover:opacity-70 transition-opacity`}>
+                className="text-[#1B5E3B] hover:opacity-70 transition-opacity">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="tel:08007726566"
-                className={`${textColor} hover:opacity-70 transition-opacity`}>
+              <a href="tel:08007726566" className="text-[#1B5E3B] hover:opacity-70 transition-opacity">
                 <Phone className="w-4 h-4" />
               </a>
+              <a
+                href="https://www.americanas.com.br/busca/feel+good+cha"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 px-5 py-2 bg-[#1B5E3B] text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#0F3A24] transition-colors"
+              >
+                Compre Online
+              </a>
+              {isAdmin && (
+                <Link to={createPageUrl('Admin')} className="text-[#1B5E3B] hover:opacity-70 transition-opacity ml-1">
+                  <Settings className="w-4 h-4" />
+                </Link>
+              )}
             </div>
-
-            <button 
-              onClick={(e) => {
-                e.preventDefault();
-                if (currentPageName === 'Home') {
-                  const element = document.getElementById('feel-the-moment');
-                  if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                } else {
-                  navigate(createPageUrl('Home') + '#feel-the-moment');
-                }
-              }}
-              className="ml-2 px-6 py-2.5 bg-[#1B5E3B] text-white rounded-full text-sm font-medium hover:bg-[#0F3A24] transition-colors shadow-lg cursor-pointer"
-            >
-              Feel the Moment
-            </button>
-
-            {isAdmin && (
-              <Link to={createPageUrl('Admin')}
-                className={`${textColor} hover:opacity-70 transition-opacity`}>
-                <Settings className="w-5 h-5" />
-              </Link>
-            )}
           </div>
+        </div>
 
-          {/* Mobile menu button */}
+        {/* Mobile bar */}
+        <div className={`md:hidden transition-all duration-500 ${mobileNavBg}`}>
+          <div className="px-6 py-4 flex items-center justify-between">
+            <Link to={createPageUrl('Home')}>
+              <img src={logoUrl} alt="Feel Good" className="h-10 transition-all duration-300" />
+            </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`md:hidden ${textColor} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3B] rounded`}
+            className={`${mobileTextColor} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3B] rounded`}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
           >
             {mobileOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
           </button>
+          </div>
         </div>
 
         {/* Mobile menu */}

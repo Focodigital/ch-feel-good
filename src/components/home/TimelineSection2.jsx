@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const ITEMS = [
@@ -42,15 +42,31 @@ const ITEMS = [
 
 export default function TimelineSection2() {
   const [current, setCurrent] = useState(0);
+  const dragStartX = useRef(null);
 
   const prev = () => setCurrent(i => Math.max(0, i - 1));
   const next = () => setCurrent(i => Math.min(ITEMS.length - 1, i + 1));
+
+  const handleMouseDown = (e) => { dragStartX.current = e.clientX; };
+  const handleMouseUp = (e) => {
+    if (dragStartX.current === null) return;
+    const diff = dragStartX.current - e.clientX;
+    if (diff > 50) next();
+    else if (diff < -50) prev();
+    dragStartX.current = null;
+  };
 
   const item = ITEMS[current];
   const isLongYear = item.year.length > 4;
 
   return (
-    <section className="w-full bg-white overflow-hidden" aria-label="Nossa história">
+    <section
+      className="w-full bg-white overflow-hidden select-none"
+      aria-label="Nossa história"
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      style={{ cursor: 'grab' }}
+    >
 
       {/* Wave + Leaf area */}
       <div className="relative w-full" style={{ height: '220px' }}>

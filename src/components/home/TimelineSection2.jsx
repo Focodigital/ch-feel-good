@@ -28,9 +28,9 @@ const ITEMS = [
   },
   {
     year: '2023',
-    icon: '🍋',
-    title: '',
-    text: '',
+    icon: '🍈',
+    title: 'DE LONGE, MAS COM TUDO A VER.',
+    text: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre: surpreender sem exagerar.',
   },
   {
     year: '2026',

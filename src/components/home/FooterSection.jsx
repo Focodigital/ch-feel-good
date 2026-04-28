@@ -25,7 +25,7 @@ export default function FooterSection({ get, products }) {
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           {/* Logo & Description */}
           <div>
-            <img src={get('logo')} alt="Feel Good" className="h-14 brightness-200 mb-6" />
+            <img src={get('logo') || 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png'} alt="Feel Good" className="h-14 brightness-200 mb-6" />
             <p className="text-white/60 text-sm leading-relaxed mb-6">
               {get('footer_text')}
             </p>

@@ -16,9 +16,9 @@ const ITEMS = [
   },
   {
     year: '2017-2018',
-    icon: '🍉',
-    title: '',
-    text: '',
+    icon: '🌸',
+    title: 'INOVAR TAMBÉM FAZ PARTE DO CAMINHO.',
+    text: 'Frutas diferentes, combinações inesperadas. A leveza continua, o sabor evolui.',
   },
   {
     year: '2022',

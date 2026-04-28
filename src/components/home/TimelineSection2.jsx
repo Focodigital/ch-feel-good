@@ -55,21 +55,13 @@ export default function TimelineSection2() {
       {/* Wave + Leaf area */}
       <div className="relative w-full" style={{ height: '220px' }}>
 
-        {/* Wave SVG — behind everything */}
-        <svg
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-          className="absolute left-0 right-0 w-full"
-          style={{ top: '80px', height: '80px', zIndex: 0 }}
-        >
-          <path
-            d="M0,60 C150,20 250,100 400,60 C550,20 650,100 800,60 C950,20 1050,100 1200,60"
-            stroke="#C8E6A0"
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-          />
-        </svg>
+        {/* Wave — imagem oficial atrás da folha */}
+        <img
+          src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/59b495e89_LINHA_DO_TEMPO_INTEIRApdf.png"
+          alt=""
+          className="absolute left-0 w-full"
+          style={{ top: '88px', height: '44px', objectFit: 'cover', zIndex: 0, pointerEvents: 'none' }}
+        />
 
         {/* Leaf + stem + icon — centered, above wave */}
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center" style={{ top: '10px', zIndex: 10 }}>

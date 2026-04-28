@@ -94,8 +94,8 @@ export default function Layout({ children, currentPageName }) {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500" aria-label="Navegação principal">
 
-        {/* Desktop bar — always sage green */}
-        <div className="hidden md:block bg-[#D6E4D0]">
+        {/* Desktop bar — color changes per page */}
+        <div className={`hidden md:block ${currentPageName === 'Produtos' ? 'bg-[#B5CC6A]' : 'bg-[#D6E4D0]'}`}>
           <div className="max-w-7xl mx-auto px-8 py-3 flex items-center justify-between">
             {/* Logo */}
             <Link to={createPageUrl('Home')}>

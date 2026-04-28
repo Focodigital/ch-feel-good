@@ -113,10 +113,15 @@ export default function Produtos() {
                         <div className="w-24 h-24 bg-[#1B5E3B]/10 rounded-full" />
                       )}
                     </div>
-                    {/* Name */}
-                    <p className="mt-3 text-base text-gray-700 font-medium group-hover:text-[#1B5E3B] transition-colors">
-                      {product.tea_type} {product.flavor}
-                    </p>
+                    {/* Number + Name */}
+                    <div className="mt-3 flex items-center justify-center gap-2">
+                      <span className="text-2xl font-bold text-[#1B5E3B]/30 font-playfair leading-none">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <p className="text-base text-gray-700 font-medium group-hover:text-[#1B5E3B] transition-colors">
+                        {product.tea_type} {product.flavor}
+                      </p>
+                    </div>
                   </Link>
                 </motion.div>
               ))}

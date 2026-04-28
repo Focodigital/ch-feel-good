@@ -35,7 +35,7 @@ export default function UmaFolhaSection() {
           </p>
           <Link
             to={createPageUrl('Sobre')}
-            className="text-[#1B5E3B] font-semibold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
+            className="text-black font-semibold text-sm underline underline-offset-4 hover:opacity-70 transition-opacity"
           >
             Saiba mais &gt;
           </Link>

@@ -27,7 +27,7 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
           <div>
             <img src={get('logo') || 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png'} alt="Feel Good" className="h-14 brightness-200 mb-6" />
             <p className="text-white/60 text-sm leading-relaxed mb-6">
-              {get('footer_text')}
+              Feel Good é mais que uma bebida. É um estado de espírito. Um jeito de tornar a vida mais refrescante e deixar cada momento muito especial.
             </p>
             <div className="flex gap-3">
               <a href={get('facebook_url')} target="_blank" rel="noopener noreferrer"
@@ -75,31 +75,38 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
             </ul>
           </div>
 
-          {/* Contato */}
+          {/* Ajuda */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-6">Contato</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-6">Ajuda</h3>
             <ul className="space-y-3">
               <li>
-                <a href={`tel:${get('phone', '08007726566').replace(/\D/g, '')}`}
+                <a href={`tel:08007726566`}
                   className="text-white/50 hover:text-white text-sm transition-colors flex items-center gap-2">
-                  <Phone className="w-3 h-3" /> {get('phone')}
+                  <Phone className="w-3 h-3" /> Fale Conosco
                 </a>
               </li>
               <li>
-                <a href={`mailto:${get('email')}`}
-                  className="text-white/50 hover:text-white text-sm transition-colors flex items-center gap-2">
-                  <Mail className="w-3 h-3" /> {get('email')}
-                </a>
+                <Link to={createPageUrl('Sobre')}
+                  className="text-white/50 hover:text-white text-sm transition-colors">
+                  Sobre nós
+                </Link>
               </li>
               <li>
-                <Link to={createPageUrl('FindStore')}
+                <Link to={createPageUrl('Home') + '#onde-encontrar'}
                   className="text-white/50 hover:text-white text-sm transition-colors">
                   Onde Encontrar
                 </Link>
               </li>
               <li>
-                <a href="#sobre" className="text-white/50 hover:text-white text-sm transition-colors">
-                  Sobre nós
+                <a href="mailto:sac@feelgood.com.br"
+                  className="text-white/50 hover:text-white text-sm transition-colors flex items-center gap-2">
+                  <Mail className="w-3 h-3" /> sac@feelgood.com.br
+                </a>
+              </li>
+              <li>
+                <a href="tel:08007726566"
+                  className="text-white/50 hover:text-white text-sm transition-colors flex items-center gap-2">
+                  <Phone className="w-3 h-3" /> 0800-7726566
                 </a>
               </li>
             </ul>

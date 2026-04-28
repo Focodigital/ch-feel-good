@@ -60,7 +60,7 @@ export default function TimelineSection2() {
           src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/59b495e89_LINHA_DO_TEMPO_INTEIRApdf.png"
           alt=""
           className="absolute left-0 w-full"
-          style={{ top: '60px', height: '80px', objectFit: 'fill', zIndex: 0, pointerEvents: 'none' }}
+          style={{ top: '50px', height: '120px', objectFit: 'fill', zIndex: 0, pointerEvents: 'none' }}
         />
 
         {/* Leaf + stem + icon — centered, above wave */}

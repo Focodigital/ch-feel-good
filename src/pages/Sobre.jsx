@@ -50,7 +50,7 @@ export default function Sobre() {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/e941c9647_FOTO_MARCACAO_01.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c7bc188e2_FOTO_01.png"
               alt="Mulher fazendo yoga com Feel Good"
               className="w-full max-w-lg object-contain rounded-2xl"
             />
@@ -70,7 +70,7 @@ export default function Sobre() {
             className="flex justify-center"
           >
             <img
-              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/cb932db7c_FOTO_MARCACAO_02.png"
+              src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/5de9cfc10_FOTO_02.png"
               alt="Amigas comemorando com Feel Good"
               className="w-full max-w-xl object-contain rounded-2xl"
             />

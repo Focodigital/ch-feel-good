@@ -6,12 +6,22 @@ import { createPageUrl } from '@/utils';
 export default function UmaFolhaSection() {
   return (
     <section className="relative w-full">
-      {/* Background image — natural size */}
+      {/* Background image — mobile vs desktop */}
       <img
         src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png"
         alt=""
-        className="w-full h-auto block"
+        className="w-full h-auto block hidden md:block"
       />
+      {/* Mobile: imagem recortada verticalmente para caber melhor */}
+      <img
+        src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png"
+        alt=""
+        className="w-full object-cover block md:hidden"
+        style={{ height: '480px', objectPosition: 'center' }}
+      />
+
+      {/* Overlay branco no mobile para legibilidade do texto */}
+      <div className="absolute inset-0 z-[1] md:hidden bg-white/60" />
 
       {/* Content — top left, over the sky area */}
       <div className="absolute inset-0 z-10 flex items-start px-8 md:px-28 pt-6 md:pt-8">

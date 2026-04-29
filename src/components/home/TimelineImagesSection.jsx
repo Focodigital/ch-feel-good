@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -109,17 +109,23 @@ function DesktopTimeline({ get }) {
   );
 }
 
-// ── Mobile: carrossel tradicional ───────────────────────────────────────────
+// ── Mobile: slide com efeito deslizar ───────────────────────────────────────
 
-function MobileCarousel({ get }) {
+function MobileSlider({ get }) {
   const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1); // 1 = próximo, -1 = anterior
   const total = SLIDES.length;
 
-  const prev = () => setCurrent(c => (c - 1 + total) % total);
-  const next = () => setCurrent(c => (c + 1) % total);
-
-  // swipe support
   const touchStartX = useRef(null);
+
+  const go = (newIndex, dir) => {
+    setDirection(dir);
+    setCurrent(newIndex);
+  };
+
+  const prev = () => go((current - 1 + total) % total, -1);
+  const next = () => go((current + 1) % total, 1);
+
   const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
   const handleTouchEnd = (e) => {
     if (touchStartX.current === null) return;
@@ -129,52 +135,72 @@ function MobileCarousel({ get }) {
     touchStartX.current = null;
   };
 
+  const variants = {
+    enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
+  };
+
   const slide = SLIDES[current];
 
   return (
     <section
-      className="bg-white w-full pt-4 pb-6"
+      className="bg-white w-full pt-4 pb-6 overflow-hidden"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="flex flex-col items-center">
-        {/* Imagem grande — extrapola as laterais para destaque */}
-        <div className="w-full overflow-hidden">
-          <img
-            src={slide.image}
-            alt={slide.year}
-            className="object-contain"
-            style={{ width: '130%', marginLeft: '-15%', height: '100vw', maxHeight: '600px' }}
+      {/* Área do slide com overflow hidden */}
+      <div className="relative w-full overflow-hidden">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <motion.div
+            key={current}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: 'tween', ease: 'easeInOut', duration: 0.4 }}
+            className="flex flex-col items-center w-full"
+          >
+            {/* Imagem */}
+            <div className="w-full overflow-hidden">
+              <img
+                src={slide.image}
+                alt={slide.year}
+                className="object-contain"
+                style={{ width: '130%', marginLeft: '-15%', height: '100vw', maxHeight: '600px' }}
+              />
+            </div>
+
+            {/* Texto */}
+            <div className="text-center px-4 -mt-2">
+              <p className="text-[#1B5E3B] font-bold text-sm mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
+              <p className="text-black text-sm leading-relaxed">{get(slide.textKey, slide.defaultText)}</p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Dots */}
+      <div className="flex justify-center gap-2 mt-3">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => go(i, i > current ? 1 : -1)}
+            className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B] transition-all"
+            style={{ backgroundColor: i === current ? '#1B5E3B' : '#9fc98a' }}
           />
-        </div>
+        ))}
+      </div>
 
-        {/* Texto colado à imagem */}
-        <div className="text-center px-4 -mt-2">
-          <p className="text-[#1B5E3B] font-bold text-sm mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
-          <p className="text-black text-sm leading-relaxed">{get(slide.textKey, slide.defaultText)}</p>
-        </div>
-
-        {/* Dots */}
-        <div className="flex gap-2 mt-3">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B] transition-all"
-              style={{ backgroundColor: i === current ? '#1B5E3B' : '#9fc98a' }}
-            />
-          ))}
-        </div>
-
-        {/* Arrows */}
-        <div className="flex gap-6 mt-3">
-          <button onClick={prev} className="text-[#1B5E3B] hover:opacity-70">
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          <button onClick={next} className="text-[#1B5E3B] hover:opacity-70">
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </div>
+      {/* Arrows */}
+      <div className="flex justify-center gap-6 mt-3">
+        <button onClick={prev} className="text-[#1B5E3B] hover:opacity-70">
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button onClick={next} className="text-[#1B5E3B] hover:opacity-70">
+          <ChevronRight className="w-6 h-6" />
+        </button>
       </div>
     </section>
   );
@@ -201,7 +227,7 @@ export default function TimelineImagesSection() {
       </div>
       {/* Mobile */}
       <div className="block md:hidden">
-        <MobileCarousel get={get} />
+        <MobileSlider get={get} />
       </div>
     </>
   );

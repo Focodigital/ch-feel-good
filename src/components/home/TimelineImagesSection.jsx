@@ -98,25 +98,23 @@ export default function TimelineImagesSection() {
       onMouseUp={handleMouseUp}
       style={{ cursor: 'grab' }}
     >
-      {/* Image — smaller */}
-      <div className="flex justify-center">
-        <div className="relative w-full max-w-md overflow-hidden" style={{ height: '220px' }}>
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current}
-              src={slide.image}
-              alt={slide.year}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.4 }}
-              className="w-full h-full object-contain"
-            />
-          </AnimatePresence>
-        </div>
+      {/* Image — full width */}
+      <div className="relative w-full overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current}
+            src={slide.image}
+            alt={slide.year}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 0.4 }}
+            className="w-full object-contain"
+          />
+        </AnimatePresence>
       </div>
 
-      {/* Text — immediately below image */}
+      {/* Text — pulled up close to the icon at bottom of image */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current + '-text'}
@@ -124,7 +122,8 @@ export default function TimelineImagesSection() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.3 }}
-          className="text-center px-8 mt-3"
+          className="text-center px-8"
+          style={{ marginTop: '-60px' }}
         >
           <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
             {get(slide.titleKey, slide.defaultTitle)}

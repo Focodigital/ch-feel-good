@@ -68,7 +68,7 @@ export default function Produtos() {
                       <span className="text-2xl font-bold text-[#1B5E3B]/30 font-playfair leading-none">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <p className="text-base text-gray-700 font-medium group-hover:text-[#1B5E3B] transition-colors">
+                      <p className="text-base text-gray-700 font-medium">
                         {product.tea_type} {product.flavor}
                       </p>
                     </div>

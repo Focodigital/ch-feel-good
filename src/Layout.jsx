@@ -135,14 +135,7 @@ export default function Layout({ children, currentPageName }) {
               <a href="tel:08007726566" className="text-[#1B5E3B] hover:opacity-70 transition-opacity">
                 <Phone className="w-4 h-4" />
               </a>
-              <a
-                href="https://www.americanas.com.br/busca/feel+good+cha"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-2 px-5 py-2 bg-[#1B5E3B] text-white rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#0F3A24] transition-colors"
-              >
-                Compre Online
-              </a>
+
               {isAdmin && (
                 <Link to={createPageUrl('Admin')} className="text-[#1B5E3B] hover:opacity-70 transition-opacity ml-1">
                   <Settings className="w-4 h-4" />

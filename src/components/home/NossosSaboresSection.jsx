@@ -138,9 +138,7 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
                 draggable={false}
               />
               {isActive && (
-                <p className="mt-4 font-semibold text-sm md:text-base text-center max-w-[200px]"
-                  style={{ color: activeProduct.color }}
-                >
+                <p className="mt-4 font-semibold text-sm md:text-base text-center max-w-[200px] text-gray-700">
                   {product.name}
                 </p>
               )}

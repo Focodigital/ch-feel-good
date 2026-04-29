@@ -103,7 +103,7 @@ export default function TimelineImagesSection() {
       </div>
 
       {/* Text + Bullets — overlaid at bottom of image area */}
-      <div className="relative" style={{ marginTop: '-80px' }}>
+      <div className="relative" style={{ marginTop: '-130px' }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={current + '-text'}

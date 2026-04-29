@@ -123,7 +123,7 @@ export default function TimelineImagesSection() {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.3 }}
           className="text-center px-8"
-          style={{ marginTop: '-180px' }}
+          style={{ marginTop: '8px' }}
         >
           <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
             {get(slide.titleKey, slide.defaultTitle)}

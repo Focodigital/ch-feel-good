@@ -158,6 +158,15 @@ const TIMELINE2_KEYS = [
   { key: 'timeline2_2026_text', label: '📅 Nova Linha do Tempo – 2026' },
 ];
 
+const TIMELINE_IMG_KEYS = [
+  { titleKey: 'timeline_img_2007_title', textKey: 'timeline_img_2007_text', label: '🖼️ Seção Imagens – 2007' },
+  { titleKey: 'timeline_img_2012_title', textKey: 'timeline_img_2012_text', label: '🖼️ Seção Imagens – 2012-2014' },
+  { titleKey: 'timeline_img_2017_title', textKey: 'timeline_img_2017_text', label: '🖼️ Seção Imagens – 2017-2018' },
+  { titleKey: 'timeline_img_2022_title', textKey: 'timeline_img_2022_text', label: '🖼️ Seção Imagens – 2022' },
+  { titleKey: 'timeline_img_2023_title', textKey: 'timeline_img_2023_text', label: '🖼️ Seção Imagens – 2023' },
+  { titleKey: 'timeline_img_2026_title', textKey: 'timeline_img_2026_text', label: '🖼️ Seção Imagens – 2026' },
+];
+
 function ContentTab({ siteContents, queryClient }) {
   const textContents = siteContents.filter(c => c.content_type === 'text');
   const imageContents = siteContents.filter(c => c.content_type === 'image' || c.content_type === 'video');
@@ -258,6 +267,37 @@ function ContentTab({ siteContents, queryClient }) {
               <div key={key} className="flex items-center gap-3">
                 <span className="text-sm text-gray-500">{label}</span>
                 <Button size="sm" variant="outline" onClick={() => ensureTimelineField(key, label)}>+ Criar campo</Button>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="flex items-center gap-2">🖼️ Seção de Imagens (com Fotos)</CardTitle></CardHeader>
+        <CardContent className="space-y-6">
+          {TIMELINE_IMG_KEYS.map(({ titleKey, textKey, label }) => {
+            const foundTitle = siteContents.find(c => c.section_key === titleKey);
+            const foundText = siteContents.find(c => c.section_key === textKey);
+            return (
+              <div key={titleKey} className="border rounded-lg p-4 space-y-3">
+                <p className="text-sm font-semibold text-[#1B5E3B]">{label}</p>
+                {foundTitle ? (
+                  <ContentField content={foundTitle} onSave={updateContent} />
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-gray-400">Título</span>
+                    <Button size="sm" variant="outline" onClick={() => ensureTimelineField(titleKey, label + ' – Título')}>+ Criar campo</Button>
+                  </div>
+                )}
+                {foundText ? (
+                  <ContentField content={foundText} onSave={updateContent} />
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-gray-400">Texto</span>
+                    <Button size="sm" variant="outline" onClick={() => ensureTimelineField(textKey, label + ' – Texto')}>+ Criar campo</Button>
+                  </div>
+                )}
               </div>
             );
           })}

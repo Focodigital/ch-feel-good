@@ -5,20 +5,16 @@ import { createPageUrl } from '@/utils';
 
 export default function UmaFolhaSection() {
   return (
-    <section className="relative w-full overflow-hidden" style={{ height: '420px' }}>
-      {/* Background image — cover, face on right side */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url('https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png')`,
-          backgroundSize: 'cover',
-          backgroundPosition: '60% center',
-          backgroundRepeat: 'no-repeat',
-        }}
+    <section className="relative w-full overflow-hidden">
+      {/* Background image — natural size */}
+      <img
+        src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png"
+        alt=""
+        className="w-full h-auto block"
       />
 
       {/* Content — top left, over the sky area */}
-      <div className="relative z-10 h-full flex items-start px-8 md:px-16 pt-6 md:pt-8">
+      <div className="absolute inset-0 z-10 flex items-start px-8 md:px-16 pt-6 md:pt-8">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}

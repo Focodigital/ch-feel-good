@@ -42,9 +42,48 @@ function FileUpload({ value, onChange, label }) {
   );
 }
 
+const ADMIN_PASSWORD = 'FG2026$';
+
+function PasswordGate({ onUnlock }) {
+  const [input, setInput] = useState('');
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (input === ADMIN_PASSWORD) {
+      onUnlock();
+    } else {
+      setError(true);
+      setInput('');
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="bg-white rounded-2xl shadow-lg p-10 w-full max-w-sm text-center">
+        <img src="https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png" alt="Feel Good" className="h-12 mx-auto mb-6" />
+        <h2 className="text-lg font-bold text-[#1B5E3B] mb-6">Acesso Administrativo</h2>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input
+            type="password"
+            placeholder="Digite a senha"
+            value={input}
+            onChange={e => { setInput(e.target.value); setError(false); }}
+            className={error ? 'border-red-400' : ''}
+            autoFocus
+          />
+          {error && <p className="text-red-500 text-sm">Senha incorreta</p>}
+          <Button type="submit" className="w-full bg-[#1B5E3B] hover:bg-[#0F3A24]">Entrar</Button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function Admin() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [unlocked, setUnlocked] = useState(false);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -95,6 +134,10 @@ export default function Admin() {
         <div className="w-8 h-8 border-3 border-[#1B5E3B]/30 border-t-[#1B5E3B] rounded-full animate-spin" />
       </div>
     );
+  }
+
+  if (!unlocked) {
+    return <PasswordGate onUnlock={() => setUnlocked(true)} />;
   }
 
   return (

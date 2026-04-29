@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -63,14 +63,31 @@ function DesktopTimeline({ get }) {
   const total = SLIDES.length;
 
   const touchStartX = useRef(null);
+  const timerRef = useRef(null);
 
   const go = (newIndex, dir) => {
     setDirection(dir);
     setCurrent(newIndex);
   };
 
-  const prev = () => go((current - 1 + total) % total, -1);
-  const next = () => go((current + 1) % total, 1);
+  const prev = () => { go((current - 1 + total) % total, -1); resetTimer(); };
+  const next = () => { go((current + 1) % total, 1); resetTimer(); };
+
+  const resetTimer = () => {
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setCurrent(c => (c + 1) % total);
+      setDirection(1);
+    }, 10000);
+  };
+
+  useEffect(() => {
+    timerRef.current = setInterval(() => {
+      setCurrent(c => (c + 1) % total);
+      setDirection(1);
+    }, 10000);
+    return () => clearInterval(timerRef.current);
+  }, []);
 
   const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
   const handleTouchEnd = (e) => {
@@ -149,18 +166,35 @@ function DesktopTimeline({ get }) {
 
 function MobileSlider({ get }) {
   const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(1); // 1 = próximo, -1 = anterior
+  const [direction, setDirection] = useState(1);
   const total = SLIDES.length;
 
   const touchStartX = useRef(null);
+  const timerRef = useRef(null);
 
   const go = (newIndex, dir) => {
     setDirection(dir);
     setCurrent(newIndex);
   };
 
-  const prev = () => go((current - 1 + total) % total, -1);
-  const next = () => go((current + 1) % total, 1);
+  const prev = () => { go((current - 1 + total) % total, -1); resetTimer(); };
+  const next = () => { go((current + 1) % total, 1); resetTimer(); };
+
+  const resetTimer = () => {
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setCurrent(c => (c + 1) % total);
+      setDirection(1);
+    }, 10000);
+  };
+
+  useEffect(() => {
+    timerRef.current = setInterval(() => {
+      setCurrent(c => (c + 1) % total);
+      setDirection(1);
+    }, 10000);
+    return () => clearInterval(timerRef.current);
+  }, []);
 
   const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
   const handleTouchEnd = (e) => {

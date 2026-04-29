@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const SLIDES = [
   {
@@ -54,50 +55,34 @@ const SLIDES = [
   },
 ];
 
-function Dot({ scrollYProgress, index, total }) {
+// ── Desktop: scroll-sticky ──────────────────────────────────────────────────
+
+function DesktopDot({ scrollYProgress, index, total }) {
   const start = index / total;
   const end = (index + 1) / total;
   const scale = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], [1, 1.3, 1.3, 1]);
   const bg = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], ['#9fc98a', '#1B5E3B', '#1B5E3B', '#9fc98a']);
-  return (
-    <motion.div style={{ scale, backgroundColor: bg }} className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]" />
-  );
+  return <motion.div style={{ scale, backgroundColor: bg }} className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]" />;
 }
 
-function SlideItem({ slide, scrollYProgress, index, total, get }) {
+function DesktopSlide({ slide, scrollYProgress, index, total, get }) {
   const start = index / total;
   const end = (index + 1) / total;
   const midIn = start + 0.04 / total;
   const midOut = end - 0.04 / total;
-
   const opacity = useTransform(scrollYProgress, [start, midIn, midOut, end], [0, 1, 1, 0]);
   const y = useTransform(scrollYProgress, [start, midIn, midOut, end], [30, 0, 0, -30]);
 
   return (
-    <motion.div
-      style={{ opacity }}
-      className="absolute inset-0 flex flex-col items-center justify-center"
-    >
+    <motion.div style={{ opacity }} className="absolute inset-0 flex flex-col items-center justify-center">
       <div className="flex flex-col items-center w-full">
-        {/* Image */}
-        <img
-          src={slide.image}
-          alt={slide.year}
-          className="w-full object-contain"
-        />
-
-        {/* Text + dots below image */}
+        <img src={slide.image} alt={slide.year} className="w-full object-contain" />
         <motion.div style={{ y }} className="text-center px-8 mt-2 w-full flex flex-col items-center">
-          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-            {get(slide.titleKey, slide.defaultTitle)}
-          </p>
-          <p className="text-black text-base leading-relaxed mb-4" style={{ textWrap: 'balance' }}>
-            {get(slide.textKey, slide.defaultText)}
-          </p>
-          {/* Dots logo abaixo do texto */}
+          <p className="text-[#1B5E3B] font-bold text-base mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
+          <p className="text-black text-base leading-relaxed mb-4" style={{ textWrap: 'balance' }}>{get(slide.textKey, slide.defaultText)}</p>
           <div className="flex gap-1.5">
             {SLIDES.map((_, i) => (
-              <Dot key={i} scrollYProgress={scrollYProgress} index={i} total={total} />
+              <DesktopDot key={i} scrollYProgress={scrollYProgress} index={i} total={total} />
             ))}
           </div>
         </motion.div>
@@ -106,9 +91,89 @@ function SlideItem({ slide, scrollYProgress, index, total, get }) {
   );
 }
 
-export default function TimelineImagesSection() {
+function DesktopTimeline({ get }) {
   const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
+  const totalVh = SLIDES.length * 60;
 
+  return (
+    <div ref={containerRef} style={{ height: `${totalVh}vh` }}>
+      <section className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center" style={{ height: '100vh' }}>
+        <div className="relative w-full" style={{ height: '100vh' }}>
+          {SLIDES.map((slide, i) => (
+            <DesktopSlide key={i} slide={slide} scrollYProgress={scrollYProgress} index={i} total={SLIDES.length} get={get} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ── Mobile: carrossel tradicional ───────────────────────────────────────────
+
+function MobileCarousel({ get }) {
+  const [current, setCurrent] = useState(0);
+  const total = SLIDES.length;
+
+  const prev = () => setCurrent(c => (c - 1 + total) % total);
+  const next = () => setCurrent(c => (c + 1) % total);
+
+  // swipe support
+  const touchStartX = useRef(null);
+  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 40) next();
+    else if (diff < -40) prev();
+    touchStartX.current = null;
+  };
+
+  const slide = SLIDES[current];
+
+  return (
+    <section
+      className="bg-white w-full py-6 px-4"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className="flex flex-col items-center">
+        <img src={slide.image} alt={slide.year} className="w-full object-contain max-h-72" />
+
+        <div className="text-center mt-4 px-2">
+          <p className="text-[#1B5E3B] font-bold text-sm mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
+          <p className="text-black text-sm leading-relaxed">{get(slide.textKey, slide.defaultText)}</p>
+        </div>
+
+        {/* Dots */}
+        <div className="flex gap-2 mt-4">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B] transition-all"
+              style={{ backgroundColor: i === current ? '#1B5E3B' : '#9fc98a' }}
+            />
+          ))}
+        </div>
+
+        {/* Arrows */}
+        <div className="flex gap-6 mt-4">
+          <button onClick={prev} className="text-[#1B5E3B] hover:opacity-70">
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button onClick={next} className="text-[#1B5E3B] hover:opacity-70">
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Main export ─────────────────────────────────────────────────────────────
+
+export default function TimelineImagesSection() {
   const { data: siteContents = [] } = useQuery({
     queryKey: ['site-content-timeline-img'],
     queryFn: () => base44.entities.SiteContent.list(),
@@ -119,32 +184,16 @@ export default function TimelineImagesSection() {
     return found?.value || fallback;
   };
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
-
-  const totalVh = SLIDES.length * 60;
-
   return (
-    <div ref={containerRef} style={{ height: `${totalVh}vh` }}>
-      <section
-        className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center"
-        style={{ height: '100vh' }}
-      >
-        <div className="relative w-full" style={{ height: '100vh' }}>
-          {SLIDES.map((slide, i) => (
-            <SlideItem
-              key={i}
-              slide={slide}
-              scrollYProgress={scrollYProgress}
-              index={i}
-              total={SLIDES.length}
-              get={get}
-            />
-          ))}
-        </div>
-      </section>
-    </div>
+    <>
+      {/* Desktop */}
+      <div className="hidden md:block">
+        <DesktopTimeline get={get} />
+      </div>
+      {/* Mobile */}
+      <div className="block md:hidden">
+        <MobileCarousel get={get} />
+      </div>
+    </>
   );
 }

@@ -55,57 +55,93 @@ const SLIDES = [
   },
 ];
 
-// ── Desktop: scroll-sticky ──────────────────────────────────────────────────
-
-function DesktopDot({ scrollYProgress, index, total }) {
-  const start = index / total;
-  const end = (index + 1) / total;
-  const scale = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], [1, 1.3, 1.3, 1]);
-  const bg = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], ['#9fc98a', '#1B5E3B', '#1B5E3B', '#9fc98a']);
-  return <motion.div style={{ scale, backgroundColor: bg }} className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]" />;
-}
-
-function DesktopSlide({ slide, scrollYProgress, index, total, get }) {
-  const start = index / total;
-  const end = (index + 1) / total;
-  const midIn = start + 0.04 / total;
-  const midOut = end - 0.04 / total;
-  const opacity = useTransform(scrollYProgress, [start, midIn, midOut, end], [0, 1, 1, 0]);
-  const y = useTransform(scrollYProgress, [start, midIn, midOut, end], [30, 0, 0, -30]);
-
-  return (
-    <motion.div style={{ opacity }} className="absolute inset-0 flex flex-col items-center justify-center">
-      <div className="flex flex-col items-center w-full">
-        <img src={slide.image} alt={slide.year} className="w-full object-contain" />
-        <motion.div style={{ y }} className="text-center px-8 mt-2 w-full flex flex-col items-center">
-          <p className="text-[#1B5E3B] font-bold text-base mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
-          <p className="text-black text-base leading-relaxed mb-4" style={{ textWrap: 'balance' }}>{get(slide.textKey, slide.defaultText)}</p>
-          <div className="flex gap-1.5">
-            {SLIDES.map((_, i) => (
-              <DesktopDot key={i} scrollYProgress={scrollYProgress} index={i} total={total} />
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </motion.div>
-  );
-}
+// ── Desktop: slide com efeito deslizar ──────────────────────────────────────
 
 function DesktopTimeline({ get }) {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end end'] });
-  const totalVh = SLIDES.length * 60;
+  const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const total = SLIDES.length;
+
+  const touchStartX = useRef(null);
+
+  const go = (newIndex, dir) => {
+    setDirection(dir);
+    setCurrent(newIndex);
+  };
+
+  const prev = () => go((current - 1 + total) % total, -1);
+  const next = () => go((current + 1) % total, 1);
+
+  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 40) next();
+    else if (diff < -40) prev();
+    touchStartX.current = null;
+  };
+
+  const variants = {
+    enter: (dir) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
+  };
+
+  const slide = SLIDES[current];
 
   return (
-    <div ref={containerRef} style={{ height: `${totalVh}vh` }}>
-      <section className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center" style={{ height: '100vh' }}>
-        <div className="relative w-full" style={{ height: '100vh' }}>
-          {SLIDES.map((slide, i) => (
-            <DesktopSlide key={i} slide={slide} scrollYProgress={scrollYProgress} index={i} total={SLIDES.length} get={get} />
-          ))}
-        </div>
-      </section>
-    </div>
+    <section
+      className="bg-white w-full py-12 overflow-hidden"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className="relative w-full overflow-hidden">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <motion.div
+            key={current}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: 'tween', ease: 'easeInOut', duration: 0.5 }}
+            className="flex flex-col items-center w-full"
+          >
+            <img
+              src={slide.image}
+              alt={slide.year}
+              className="w-full object-contain max-h-[80vh]"
+            />
+            <div className="text-center px-8 mt-4 max-w-2xl mx-auto">
+              <p className="text-[#1B5E3B] font-bold text-lg mb-2">{get(slide.titleKey, slide.defaultTitle)}</p>
+              <p className="text-black text-base leading-relaxed" style={{ textWrap: 'balance' }}>{get(slide.textKey, slide.defaultText)}</p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Dots */}
+      <div className="flex justify-center gap-2 mt-6">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => go(i, i > current ? 1 : -1)}
+            className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B] transition-all"
+            style={{ backgroundColor: i === current ? '#1B5E3B' : '#9fc98a' }}
+          />
+        ))}
+      </div>
+
+      {/* Arrows */}
+      <div className="flex justify-center gap-8 mt-4">
+        <button onClick={prev} className="text-[#1B5E3B] hover:opacity-70">
+          <ChevronLeft className="w-7 h-7" />
+        </button>
+        <button onClick={next} className="text-[#1B5E3B] hover:opacity-70">
+          <ChevronRight className="w-7 h-7" />
+        </button>
+      </div>
+    </section>
   );
 }
 

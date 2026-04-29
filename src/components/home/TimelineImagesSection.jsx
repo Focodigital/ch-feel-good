@@ -54,30 +54,30 @@ const SLIDES = [
   },
 ];
 
-function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
+function Dot({ scrollYProgress, index, total }) {
+  const start = index / total;
+  const end = (index + 1) / total;
+  const scale = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], [1, 1.3, 1.3, 1]);
+  const bg = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], ['#9fc98a', '#1B5E3B', '#1B5E3B', '#9fc98a']);
+  return (
+    <motion.div style={{ scale, backgroundColor: bg }} className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]" />
+  );
+}
+
+function SlideItem({ slide, scrollYProgress, index, total, get }) {
   const start = index / total;
   const end = (index + 1) / total;
   const midIn = start + 0.04 / total;
   const midOut = end - 0.04 / total;
 
-  const opacity = useTransform(
-    scrollYProgress,
-    [start, midIn, midOut, end],
-    [0, 1, 1, 0]
-  );
-
-  const y = useTransform(
-    scrollYProgress,
-    [start, midIn, midOut, end],
-    [30, 0, 0, -30]
-  );
+  const opacity = useTransform(scrollYProgress, [start, midIn, midOut, end], [0, 1, 1, 0]);
+  const y = useTransform(scrollYProgress, [start, midIn, midOut, end], [30, 0, 0, -30]);
 
   return (
     <motion.div
       style={{ opacity }}
       className="absolute inset-0 flex flex-col items-center justify-center"
     >
-      {/* Wrapper que limita a largura para as imagens não ficarem pequenas */}
       <div className="flex flex-col items-center w-full" style={{ maxWidth: '1280px' }}>
         {/* Image */}
         <img
@@ -86,32 +86,23 @@ function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
           className="w-full object-contain"
         />
 
-        {/* Text below image */}
-        <motion.div style={{ y }} className="text-center px-8 mt-2 w-full">
+        {/* Text + dots below image */}
+        <motion.div style={{ y }} className="text-center px-8 mt-2 w-full flex flex-col items-center">
           <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
             {get(slide.titleKey, slide.defaultTitle)}
           </p>
-          <p className="text-gray-500 text-sm leading-relaxed" style={{ textWrap: 'balance' }}>
+          <p className="text-gray-500 text-sm leading-relaxed mb-4" style={{ textWrap: 'balance' }}>
             {get(slide.textKey, slide.defaultText)}
           </p>
+          {/* Dots logo abaixo do texto */}
+          <div className="flex gap-1.5">
+            {SLIDES.map((_, i) => (
+              <Dot key={i} scrollYProgress={scrollYProgress} index={i} total={total} />
+            ))}
+          </div>
         </motion.div>
       </div>
     </motion.div>
-  );
-}
-
-function ActiveDot({ scrollYProgress, index, total }) {
-  const start = index / total;
-  const end = (index + 1) / total;
-
-  const scale = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], [1, 1.3, 1.3, 1]);
-  const bg = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], ['#9fc98a', '#1B5E3B', '#1B5E3B', '#9fc98a']);
-
-  return (
-    <motion.div
-      style={{ scale, backgroundColor: bg }}
-      className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]"
-    />
   );
 }
 
@@ -133,7 +124,6 @@ export default function TimelineImagesSection() {
     offset: ['start start', 'end end'],
   });
 
-  // Height: each slide gets ~80vh of scroll space
   const totalVh = SLIDES.length * 80;
 
   return (
@@ -142,9 +132,7 @@ export default function TimelineImagesSection() {
         className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center"
         style={{ height: '100vh' }}
       >
-        {/* Central container — full width, centered content */}
         <div className="relative w-full" style={{ height: '100vh' }}>
-          {/* Slides stacked */}
           {SLIDES.map((slide, i) => (
             <SlideItem
               key={i}
@@ -155,18 +143,6 @@ export default function TimelineImagesSection() {
               get={get}
             />
           ))}
-
-          {/* Dots — fixed at bottom of the centered container */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
-            {SLIDES.map((_, i) => (
-              <ActiveDot
-                key={i}
-                scrollYProgress={scrollYProgress}
-                index={i}
-                total={SLIDES.length}
-              />
-            ))}
-          </div>
         </div>
       </section>
     </div>

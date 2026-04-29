@@ -78,7 +78,7 @@ function SlideItem({ slide, scrollYProgress, index, total, get }) {
       style={{ opacity }}
       className="absolute inset-0 flex flex-col items-center justify-center"
     >
-      <div className="flex flex-col items-center w-full" style={{ maxWidth: '1600px' }}>
+      <div className="flex flex-col items-center w-full">
         {/* Image */}
         <img
           src={slide.image}

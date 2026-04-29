@@ -5,7 +5,7 @@ import { base44 } from '@/api/base44Client';
 
 const SLIDES = [
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/26e886d6a_1.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7f6fbff8f_1.png',
     year: '2007',
     titleKey: 'timeline_img_2007_title',
     textKey: 'timeline_img_2007_text',
@@ -13,7 +13,7 @@ const SLIDES = [
     defaultText: 'O primeiro chá verde gelado chega às prateleiras. Uma novidade para o mercado. Um novo jeito de se refrescar.',
   },
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/0e4ada94e_2.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/822006da5_2.png',
     year: '2012–2014',
     titleKey: 'timeline_img_2012_title',
     textKey: 'timeline_img_2012_text',
@@ -21,7 +21,7 @@ const SLIDES = [
     defaultText: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem abrir mão do que importa.',
   },
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/6b3f0d92d_3.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/5ab67782d_3.png',
     year: '2017–2018',
     titleKey: 'timeline_img_2017_title',
     textKey: 'timeline_img_2017_text',
@@ -29,7 +29,7 @@ const SLIDES = [
     defaultText: 'Frutas diferentes, combinações inesperadas. A leveza continua, o sabor evolui.',
   },
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/665b816a2_4.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/05b1e5447_4.png',
     year: '2022',
     titleKey: 'timeline_img_2022_title',
     textKey: 'timeline_img_2022_text',
@@ -37,7 +37,7 @@ const SLIDES = [
     defaultText: 'Novas embalagens e novos formatos pensados para acompanhar o dia de quem está sempre em movimento.',
   },
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b24eeb254_5.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/430c0763c_5.png',
     year: '2023',
     titleKey: 'timeline_img_2023_title',
     textKey: 'timeline_img_2023_text',
@@ -45,7 +45,7 @@ const SLIDES = [
     defaultText: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre: surpreender sem exagerar.',
   },
   {
-    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/e2516a492_6.png',
+    image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2d6b35978_6.png',
     year: '2026',
     titleKey: 'timeline_img_2026_title',
     textKey: 'timeline_img_2026_text',

@@ -133,20 +133,27 @@ function MobileCarousel({ get }) {
 
   return (
     <section
-      className="bg-white w-full py-6 px-4"
+      className="bg-white w-full pt-4 pb-6"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className="flex flex-col items-center">
-        <img src={slide.image} alt={slide.year} className="w-full object-contain" style={{ height: '70vw', maxHeight: '480px' }} />
+        {/* Imagem grande — destaque principal */}
+        <img
+          src={slide.image}
+          alt={slide.year}
+          className="w-full object-contain"
+          style={{ height: '85vw', maxHeight: '560px' }}
+        />
 
-        <div className="text-center mt-4 px-2">
+        {/* Texto colado à imagem */}
+        <div className="text-center px-4 -mt-2">
           <p className="text-[#1B5E3B] font-bold text-sm mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>
           <p className="text-black text-sm leading-relaxed">{get(slide.textKey, slide.defaultText)}</p>
         </div>
 
         {/* Dots */}
-        <div className="flex gap-2 mt-4">
+        <div className="flex gap-2 mt-3">
           {SLIDES.map((_, i) => (
             <button
               key={i}
@@ -158,7 +165,7 @@ function MobileCarousel({ get }) {
         </div>
 
         {/* Arrows */}
-        <div className="flex gap-6 mt-4">
+        <div className="flex gap-6 mt-3">
           <button onClick={prev} className="text-[#1B5E3B] hover:opacity-70">
             <ChevronLeft className="w-6 h-6" />
           </button>

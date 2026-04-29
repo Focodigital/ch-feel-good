@@ -78,7 +78,7 @@ function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
       className="absolute inset-0 flex flex-col items-center justify-center"
     >
       {/* Wrapper que limita a largura para as imagens não ficarem pequenas */}
-      <div className="flex flex-col items-center w-full" style={{ maxWidth: '520px' }}>
+      <div className="flex flex-col items-center w-full" style={{ maxWidth: '1280px' }}>
         {/* Image */}
         <img
           src={slide.image}

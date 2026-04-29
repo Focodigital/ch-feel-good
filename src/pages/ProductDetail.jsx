@@ -125,7 +125,7 @@ export default function ProductDetail() {
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {otherProducts.sort((a,b) => (a.order||0) - (b.order||0)).map(p => (
-              <Link key={p.id} to={createPageUrl('ProductDetail') + `?id=${p.id}`}
+              <Link key={p.id} to={`/ProductDetail?id=${p.id}`}
                 className="group text-center">
                 <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all group-hover:-translate-y-1">
                   <img src={p.image_url} alt={p.name} className="w-full h-36 object-contain group-hover:scale-105 transition-transform" />

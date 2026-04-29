@@ -138,7 +138,7 @@ function MobileCarousel({ get }) {
       onTouchEnd={handleTouchEnd}
     >
       <div className="flex flex-col items-center">
-        <img src={slide.image} alt={slide.year} className="w-full object-contain max-h-72" />
+        <img src={slide.image} alt={slide.year} className="w-full object-contain max-h-96" />
 
         <div className="text-center mt-4 px-2">
           <p className="text-[#1B5E3B] font-bold text-sm mb-1">{get(slide.titleKey, slide.defaultTitle)}</p>

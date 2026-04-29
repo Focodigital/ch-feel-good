@@ -128,7 +128,7 @@ export default function TimelineImagesSection() {
           <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
             {get(slide.titleKey, slide.defaultTitle)}
           </p>
-          <p className="text-gray-500 text-sm leading-relaxed max-w-sm mx-auto">
+          <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
             {get(slide.textKey, slide.defaultText)}
           </p>
         </motion.div>

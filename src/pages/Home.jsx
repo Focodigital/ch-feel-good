@@ -17,6 +17,7 @@ import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
 import IngredientsShowcaseSection from '../components/home/IngredientsShowcaseSection';
 import FeelTheMomentBar from '../components/home/FeelTheMomentBar';
 import UmaFolhaSection from '../components/home/UmaFolhaSection';
+import TimelineImagesSection from '../components/home/TimelineImagesSection';
 
 export default function Home() {
   const { get, loading: contentLoading } = useSiteContent();
@@ -47,6 +48,7 @@ export default function Home() {
       <NossosSaboresSection products={products} />
       <UmaFolhaSection />
       <TimelineSection2 get={get} />
+      <TimelineImagesSection />
       <NovidadesSection />
       <VideoHeroFullWidth />
       <FindStoreSection />

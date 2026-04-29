@@ -5,7 +5,6 @@ import { ChevronDown } from 'lucide-react';
 const LOGO_URL = 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png';
 
 const PHRASES = [
-  null,
   'Viva o momento',
   'A vida é feita de pausas boas.',
   'Respirar. Sentir. Brindar.',
@@ -14,6 +13,7 @@ const PHRASES = [
   'Sem açúcar.',
   'Sem conservantes.',
   'Bora! Tem um Feel Good\nEsperando por você.',
+  null,
 ];
 
 function PhraseItem({ text, scrollYProgress, index, total }) {
@@ -21,15 +21,25 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
   const mid = start + 0.5 / total;
   const end = (index + 1) / total;
 
+  const isFirst = index === 0;
+
   const opacity = useTransform(
     scrollYProgress,
-    [start, start + 0.06, mid, end - 0.06, end],
-    [0, 1, 1, 1, 0]
+    isFirst
+      ? [0, mid, end - 0.06, end]
+      : [start, start + 0.06, mid, end - 0.06, end],
+    isFirst
+      ? [1, 1, 1, 0]
+      : [0, 1, 1, 1, 0]
   );
   const y = useTransform(
     scrollYProgress,
-    [start, start + 0.06, end - 0.06, end],
-    [40, 0, 0, -40]
+    isFirst
+      ? [0, end - 0.06, end]
+      : [start, start + 0.06, end - 0.06, end],
+    isFirst
+      ? [0, 0, -40]
+      : [40, 0, 0, -40]
   );
 
   if (text === null) {

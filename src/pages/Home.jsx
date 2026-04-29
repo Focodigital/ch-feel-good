@@ -11,7 +11,6 @@ import FindStoreSection from '../components/home/FindStoreSection';
 import ManifestoSection from '../components/home/ManifestoSection';
 import StoreLogosSection from '../components/home/StoreLogosSection';
 import FooterSection from '../components/home/FooterSection';
-import TimelineSection2 from '../components/home/TimelineSection2';
 import NossosSaboresSection from '../components/home/NossosSaboresSection';
 import PorQueFeelGoodSection from '../components/home/PorQueFeelGoodSection';
 import IngredientsShowcaseSection from '../components/home/IngredientsShowcaseSection';
@@ -47,7 +46,6 @@ export default function Home() {
       <PorQueFeelGoodSection />
       <NossosSaboresSection products={products} />
       <UmaFolhaSection />
-      <TimelineSection2 get={get} />
       <TimelineImagesSection />
       <NovidadesSection />
       <VideoHeroFullWidth />

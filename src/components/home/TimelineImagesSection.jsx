@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 
@@ -54,10 +54,66 @@ const SLIDES = [
   },
 ];
 
+function SlideItem({ slide, scrollYProgress, index, total, get }) {
+  const start = index / total;
+  const end = (index + 1) / total;
+  const midIn = start + 0.04 / total;
+  const midOut = end - 0.04 / total;
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [start, midIn, midOut, end],
+    [0, 1, 1, 0]
+  );
+
+  const y = useTransform(
+    scrollYProgress,
+    [start, midIn, midOut, end],
+    [30, 0, 0, -30]
+  );
+
+  return (
+    <motion.div
+      style={{ opacity }}
+      className="absolute inset-0 flex flex-col items-center justify-start pt-0"
+    >
+      {/* Image */}
+      <img
+        src={slide.image}
+        alt={slide.year}
+        className="w-full object-contain"
+      />
+
+      {/* Text below image */}
+      <motion.div style={{ y }} className="text-center px-8 mt-2">
+        <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+          {get(slide.titleKey, slide.defaultTitle)}
+        </p>
+        <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
+          {get(slide.textKey, slide.defaultText)}
+        </p>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function ActiveDot({ scrollYProgress, index, total }) {
+  const start = index / total;
+  const end = (index + 1) / total;
+
+  const scale = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], [1, 1.3, 1.3, 1]);
+  const bg = useTransform(scrollYProgress, [start, start + 0.02 / total, end - 0.02 / total, end], ['#9fc98a', '#1B5E3B', '#1B5E3B', '#9fc98a']);
+
+  return (
+    <motion.div
+      style={{ scale, backgroundColor: bg }}
+      className="w-2.5 h-2.5 rounded-full border border-[#1B5E3B]"
+    />
+  );
+}
+
 export default function TimelineImagesSection() {
-  const [current, setCurrent] = useState(0);
-  const dragStartX = useRef(null);
-  const hoverTimerRef = useRef(null);
+  const containerRef = useRef(null);
 
   const { data: siteContents = [] } = useQuery({
     queryKey: ['site-content-timeline-img'],
@@ -69,86 +125,46 @@ export default function TimelineImagesSection() {
     return found?.value || fallback;
   };
 
-  const handleMouseDown = (e) => { dragStartX.current = e.clientX; };
-  const handleMouseUp = (e) => {
-    if (dragStartX.current === null) return;
-    const diff = dragStartX.current - e.clientX;
-    if (diff > 50) setCurrent(i => Math.min(SLIDES.length - 1, i + 1));
-    else if (diff < -50) setCurrent(i => Math.max(0, i - 1));
-    dragStartX.current = null;
-  };
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
 
-  // Hover on bullet: after short delay, navigate to that slide
-  const handleBulletMouseEnter = (i) => {
-    hoverTimerRef.current = setTimeout(() => {
-      setCurrent(i);
-    }, 300);
-  };
-
-  const handleBulletMouseLeave = () => {
-    clearTimeout(hoverTimerRef.current);
-  };
-
-  const slide = SLIDES[current];
+  // Height: each slide gets ~80vh of scroll space
+  const totalVh = SLIDES.length * 80;
 
   return (
-    <section
-      className="w-full bg-white pb-10 select-none"
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      style={{ cursor: 'grab' }}
-    >
-      {/* Image — full width */}
-      <div className="relative w-full overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current}
-            src={slide.image}
-            alt={slide.year}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.4 }}
-            className="w-full object-contain"
-          />
-        </AnimatePresence>
-      </div>
+    <div ref={containerRef} style={{ height: `${totalVh}vh` }}>
+      <section
+        className="sticky top-0 w-full bg-white overflow-hidden"
+        style={{ height: '100vh' }}
+      >
+        {/* Slides stacked, each fades in/out via scroll */}
+        <div className="relative w-full h-full flex flex-col">
+          {SLIDES.map((slide, i) => (
+            <SlideItem
+              key={i}
+              slide={slide}
+              scrollYProgress={scrollYProgress}
+              index={i}
+              total={SLIDES.length}
+              get={get}
+            />
+          ))}
+        </div>
 
-      {/* Text — pulled up close to the icon at bottom of image */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current + '-text'}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.3 }}
-          className="text-center px-8"
-          style={{ marginTop: '8px' }}
-        >
-          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-            {get(slide.titleKey, slide.defaultTitle)}
-          </p>
-          <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
-            {get(slide.textKey, slide.defaultText)}
-          </p>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Bullets — right below text */}
-      <div className="flex justify-center gap-3 mt-4">
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            onMouseEnter={() => handleBulletMouseEnter(i)}
-            onMouseLeave={handleBulletMouseLeave}
-            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-              i === current ? 'bg-[#1B5E3B] scale-125' : 'border border-[#1B5E3B] bg-transparent hover:bg-[#1B5E3B]/30'
-            }`}
-            aria-label={`Ir para ${SLIDES[i].year}`}
-          />
-        ))}
-      </div>
-    </section>
+        {/* Dots indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+          {SLIDES.map((_, i) => (
+            <ActiveDot
+              key={i}
+              scrollYProgress={scrollYProgress}
+              index={i}
+              total={SLIDES.length}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

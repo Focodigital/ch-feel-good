@@ -18,7 +18,7 @@ export default function UmaFolhaSection() {
       />
 
       {/* Content — top left, over the sky area */}
-      <div className="relative z-10 h-full flex items-start px-8 md:px-16 pt-10 md:pt-14">
+      <div className="relative z-10 h-full flex items-start px-8 md:px-16 pt-6 md:pt-8">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -26,7 +26,7 @@ export default function UmaFolhaSection() {
           transition={{ duration: 0.7 }}
           className="max-w-xs"
         >
-          <h2 className="font-playfair font-bold text-[#1B5E3B] text-3xl md:text-4xl leading-tight mb-4">
+          <h2 className="font-playfair font-bold text-[#1B5E3B] text-2xl md:text-3xl leading-tight mb-4">
             Uma folha.<br />
             Um propósito.<br />
             Um estilo de vida.

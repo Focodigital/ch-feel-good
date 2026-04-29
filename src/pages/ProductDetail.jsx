@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Leaf } from 'lucide-react';
@@ -10,8 +10,9 @@ import useSiteContent from '../components/home/useSiteContent';
 import FooterSection from '../components/home/FooterSection';
 
 export default function ProductDetail() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const productId = urlParams.get('id');
+  const [searchParams] = useSearchParams();
+  const productId = searchParams.get('id');
+  const navigate = useNavigate();
   const { get } = useSiteContent();
 
   const { data: product, isLoading } = useQuery({
@@ -125,14 +126,14 @@ export default function ProductDetail() {
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {otherProducts.sort((a,b) => (a.order||0) - (b.order||0)).map(p => (
-              <Link key={p.id} to={`/ProductDetail?id=${p.id}`}
-                className="group text-center">
+              <div key={p.id} onClick={() => { navigate(`/ProductDetail?id=${p.id}`); window.scrollTo(0,0); }}
+                className="group text-center cursor-pointer">
                 <div className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all group-hover:-translate-y-1">
                   <img src={p.image_url} alt={p.name} className="w-full h-36 object-contain group-hover:scale-105 transition-transform" />
                 </div>
                 <p className="mt-3 text-xs font-semibold text-[#1B5E3B] uppercase">{p.tea_type}</p>
                 <p className="text-sm font-bold text-gray-800">{p.flavor}</p>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

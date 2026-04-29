@@ -39,9 +39,10 @@ export default function FeelTheMomentBar() {
               key={i}
               initial={{ opacity: 0, scale: 0.85 }}
               whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.18 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center cursor-pointer"
             >
               <img
                 src={badge.img}

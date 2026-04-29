@@ -91,7 +91,7 @@ function SlideItem({ slide, scrollYProgress, index, total, get }) {
           <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
             {get(slide.titleKey, slide.defaultTitle)}
           </p>
-          <p className="text-gray-500 text-sm leading-relaxed mb-4" style={{ textWrap: 'balance' }}>
+          <p className="text-black text-base leading-relaxed mb-4" style={{ textWrap: 'balance' }}>
             {get(slide.textKey, slide.defaultText)}
           </p>
           {/* Dots logo abaixo do texto */}

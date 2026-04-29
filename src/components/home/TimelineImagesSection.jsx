@@ -54,7 +54,7 @@ const SLIDES = [
   },
 ];
 
-function SlideItem({ slide, scrollYProgress, index, total, get }) {
+function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
   const start = index / total;
   const end = (index + 1) / total;
   const midIn = start + 0.04 / total;
@@ -75,24 +75,26 @@ function SlideItem({ slide, scrollYProgress, index, total, get }) {
   return (
     <motion.div
       style={{ opacity }}
-      className="absolute inset-0 flex flex-col items-center justify-start pt-0"
+      className="absolute inset-0 flex flex-col items-center justify-center"
     >
-      {/* Image */}
-      <img
-        src={slide.image}
-        alt={slide.year}
-        className="w-full object-contain"
-      />
+      <div className="w-full max-w-sm mx-auto flex flex-col items-center">
+        {/* Image */}
+        <img
+          src={slide.image}
+          alt={slide.year}
+          className="w-full object-contain"
+        />
 
-      {/* Text below image */}
-      <motion.div style={{ y }} className="text-center px-8 mt-2">
-        <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-          {get(slide.titleKey, slide.defaultTitle)}
-        </p>
-        <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
-          {get(slide.textKey, slide.defaultText)}
-        </p>
-      </motion.div>
+        {/* Text below image */}
+        <motion.div style={{ y }} className="text-center px-6 mt-2 w-full">
+          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+            {get(slide.titleKey, slide.defaultTitle)}
+          </p>
+          <p className="text-gray-500 text-sm leading-relaxed" style={{ textWrap: 'balance' }}>
+            {get(slide.textKey, slide.defaultText)}
+          </p>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -136,11 +138,12 @@ export default function TimelineImagesSection() {
   return (
     <div ref={containerRef} style={{ height: `${totalVh}vh` }}>
       <section
-        className="sticky top-0 w-full bg-white overflow-hidden"
+        className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center"
         style={{ height: '100vh' }}
       >
-        {/* Slides stacked, each fades in/out via scroll */}
-        <div className="relative w-full h-full flex flex-col">
+        {/* Central container — limits width on desktop */}
+        <div className="relative w-full max-w-sm mx-auto" style={{ height: '100vh' }}>
+          {/* Slides stacked */}
           {SLIDES.map((slide, i) => (
             <SlideItem
               key={i}
@@ -151,18 +154,18 @@ export default function TimelineImagesSection() {
               get={get}
             />
           ))}
-        </div>
 
-        {/* Dots indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-          {SLIDES.map((_, i) => (
-            <ActiveDot
-              key={i}
-              scrollYProgress={scrollYProgress}
-              index={i}
-              total={SLIDES.length}
-            />
-          ))}
+          {/* Dots — fixed at bottom of the centered container */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+            {SLIDES.map((_, i) => (
+              <ActiveDot
+                key={i}
+                scrollYProgress={scrollYProgress}
+                index={i}
+                total={SLIDES.length}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </div>

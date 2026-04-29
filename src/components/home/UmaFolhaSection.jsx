@@ -14,7 +14,7 @@ export default function UmaFolhaSection() {
       />
 
       {/* Content — top left, over the sky area */}
-      <div className="absolute inset-0 z-10 flex items-start px-8 md:px-40 pt-6 md:pt-8">
+      <div className="absolute inset-0 z-10 flex items-start px-8 md:px-28 pt-6 md:pt-8">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}

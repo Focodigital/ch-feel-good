@@ -102,37 +102,39 @@ export default function TimelineImagesSection() {
         </AnimatePresence>
       </div>
 
-      {/* Text below image */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current + '-text'}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3 }}
-          className="text-center px-8 mt-4 min-h-[60px]"
-        >
-          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-            {get(slide.titleKey, slide.defaultTitle)}
-          </p>
-          <p className="text-gray-500 text-sm leading-relaxed max-w-sm mx-auto">
-            {get(slide.textKey, slide.defaultText)}
-          </p>
-        </motion.div>
-      </AnimatePresence>
+      {/* Text + Bullets — overlaid at bottom of image area */}
+      <div className="relative" style={{ marginTop: '-80px' }}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current + '-text'}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+            className="text-center px-8 min-h-[60px]"
+          >
+            <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+              {get(slide.titleKey, slide.defaultTitle)}
+            </p>
+            <p className="text-gray-500 text-sm leading-relaxed max-w-sm mx-auto">
+              {get(slide.textKey, slide.defaultText)}
+            </p>
+          </motion.div>
+        </AnimatePresence>
 
-      {/* Bullets */}
-      <div className="flex justify-center gap-3 mt-5">
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-colors ${
-              i === current ? 'bg-[#1B5E3B]' : 'border border-[#1B5E3B] bg-transparent'
-            }`}
-            aria-label={`Ir para ${SLIDES[i].year}`}
-          />
-        ))}
+        {/* Bullets */}
+        <div className="flex justify-center gap-3 mt-4">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                i === current ? 'bg-[#1B5E3B]' : 'border border-[#1B5E3B] bg-transparent'
+              }`}
+              aria-label={`Ir para ${SLIDES[i].year}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

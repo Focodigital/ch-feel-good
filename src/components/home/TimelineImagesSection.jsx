@@ -75,24 +75,27 @@ function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
   return (
     <motion.div
       style={{ opacity }}
-      className="absolute inset-0 flex flex-col items-center justify-center px-0"
+      className="absolute inset-0 flex flex-col items-center justify-center"
     >
-      {/* Image — full width, original size */}
-      <img
-        src={slide.image}
-        alt={slide.year}
-        className="w-full object-contain"
-      />
+      {/* Wrapper que limita a largura para as imagens não ficarem pequenas */}
+      <div className="flex flex-col items-center w-full" style={{ maxWidth: '520px' }}>
+        {/* Image */}
+        <img
+          src={slide.image}
+          alt={slide.year}
+          className="w-full object-contain"
+        />
 
-      {/* Text below image */}
-      <motion.div style={{ y }} className="text-center px-8 mt-2 w-full">
-        <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-          {get(slide.titleKey, slide.defaultTitle)}
-        </p>
-        <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
-          {get(slide.textKey, slide.defaultText)}
-        </p>
-      </motion.div>
+        {/* Text below image */}
+        <motion.div style={{ y }} className="text-center px-8 mt-2 w-full">
+          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+            {get(slide.titleKey, slide.defaultTitle)}
+          </p>
+          <p className="text-gray-500 text-sm leading-relaxed" style={{ textWrap: 'balance' }}>
+            {get(slide.textKey, slide.defaultText)}
+          </p>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }

@@ -157,7 +157,7 @@ export default function TimelineImagesSection() {
           ))}
 
           {/* Dots — fixed at bottom of the centered container */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
             {SLIDES.map((_, i) => (
               <ActiveDot
                 key={i}

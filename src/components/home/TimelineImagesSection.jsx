@@ -124,7 +124,7 @@ export default function TimelineImagesSection() {
     offset: ['start start', 'end end'],
   });
 
-  const totalVh = SLIDES.length * 80;
+  const totalVh = SLIDES.length * 60;
 
   return (
     <div ref={containerRef} style={{ height: `${totalVh}vh` }}>

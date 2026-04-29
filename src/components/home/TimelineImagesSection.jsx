@@ -75,26 +75,24 @@ function SlideItem({ slide, scrollYProgress, index, total, get, dotsRef }) {
   return (
     <motion.div
       style={{ opacity }}
-      className="absolute inset-0 flex flex-col items-center justify-center"
+      className="absolute inset-0 flex flex-col items-center justify-center px-0"
     >
-      <div className="w-full max-w-sm mx-auto flex flex-col items-center">
-        {/* Image */}
-        <img
-          src={slide.image}
-          alt={slide.year}
-          className="w-full object-contain"
-        />
+      {/* Image — full width, original size */}
+      <img
+        src={slide.image}
+        alt={slide.year}
+        className="w-full object-contain"
+      />
 
-        {/* Text below image */}
-        <motion.div style={{ y }} className="text-center px-6 mt-2 w-full">
-          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-            {get(slide.titleKey, slide.defaultTitle)}
-          </p>
-          <p className="text-gray-500 text-sm leading-relaxed" style={{ textWrap: 'balance' }}>
-            {get(slide.textKey, slide.defaultText)}
-          </p>
-        </motion.div>
-      </div>
+      {/* Text below image */}
+      <motion.div style={{ y }} className="text-center px-8 mt-2 w-full">
+        <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+          {get(slide.titleKey, slide.defaultTitle)}
+        </p>
+        <p className="text-gray-500 text-sm leading-relaxed max-w-xs mx-auto md:max-w-sm" style={{ textWrap: 'balance' }}>
+          {get(slide.textKey, slide.defaultText)}
+        </p>
+      </motion.div>
     </motion.div>
   );
 }
@@ -141,8 +139,8 @@ export default function TimelineImagesSection() {
         className="sticky top-0 w-full bg-white overflow-hidden flex items-center justify-center"
         style={{ height: '100vh' }}
       >
-        {/* Central container — limits width on desktop */}
-        <div className="relative w-full max-w-sm mx-auto" style={{ height: '100vh' }}>
+        {/* Central container — full width, centered content */}
+        <div className="relative w-full" style={{ height: '100vh' }}>
           {/* Slides stacked */}
           {SLIDES.map((slide, i) => (
             <SlideItem

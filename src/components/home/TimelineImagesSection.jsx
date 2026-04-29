@@ -57,6 +57,7 @@ const SLIDES = [
 export default function TimelineImagesSection() {
   const [current, setCurrent] = useState(0);
   const dragStartX = useRef(null);
+  const hoverTimerRef = useRef(null);
 
   const { data: siteContents = [] } = useQuery({
     queryKey: ['site-content-timeline-img'],
@@ -77,6 +78,17 @@ export default function TimelineImagesSection() {
     dragStartX.current = null;
   };
 
+  // Hover on bullet: after short delay, navigate to that slide
+  const handleBulletMouseEnter = (i) => {
+    hoverTimerRef.current = setTimeout(() => {
+      setCurrent(i);
+    }, 300);
+  };
+
+  const handleBulletMouseLeave = () => {
+    clearTimeout(hoverTimerRef.current);
+  };
+
   const slide = SLIDES[current];
 
   return (
@@ -86,55 +98,57 @@ export default function TimelineImagesSection() {
       onMouseUp={handleMouseUp}
       style={{ cursor: 'grab' }}
     >
-      {/* Image */}
-      <div className="relative w-full overflow-hidden" style={{ minHeight: '260px' }}>
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current}
-            src={slide.image}
-            alt={slide.year}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.4 }}
-            className="w-full object-contain"
-          />
-        </AnimatePresence>
+      {/* Image — smaller */}
+      <div className="flex justify-center">
+        <div className="relative w-full max-w-md overflow-hidden" style={{ height: '220px' }}>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={current}
+              src={slide.image}
+              alt={slide.year}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.4 }}
+              className="w-full h-full object-contain"
+            />
+          </AnimatePresence>
+        </div>
       </div>
 
-      {/* Text + Bullets — overlaid at bottom of image area */}
-      <div className="relative" style={{ marginTop: '-130px' }}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current + '-text'}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-            className="text-center px-8 min-h-[60px]"
-          >
-            <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
-              {get(slide.titleKey, slide.defaultTitle)}
-            </p>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-sm mx-auto">
-              {get(slide.textKey, slide.defaultText)}
-            </p>
-          </motion.div>
-        </AnimatePresence>
+      {/* Text — immediately below image */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current + '-text'}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.3 }}
+          className="text-center px-8 mt-3"
+        >
+          <p className="text-[#1B5E3B] font-bold text-sm md:text-base mb-1">
+            {get(slide.titleKey, slide.defaultTitle)}
+          </p>
+          <p className="text-gray-500 text-sm leading-relaxed max-w-sm mx-auto">
+            {get(slide.textKey, slide.defaultText)}
+          </p>
+        </motion.div>
+      </AnimatePresence>
 
-        {/* Bullets */}
-        <div className="flex justify-center gap-3 mt-4">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                i === current ? 'bg-[#1B5E3B]' : 'border border-[#1B5E3B] bg-transparent'
-              }`}
-              aria-label={`Ir para ${SLIDES[i].year}`}
-            />
-          ))}
-        </div>
+      {/* Bullets — right below text */}
+      <div className="flex justify-center gap-3 mt-4">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            onMouseEnter={() => handleBulletMouseEnter(i)}
+            onMouseLeave={handleBulletMouseLeave}
+            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+              i === current ? 'bg-[#1B5E3B] scale-125' : 'border border-[#1B5E3B] bg-transparent hover:bg-[#1B5E3B]/30'
+            }`}
+            aria-label={`Ir para ${SLIDES[i].year}`}
+          />
+        ))}
       </div>
     </section>
   );

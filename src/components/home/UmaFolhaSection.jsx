@@ -5,7 +5,7 @@ import { createPageUrl } from '@/utils';
 
 export default function UmaFolhaSection() {
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full">
       {/* Background image — natural size */}
       <img
         src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/94a459b9f_FOTO_CONSUMO_HOME_HISTORIA_V2.png"

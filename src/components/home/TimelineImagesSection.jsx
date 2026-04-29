@@ -138,13 +138,15 @@ function MobileCarousel({ get }) {
       onTouchEnd={handleTouchEnd}
     >
       <div className="flex flex-col items-center">
-        {/* Imagem grande — destaque principal */}
-        <img
-          src={slide.image}
-          alt={slide.year}
-          className="w-full object-contain"
-          style={{ height: '85vw', maxHeight: '560px' }}
-        />
+        {/* Imagem grande — extrapola as laterais para destaque */}
+        <div className="w-full overflow-hidden">
+          <img
+            src={slide.image}
+            alt={slide.year}
+            className="object-contain"
+            style={{ width: '130%', marginLeft: '-15%', height: '100vw', maxHeight: '600px' }}
+          />
+        </div>
 
         {/* Texto colado à imagem */}
         <div className="text-center px-4 -mt-2">

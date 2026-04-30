@@ -81,7 +81,7 @@ export default function BlogPost() {
               </div>
             )}
 
-            <h1 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+            <h1 className="font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
               {post.title}
             </h1>
 
@@ -127,7 +127,7 @@ export default function BlogPost() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="prose prose-lg max-w-none prose-headings:font-playfair prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
+          className="prose prose-lg max-w-none prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
         >
           <ReactMarkdown>{post.content}</ReactMarkdown>
         </motion.div>
@@ -137,7 +137,7 @@ export default function BlogPost() {
       {otherPosts.length > 0 && (
         <section className="py-16 bg-[#F8F6F0]">
           <div className="max-w-7xl mx-auto px-6">
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-[#1B5E3B] mb-8 text-center">
+            <h2 className="font-bold text-[#1B5E3B] mb-8 text-center" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
               Posts Relacionados
             </h2>
 
@@ -153,7 +153,7 @@ export default function BlogPost() {
                       />
                     </div>
                     <div className="p-6">
-                      <h3 className="font-playfair text-xl font-semibold text-[#1B5E3B] mb-2 group-hover:text-[#0D9488] transition-colors line-clamp-2">
+                      <h3 className="font-semibold text-[#1B5E3B] mb-2 group-hover:text-[#0D9488] transition-colors line-clamp-2" style={{ fontSize: 'clamp(1rem, 1.5vw, 1.25rem)' }}>
                         {relatedPost.title}
                       </h3>
                       <p className="text-gray-600 line-clamp-2">{relatedPost.excerpt}</p>

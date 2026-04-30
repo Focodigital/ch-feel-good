@@ -26,7 +26,7 @@ export default function StoreLogosSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 id="lojas-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
+          <h2 id="lojas-title" className="font-bold text-[#1B5E3B]" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
             Onde encontrar
           </h2>
           <p className="mt-4 text-gray-500 text-lg">

@@ -21,7 +21,7 @@ export default function ManifestoSection({ get }) {
             transition={{ duration: 0.8 }}
             style={{ y: textY }}
           >
-            <h2 id="manifesto-title" className="text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
+            <h2 id="manifesto-title" className="font-bold text-[#1B5E3B] leading-tight" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
               {get('manifesto_title_1', 'Feel Good.')}
               <br />
               <span className="text-[#0D9488]">

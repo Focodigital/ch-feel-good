@@ -60,7 +60,8 @@ export default function Blog() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-white mb-6"
+            className="font-bold text-white mb-6"
+            style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
           >
             Blog Feel Good
           </motion.h1>

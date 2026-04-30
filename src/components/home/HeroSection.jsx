@@ -78,7 +78,7 @@ export default function HeroSection({ get }) {
   const chevronOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
   return (
-    <div ref={containerRef} style={{ height: '900vh' }}>
+    <div ref={containerRef} style={{ height: '500vh' }}>
       <section
         className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"
         aria-label="Banner principal"

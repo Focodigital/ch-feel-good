@@ -73,12 +73,12 @@ export default function HeroSection({ get }) {
     offset: ['start start', 'end end'],
   });
 
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '35%']);
   const subOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const chevronOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
   return (
-    <div ref={containerRef} style={{ height: '900vh' }}>
+    <div ref={containerRef} style={{ height: '500vh' }}>
       <section
         className="sticky top-0 min-h-screen flex items-center justify-center overflow-hidden"
         aria-label="Banner principal"

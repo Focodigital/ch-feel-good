@@ -81,7 +81,7 @@ export default function HeroSection({ get }) {
     <div ref={containerRef} style={{ height: '500vh' }}>
       <section
         className="sticky top-0 flex items-center justify-center overflow-hidden"
-        style={{ height: '100vh' }}
+        style={{ height: '100vh', marginTop: 0 }}
         aria-label="Banner principal"
       >
         <motion.div

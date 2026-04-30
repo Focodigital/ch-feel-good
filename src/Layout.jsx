@@ -90,7 +90,7 @@ export default function Layout({ children, currentPageName }) {
   const mobileTextColor = scrolled || !isHome ? 'text-[#1B5E3B]' : 'text-white';
 
   return (
-    <div className="min-h-screen">
+    <div className={`min-h-screen ${isHome ? 'bg-black' : ''}`}>
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-500" aria-label="Navegação principal">
 

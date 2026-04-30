@@ -31,6 +31,14 @@ export default function Home() {
     queryFn: () => base44.entities.BlogPost.list('-published_date', 6),
   });
 
+  if (contentLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#1B5E3B]">
+        <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <div>
       <HeroSection get={get} />

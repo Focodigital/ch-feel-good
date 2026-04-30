@@ -7,18 +7,13 @@ export default function useSiteContent() {
 
   useEffect(() => {
     async function load() {
-      try {
-        const records = await base44.entities.SiteContent.list();
-        const map = {};
-        records.forEach(r => {
-          map[r.section_key] = r;
-        });
-        setContent(map);
-      } catch (e) {
-        // silently fail, use fallbacks
-      } finally {
-        setLoading(false);
-      }
+      const records = await base44.entities.SiteContent.list();
+      const map = {};
+      records.forEach(r => {
+        map[r.section_key] = r;
+      });
+      setContent(map);
+      setLoading(false);
     }
     load();
   }, []);

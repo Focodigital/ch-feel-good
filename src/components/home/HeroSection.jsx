@@ -73,7 +73,7 @@ export default function HeroSection({ get }) {
     offset: ['start start', 'end end'],
   });
 
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '35%']);
+  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '0%']);
   const subOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
   const chevronOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
@@ -85,7 +85,7 @@ export default function HeroSection({ get }) {
       >
         <motion.div
           className="absolute inset-0 w-full h-full"
-          style={{ y: videoY, scale: 1.15 }}
+          style={{ scale: 1.0 }}
           aria-hidden="true"
         >
           <iframe

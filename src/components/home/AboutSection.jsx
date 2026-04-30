@@ -18,8 +18,8 @@ export default function AboutSection({ get }) {
           >
             <h2
               id="sobre-title"
-              className="font-bold text-[#1B5E3B] leading-tight"
-              style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
+              className="font-nunito font-extrabold text-[#1B5E3B] leading-tight"
+              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)' }}
             >
               Uma folha.<br />
               Um propósito.<br />

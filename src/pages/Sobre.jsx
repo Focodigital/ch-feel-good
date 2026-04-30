@@ -25,7 +25,7 @@ export default function Sobre() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <h1 className="font-bold text-[#1B5E3B] mb-5 leading-tight" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
+            <h1 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-5 leading-tight">
               A Leveza do Chá
             </h1>
             <p className="text-xs font-bold tracking-widest uppercase text-[#1B5E3B] mb-4">
@@ -83,7 +83,7 @@ export default function Sobre() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <h2 className="font-bold text-[#1B5E3B] mb-5 leading-tight" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
+            <h2 className="font-playfair text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-5 leading-tight">
               Nosso Caminho
             </h2>
             <p className="text-xs font-bold tracking-widest uppercase text-[#1B5E3B] mb-4">

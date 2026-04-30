@@ -32,7 +32,7 @@ export default function NovidadesSection() {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <h2 id="novidades-title" className="font-bold text-[#1B5E3B]" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
+          <h2 id="novidades-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
             Novidades
           </h2>
           <p className="mt-4 text-gray-500 text-lg">

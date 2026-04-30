@@ -62,7 +62,7 @@ export default function Layout({ children, currentPageName }) {
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 400);
+      }, 100);
     }
   }, [location]);
 

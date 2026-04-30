@@ -60,8 +60,7 @@ export default function Blog() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-bold text-white mb-6"
-            style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
+            className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6"
           >
             Blog Feel Good
           </motion.h1>
@@ -148,7 +147,7 @@ export default function Blog() {
                         )}
                       </div>
 
-                      <h3 className="text-xl font-semibold text-[#1B5E3B] mb-3 group-hover:text-[#0D9488] transition-colors line-clamp-2">
+                      <h3 className="font-playfair text-xl font-semibold text-[#1B5E3B] mb-3 group-hover:text-[#0D9488] transition-colors line-clamp-2">
                         {post.title}
                       </h3>
 

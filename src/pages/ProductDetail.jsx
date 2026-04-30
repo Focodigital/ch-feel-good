@@ -48,7 +48,7 @@ export default function ProductDetail() {
             className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors mb-4">
             <ArrowLeft className="w-4 h-4" /> Voltar aos produtos
           </Link>
-          <h1 className="text-white font-bold" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>{product.name}</h1>
+          <h1 className="text-white font-playfair text-3xl md:text-4xl font-bold">{product.name}</h1>
           <p className="text-white/60 mt-1">Home » {product.name}</p>
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function ProductDetail() {
                 <Leaf className="w-4 h-4" />
                 <span className="text-sm font-semibold uppercase tracking-wider">Feel Good</span>
               </div>
-              <h2 className="font-bold text-gray-900 mt-4" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>
+              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mt-4">
                 {product.name}
               </h2>
 
@@ -121,7 +121,7 @@ export default function ProductDetail() {
       {/* Other products */}
       <section className="py-16 bg-[#F8F6F0]">
         <div className="max-w-6xl mx-auto px-6">
-          <h3 className="font-bold text-[#1B5E3B] mb-10" style={{ fontSize: 'clamp(1.4rem, 2vw, 2rem)' }}>
+          <h3 className="font-playfair text-2xl md:text-3xl font-bold text-[#1B5E3B] mb-10">
             Experimente também
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">

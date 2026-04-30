@@ -3,12 +3,36 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const SLIDES = [
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2d4a459c1_LINHADOTEMPO-01.png', year: '2007' },
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/730f96128_LINHADOTEMPO-02.png', year: '2012-2014' },
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c5d77119f_LINHADOTEMPO-03.png', year: '2017-2018' },
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/9f7a4fb8c_LINHADOTEMPO-04.png', year: '2022' },
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/08b9ecff8_LINHADOTEMPO-05.png', year: '2023' },
-  { image: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ff6605c40_LINHADOTEMPO-06.png', year: '2026' },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2d4a459c1_LINHADOTEMPO-01.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/db18ff3b9_MOBILE_LINHADOTEMPO-01.png',
+    year: '2007'
+  },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/730f96128_LINHADOTEMPO-02.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8380d00a0_MOBILE_LINHADOTEMPO-02.png',
+    year: '2012-2014'
+  },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c5d77119f_LINHADOTEMPO-03.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3571c7652_MOBILE_LINHADOTEMPO-03.png',
+    year: '2017-2018'
+  },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/9f7a4fb8c_LINHADOTEMPO-04.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b0e30dd3c_MOBILE_LINHADOTEMPO-04.png',
+    year: '2022'
+  },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/08b9ecff8_LINHADOTEMPO-05.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2902b4d77_MOBILE_LINHADOTEMPO-05.png',
+    year: '2023'
+  },
+  {
+    desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ff6605c40_LINHADOTEMPO-06.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/0964caa78_MOBILE_LINHADOTEMPO-06.png',
+    year: '2026'
+  },
 ];
 
 const variants = {
@@ -65,10 +89,17 @@ export default function TimelineImagesSection() {
             transition={{ type: 'tween', ease: 'easeInOut', duration: 0.5 }}
             className="w-full"
           >
+            {/* Mobile image */}
             <img
-              src={SLIDES[current].image}
+              src={SLIDES[current].mobile}
               alt={SLIDES[current].year}
-              className="w-full h-auto block"
+              className="w-full h-auto block md:hidden"
+            />
+            {/* Desktop image */}
+            <img
+              src={SLIDES[current].desktop}
+              alt={SLIDES[current].year}
+              className="w-full h-auto hidden md:block"
             />
           </motion.div>
         </AnimatePresence>

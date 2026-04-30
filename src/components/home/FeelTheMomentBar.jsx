@@ -19,7 +19,8 @@ export default function FeelTheMomentBar() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold text-[#1B5E3B] mb-4"
+          className="font-bold text-[#1B5E3B] mb-4"
+          style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
         >
           Feel The Moment
         </motion.h2>

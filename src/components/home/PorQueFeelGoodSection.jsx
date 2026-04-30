@@ -51,7 +51,7 @@ export default function PorQueFeelGoodSection() {
   return (
     <section className="w-full bg-white py-12 md:py-16 px-4" aria-label="Por que escolher Feel Good?">
       <h2
-        className="text-center font-nunito font-extrabold text-[#1B5E3B] mb-8 md:mb-12"
+        className="text-center font-extrabold text-[#1B5E3B] mb-8 md:mb-12"
         style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
       >
         Por que escolher Feel Good?
@@ -69,7 +69,7 @@ export default function PorQueFeelGoodSection() {
       {/* Mobile-only highlight panel */}
       <div className="md:hidden mt-6 px-2">
         <div className="bg-[#f0f7f2] border border-[#c8e6d4] rounded-2xl p-6 text-center min-h-[140px] flex flex-col items-center justify-center transition-all duration-500">
-          <h3 className="font-nunito font-extrabold text-[#1B5E3B] text-xl mb-2">
+          <h3 className="font-extrabold text-[#1B5E3B] text-xl mb-2">
             {ITEMS[current].title}
           </h3>
           <p className="text-gray-600 text-sm leading-relaxed">

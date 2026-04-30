@@ -21,7 +21,7 @@ export default function ManifestoSection({ get }) {
             transition={{ duration: 0.8 }}
             style={{ y: textY }}
           >
-            <h2 id="manifesto-title" className="font-playfair text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
+            <h2 id="manifesto-title" className="text-4xl md:text-6xl font-bold text-[#1B5E3B] leading-tight">
               {get('manifesto_title_1', 'Feel Good.')}
               <br />
               <span className="text-[#0D9488]">
@@ -40,7 +40,7 @@ export default function ManifestoSection({ get }) {
             <p className="mt-8 text-lg font-semibold text-[#1B5E3B]">
               {get('manifesto_closing_1', 'Feel Good é sentir-se bem.')}
             </p>
-            <p className="mt-2 font-playfair text-2xl font-bold text-[#0D9488]">
+            <p className="mt-2 text-2xl font-bold text-[#0D9488]">
               {get('manifesto_closing_2', 'Feel Good. Feel the moment.')}
             </p>
           </motion.div>

@@ -24,7 +24,7 @@ export default function FindStoreSection() {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <h2 id="find-store-title" className="font-playfair text-3xl md:text-5xl font-bold text-[#1B5E3B]">
+          <h2 id="find-store-title" className="text-3xl md:text-5xl font-bold text-[#1B5E3B]">
             Onde encontrar
           </h2>
           <p className="mt-4 text-gray-500 text-lg">

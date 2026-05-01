@@ -74,29 +74,7 @@ export default function PorQueFeelGoodSection() {
         />
       </div>
 
-      {/* Mobile-only highlight panel */}
-      <div className="md:hidden mt-6 px-2">
-        <div className="bg-[#f0f7f2] border border-[#c8e6d4] rounded-2xl p-6 text-center min-h-[140px] flex flex-col items-center justify-center transition-all duration-500">
-          <h3 className="font-nunito font-extrabold text-[#1B5E3B] text-xl mb-2">
-            {ITEMS[current].title}
-          </h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            {ITEMS[current].text}
-          </p>
-        </div>
 
-        {/* Dots */}
-        <div className="flex justify-center gap-2 mt-4">
-          {ITEMS.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-colors ${i === current ? 'bg-[#1B5E3B]' : 'bg-gray-300'}`}
-              aria-label={`Ver ${ITEMS[i].title}`}
-            />
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

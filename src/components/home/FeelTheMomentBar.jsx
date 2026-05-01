@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const BADGES = [
   { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/23f6b9590_img-01-zero-acucar.png', label: 'Zero Açúcar' },
@@ -11,6 +11,15 @@ const BADGES = [
 ];
 
 export default function FeelTheMomentBar() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent(i => (i + 1) % BADGES.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section id="feel-the-moment" className="bg-[#7CB342] py-14 md:py-20">
       <div className="max-w-5xl mx-auto px-6 text-center">
@@ -33,7 +42,8 @@ export default function FeelTheMomentBar() {
           Leveza de verdade não precisa esconder nada. Nossa fórmula é simples e transparente.
         </motion.p>
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+        {/* Desktop: todos os ícones */}
+        <div className="hidden md:flex flex-wrap justify-center gap-10">
           {BADGES.map((badge, i) => (
             <motion.div
               key={i}
@@ -44,13 +54,39 @@ export default function FeelTheMomentBar() {
               transition={{ duration: 0.5, delay: i * 0.07 }}
               className="flex flex-col items-center cursor-pointer"
             >
-              <img
-                src={badge.img}
-                alt={badge.label}
-                className="w-20 h-20 md:w-24 md:h-24 object-contain"
-              />
+              <img src={badge.img} alt={badge.label} className="w-24 h-24 object-contain" />
             </motion.div>
           ))}
+        </div>
+
+        {/* Mobile: um ícone por vez */}
+        <div className="md:hidden flex flex-col items-center">
+          <div className="relative h-40 w-40">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.5 }}
+                className="absolute inset-0 flex flex-col items-center justify-center"
+              >
+                <img src={BADGES[current].img} alt={BADGES[current].label} className="w-28 h-28 object-contain" />
+                <p className="mt-2 text-[#1B5E3B] font-bold text-sm">{BADGES[current].label}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dots */}
+          <div className="flex gap-2 mt-4">
+            {BADGES.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`w-2 h-2 rounded-full transition-colors ${i === current ? 'bg-[#1B5E3B]' : 'bg-[#1B5E3B]/30'}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

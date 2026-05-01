@@ -4,7 +4,7 @@ import { createPageUrl } from '@/utils';
 
 export default function UmaFolhaSection() {
   return (
-    <section id="historia" className="relative w-full">
+    <section id="historia" className="relative w-full bg-white">
       <Link to={createPageUrl('Sobre')}>
         {/* Mobile image */}
         <img

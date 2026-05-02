@@ -42,7 +42,7 @@ function FileUpload({ value, onChange, label }) {
   );
 }
 
-const ADMIN_PASSWORD = 'FG2026$';
+const ADMIN_PASSWORD = 'feelgood123';
 
 function PasswordGate({ onUnlock }) {
   const [input, setInput] = useState('');

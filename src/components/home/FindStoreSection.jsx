@@ -34,7 +34,8 @@ export default function FindStoreSection() {
             Onde encontrar
           </h2>
           <p className="mt-4 text-gray-500 text-lg">
-            Encontre Feel Good nos melhores mercados do Brasil
+            <span className="md:hidden">Encontre Feel Good nos<br />melhores mercados do Brasil</span>
+            <span className="hidden md:inline">Encontre Feel Good nos melhores mercados do Brasil</span>
           </p>
         </motion.div>
 

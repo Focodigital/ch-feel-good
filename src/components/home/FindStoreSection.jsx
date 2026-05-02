@@ -14,7 +14,7 @@ const STORE_LOGOS = [
 
 export default function FindStoreSection() {
   return (
-    <section className="py-16 md:py-24 bg-[#F8F6F0]" id="onde-encontrar" aria-labelledby="find-store-title">
+    <section className="py-16 md:py-24 bg-white" id="onde-encontrar" aria-labelledby="find-store-title">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -25,7 +25,7 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           {/* Logo & Description */}
           <div>
-            <img src={get('logo') || 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png'} alt="Feel Good" className="h-14 brightness-200 mb-6" />
+            <img src={get('logo') || 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png'} alt="Feel Good" className="h-14 mb-6" style={{ filter: 'brightness(0) saturate(100%) invert(72%) sepia(30%) saturate(400%) hue-rotate(90deg) brightness(110%)' }} />
             <p className="text-white/60 text-sm leading-relaxed mb-6">
               Feel Good é mais que uma bebida. É um estado de espírito. Um jeito de tornar a vida mais refrescante e deixar cada momento muito especial.
             </p>

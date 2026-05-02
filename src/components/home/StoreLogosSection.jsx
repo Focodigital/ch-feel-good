@@ -6,13 +6,12 @@ import { MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const logos = [
-  { name: "St Marche", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/st_marche_logo.png" },
-  { name: "Yamauchi", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/yamauchi_logo.png" },
-  { name: "Carrefour", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/carrefour_logo.png" },
-  { name: "Mambo", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/mambo_logo.png" },
-  { name: "Giga", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/giga_logo.png" },
-  { name: "GPA", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/gpa_logo.png" },
-  { name: "Muffato", url: "https://chafeelgood.com.br/wp-content/uploads/2025/01/muffato_logo.png" },
+  { name: "Muffato", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/04dc90968_image.png", site: "https://www.muffato.com.br" },
+  { name: "GPA", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/87d93964b_GPA_logo_2013svg.png", site: "https://www.gpabr.com" },
+  { name: "Yamauchi", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/294e2b996_logo-yamauchi-novo.png", site: "https://www.yamauchi.com.br" },
+  { name: "St Marche", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c4db0b0c_st-marche.png", site: "https://www.stmarche.com.br" },
+  { name: "Mambo", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/08fd31a10_mambo.png", site: "https://www.mambo.com.br" },
+  { name: "Carrefour", url: "https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8262b1820_carrefour-logo-01-01.jpg", site: "https://www.carrefour.com.br" },
 ];
 
 export default function StoreLogosSection() {
@@ -35,7 +34,7 @@ export default function StoreLogosSection() {
         </motion.div>
 
         {/* Logo grid */}
-        <ul className="grid grid-cols-3 md:grid-cols-7 gap-8 items-center list-none p-0" role="list" aria-label="Lojas parceiras">
+        <ul className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center list-none p-0" role="list" aria-label="Lojas parceiras">
           {logos.map((logo, i) => (
             <motion.li
               key={logo.name}
@@ -43,9 +42,12 @@ export default function StoreLogosSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+              className="flex items-center justify-center"
             >
-              <img src={logo.url} alt={`Logo ${logo.name}`} className="h-10 md:h-14 object-contain" />
+              <a href={logo.site} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site ${logo.name}`}
+                className="grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100 hover:scale-110">
+                <img src={logo.url} alt={`Logo ${logo.name}`} className="h-10 md:h-14 object-contain" />
+              </a>
             </motion.li>
           ))}
         </ul>

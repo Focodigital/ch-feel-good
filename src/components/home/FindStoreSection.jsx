@@ -9,7 +9,7 @@ const STORE_LOGOS = [
   { name: 'Yamauchi', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/294e2b996_logo-yamauchi-novo.png', site: 'https://www.yamauchi.com.br' },
   { name: 'St. Marche', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c4db0b0c_st-marche.png', site: 'https://www.stmarche.com.br' },
   { name: 'Mambo', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/08fd31a10_mambo.png', site: 'https://www.mambo.com.br' },
-  { name: 'Carrefour', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8262b1820_carrefour-logo-01-01.jpg', site: 'https://www.carrefour.com.br' },
+  { name: 'Carrefour', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d41a8521e_Designsemnome1.png', site: 'https://www.carrefour.com.br' },
 ];
 
 export default function FindStoreSection() {

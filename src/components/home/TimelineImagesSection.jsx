@@ -5,42 +5,42 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const SLIDES = [
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f1c586aba_LINHADOTEMPO-01.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/27a50ffca_LINHA_DO_TEMPO_MOBILE_01.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/427df4621_1.png',
     year: '2007',
     title: 'O COMEÇO DE TUDO.',
     text: 'O primeiro chá verde gelado chega às prateleiras. Uma novidade para o mercado. Um novo jeito de se refrescar.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8894f61c7_LINHADOTEMPO-02.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/fc23c23c7_LINHA_DO_TEMPO_MOBILE_02.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/6012ee242_2.png',
     year: '2012-2014',
     title: 'A LEVEZA GANHA NOVOS SABORES.',
     text: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem abrir mão do que importa.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/dab44f3d0_LINHADOTEMPO-03.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a3133576f_LINHA_DO_TEMPO_MOBILE_03.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c1ecc3c9_3.png',
     year: '2017-2018',
     title: 'INOVAR TAMBÉM FAZ PARTE DO CAMINHO.',
     text: 'Frutas diferentes, combinações inesperadas. A leveza continua, o sabor evolui.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/da9374d57_LINHADOTEMPO-04.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/173ccaea6_LINHA_DO_TEMPO_MOBILE_04.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c412db25_4.png',
     year: '2022',
     title: 'MAIS LEVE ATÉ NA ROTINA.',
     text: 'Novas embalagens e novos formatos pensados para acompanhar o dia de quem está sempre em movimento.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8c59676e3_LINHADOTEMPO-05.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8d2e54c7e_LINHA_DO_TEMPO_MOBILE_05.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/4b15d8d7c_5.png',
     year: '2023',
     title: 'DE LONGE, MAS COM TUDO A VER.',
     text: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre: surpreender sem exagerar.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b490827ba_LINHADOTEMPO-06.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/534afb01f_LINHA_DO_TEMPO_MOBILE_06.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c29ce0756_6.png',
     year: '2026',
     title: 'A GENTE CONTINUA.',
     text: 'Porque manter a leveza não é ponto de chegada. É uma escolha constante.'

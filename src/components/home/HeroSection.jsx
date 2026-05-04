@@ -70,7 +70,7 @@ export default function HeroSection({ get }) {
   const [hideOverlay, setHideOverlay] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHideOverlay(true), 2500);
+    const timer = setTimeout(() => setHideOverlay(true), 4000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -135,16 +135,18 @@ export default function HeroSection({ get }) {
             allowFullScreen
             title="Hero background video mobile"
           />
-          {/* Overlay to hide YouTube controls on load */}
-          <div
-            className="block md:hidden absolute inset-0"
-            style={{ pointerEvents: 'none', zIndex: 1 }}
-          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
-          {/* Black overlay to hide YouTube initial controls on mobile */}
+          {/* Thumbnail cover to hide YouTube controls on mobile — fades out after video starts */}
           <div
-            className="block md:hidden absolute inset-0 bg-black transition-opacity duration-700"
-            style={{ opacity: hideOverlay ? 0 : 1, pointerEvents: 'none', zIndex: 2 }}
+            className="block md:hidden absolute inset-0 bg-black transition-opacity duration-1000"
+            style={{
+              opacity: hideOverlay ? 0 : 1,
+              pointerEvents: 'none',
+              zIndex: 10,
+              backgroundImage: 'url(https://img.youtube.com/vi/LoHnn-H79Uw/maxresdefault.jpg)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
           />
         </motion.div>
 

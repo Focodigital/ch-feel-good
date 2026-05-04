@@ -70,13 +70,15 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
     return () => clearInterval(timerRef.current);
   }, []);
 
-  const prev = () => { setCurrent(i => Math.max(0, i - 1)); resetTimer(); };
-  const next = () => { setCurrent(i => Math.min(PRODUCTS.length - 1, i + 1)); resetTimer(); };
+  const prev = () => { setCurrent(i => (i - 1 + PRODUCTS.length) % PRODUCTS.length); resetTimer(); };
+  const next = () => { setCurrent(i => (i + 1) % PRODUCTS.length); resetTimer(); };
 
   const activeProduct = PRODUCTS[current];
 
-  // Indices to show: prev, current, next
-  const visible = [current - 1, current, current + 1].filter(i => i >= 0 && i < PRODUCTS.length);
+  // Indices to show: prev, current, next (infinite wrap)
+  const prevIdx = (current - 1 + PRODUCTS.length) % PRODUCTS.length;
+  const nextIdx = (current + 1) % PRODUCTS.length;
+  const visible = [prevIdx, current, nextIdx];
 
   return (
     <section
@@ -93,22 +95,21 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
       </h2>
 
       {/* Carousel */}
-      <div className="relative flex items-end justify-center gap-6 md:gap-16 px-14 min-h-[220px] md:min-h-[300px]">
+      <div className="relative flex items-end justify-center gap-6 md:gap-16 px-14 min-h-[220px] md:min-h-[300px] overflow-hidden">
 
         {/* Prev arrow */}
         <button
           onClick={prev}
-          disabled={current === 0}
-          className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow flex items-center justify-center text-[#1B5E3B] text-2xl hover:bg-white disabled:opacity-20 transition z-10"
+          className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow flex items-center justify-center text-[#1B5E3B] text-2xl hover:bg-white transition z-10"
           aria-label="Anterior"
         >‹</button>
 
-        {visible.map((idx) => {
+        {visible.map((idx, visiblePos) => {
           const product = PRODUCTS[idx];
           const isActive = idx === current;
           return (
             <div
-              key={product.id}
+              key={`${idx}-${visiblePos}`}
               onClick={() => {
                 if (isActive) {
                   const dbProduct = dbProducts[idx];
@@ -124,6 +125,7 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
                 transform: isActive ? 'scale(1)' : 'scale(0.7)',
                 opacity: isActive ? 1 : 0.5,
                 flexShrink: 0,
+                minWidth: isActive ? 0 : '80px',
               }}
             >
               <img
@@ -149,8 +151,7 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
         {/* Next arrow */}
         <button
           onClick={next}
-          disabled={current === PRODUCTS.length - 1}
-          className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow flex items-center justify-center text-[#1B5E3B] text-2xl hover:bg-white disabled:opacity-20 transition z-10"
+          className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow flex items-center justify-center text-[#1B5E3B] text-2xl hover:bg-white transition z-10"
           aria-label="Próximo"
         >›</button>
       </div>

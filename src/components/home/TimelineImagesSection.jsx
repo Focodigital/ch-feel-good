@@ -107,7 +107,7 @@ export default function TimelineImagesSection() {
               alt={SLIDES[current].year}
               className="w-full h-auto block md:hidden"
             />
-            <div className="block md:hidden px-6 -mt-32 pb-0 text-center relative z-10">
+            <div className="block md:hidden px-6 -mt-44 pb-0 text-center relative z-10">
               <p className="text-[#1B5E3B] font-bold text-base mb-1">{SLIDES[current].title}</p>
               <p className="text-[#1B5E3B] text-sm leading-relaxed">{SLIDES[current].text}</p>
             </div>

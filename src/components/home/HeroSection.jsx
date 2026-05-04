@@ -70,7 +70,7 @@ export default function HeroSection({ get }) {
   const [hideOverlay, setHideOverlay] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setHideOverlay(true), 4000);
+    const timer = setTimeout(() => setHideOverlay(true), 6000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -142,7 +142,7 @@ export default function HeroSection({ get }) {
             style={{
               opacity: hideOverlay ? 0 : 1,
               pointerEvents: 'none',
-              zIndex: 10,
+              zIndex: 9999,
               backgroundImage: 'url(https://img.youtube.com/vi/LoHnn-H79Uw/maxresdefault.jpg)',
               backgroundSize: 'cover',
               backgroundPosition: 'center',

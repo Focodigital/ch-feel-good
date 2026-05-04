@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
@@ -67,6 +67,12 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
 
 export default function HeroSection({ get }) {
   const containerRef = useRef(null);
+  const [hideOverlay, setHideOverlay] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setHideOverlay(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -112,7 +118,7 @@ export default function HeroSection({ get }) {
           {/* Mobile video */}
           <iframe
             className="block md:hidden"
-            src="https://www.youtube.com/embed/LoHnn-H79Uw?autoplay=1&mute=1&loop=1&playlist=LoHnn-H79Uw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0"
+            src="https://www.youtube.com/embed/LoHnn-H79Uw?autoplay=1&mute=1&loop=1&playlist=LoHnn-H79Uw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0&vq=hd1080"
             style={{
               border: 'none',
               pointerEvents: 'none',
@@ -129,7 +135,17 @@ export default function HeroSection({ get }) {
             allowFullScreen
             title="Hero background video mobile"
           />
+          {/* Overlay to hide YouTube controls on load */}
+          <div
+            className="block md:hidden absolute inset-0"
+            style={{ pointerEvents: 'none', zIndex: 1 }}
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
+          {/* Black overlay to hide YouTube initial controls on mobile */}
+          <div
+            className="block md:hidden absolute inset-0 bg-black transition-opacity duration-700"
+            style={{ opacity: hideOverlay ? 0 : 1, pointerEvents: 'none', zIndex: 2 }}
+          />
         </motion.div>
 
         <div className="relative z-10 w-full h-screen flex items-center justify-center" style={{ pointerEvents: 'none' }}>

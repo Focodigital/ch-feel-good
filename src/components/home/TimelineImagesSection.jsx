@@ -101,16 +101,16 @@ export default function TimelineImagesSection() {
             transition={{ type: 'tween', ease: 'easeInOut', duration: 0.5 }}
             className="w-full"
           >
-            {/* Mobile: text + image */}
-            <div className="block md:hidden px-6 pt-4 pb-2 text-center">
-              <p className="text-[#1B5E3B] font-bold text-base mb-1">{SLIDES[current].title}</p>
-              <p className="text-[#1B5E3B] text-sm leading-relaxed">{SLIDES[current].text}</p>
-            </div>
+            {/* Mobile: image then text */}
             <img
               src={SLIDES[current].mobile}
               alt={SLIDES[current].year}
               className="w-full h-auto block md:hidden"
             />
+            <div className="block md:hidden px-6 pt-3 pb-2 text-center">
+              <p className="text-[#1B5E3B] font-bold text-base mb-1">{SLIDES[current].title}</p>
+              <p className="text-[#1B5E3B] text-sm leading-relaxed">{SLIDES[current].text}</p>
+            </div>
             {/* Desktop image */}
             <img
               src={SLIDES[current].desktop}

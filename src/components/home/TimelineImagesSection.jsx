@@ -5,32 +5,32 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const SLIDES = [
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/f1c586aba_LINHADOTEMPO-01.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/db18ff3b9_MOBILE_LINHADOTEMPO-01.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/27a50ffca_LINHA_DO_TEMPO_MOBILE_01.png',
     year: '2007'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8894f61c7_LINHADOTEMPO-02.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8380d00a0_MOBILE_LINHADOTEMPO-02.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/fc23c23c7_LINHA_DO_TEMPO_MOBILE_02.png',
     year: '2012-2014'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/dab44f3d0_LINHADOTEMPO-03.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3571c7652_MOBILE_LINHADOTEMPO-03.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a3133576f_LINHA_DO_TEMPO_MOBILE_03.png',
     year: '2017-2018'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/da9374d57_LINHADOTEMPO-04.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b0e30dd3c_MOBILE_LINHADOTEMPO-04.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/173ccaea6_LINHA_DO_TEMPO_MOBILE_04.png',
     year: '2022'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8c59676e3_LINHADOTEMPO-05.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/2902b4d77_MOBILE_LINHADOTEMPO-05.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8d2e54c7e_LINHA_DO_TEMPO_MOBILE_05.png',
     year: '2023'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b490827ba_LINHADOTEMPO-06.png',
-    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/0964caa78_MOBILE_LINHADOTEMPO-06.png',
+    mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/534afb01f_LINHA_DO_TEMPO_MOBILE_06.png',
     year: '2026'
   },
 ];

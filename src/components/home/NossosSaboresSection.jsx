@@ -94,8 +94,8 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
         Nossos Sabores
       </h2>
 
-      {/* Carousel */}
-      <div className="relative flex items-end justify-center gap-6 md:gap-16 px-14 min-h-[220px] md:min-h-[300px] overflow-hidden">
+      {/* Carousel — Mobile: only active centered; Desktop: prev+active+next */}
+      <div className="relative flex items-end justify-center gap-6 md:gap-16 px-14 min-h-[300px] md:min-h-[300px] overflow-hidden">
 
         {/* Prev arrow */}
         <button
@@ -120,7 +120,7 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
                   setCurrent(idx);
                 }
               }}
-              className="flex flex-col items-center cursor-pointer transition-all duration-300"
+              className={`flex flex-col items-center cursor-pointer transition-all duration-300 ${!isActive ? 'hidden md:flex' : 'flex'}`}
               style={{
                 transform: isActive ? 'scale(1)' : 'scale(0.7)',
                 opacity: isActive ? 1 : 0.5,
@@ -133,17 +133,15 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
                 alt={product.name}
                 className="object-contain drop-shadow-lg"
                 style={{
-                  height: isActive ? '300px' : '180px',
-                  maxWidth: isActive ? '360px' : '200px',
+                  height: isActive ? '260px' : '180px',
+                  maxWidth: isActive ? '300px' : '200px',
                   transition: 'height 0.3s, max-width 0.3s',
                 }}
                 draggable={false}
               />
-              {isActive && (
-                <p className="mt-4 font-semibold text-sm md:text-base text-center max-w-[200px] text-gray-700">
-                  {product.name}
-                </p>
-              )}
+              <p className="mt-4 font-semibold text-sm md:text-base text-center max-w-[200px] text-gray-700 min-h-[40px]">
+                {isActive ? product.name : ''}
+              </p>
             </div>
           );
         })}

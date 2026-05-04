@@ -15,14 +15,14 @@ const SLIDES = [
     mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/6012ee242_2.png',
     year: '2012-2014',
     title: 'A LEVEZA GANHA NOVOS SABORES.',
-    text: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem\u00a0abrir\u00a0mão\u00a0do\u00a0que\u00a0importa.'
+    text: 'O portfólio cresce. Novas combinações, novos tipos de chá. Mais opções para quem quer variar sem abrir&nbsp;mão&nbsp;do&nbsp;que&nbsp;importa.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/dab44f3d0_LINHADOTEMPO-03.png',
     mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c1ecc3c9_3.png',
     year: '2017-2018',
     title: 'INOVAR TAMBÉM FAZ PARTE DO CAMINHO.',
-    text: 'Frutas diferentes, combinações inesperadas. A leveza continua,\u00a0o\u00a0sabor\u00a0evolui.'
+    text: 'Frutas diferentes, combinações inesperadas. A leveza&nbsp;continua,&nbsp;o&nbsp;sabor&nbsp;evolui.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/da9374d57_LINHADOTEMPO-04.png',
@@ -36,14 +36,14 @@ const SLIDES = [
     mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/4b15d8d7c_5.png',
     year: '2023',
     title: 'DE LONGE, MAS COM TUDO A VER.',
-    text: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre:\u00a0surpreender\u00a0sem\u00a0exagerar.'
+    text: 'O yuzu chega ao portfólio. Um sabor que atravessa o mundo, mantendo a mesma proposta de sempre: surpreender&nbsp;sem&nbsp;exagerar.'
   },
   {
     desktop: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b490827ba_LINHADOTEMPO-06.png',
     mobile: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/c29ce0756_6.png',
     year: '2026',
     title: 'A GENTE CONTINUA.',
-    text: 'Porque manter a leveza não é ponto de chegada. É\u00a0uma\u00a0escolha\u00a0constante.'
+    text: 'Porque manter a leveza não é ponto de chegada. É&nbsp;uma&nbsp;escolha&nbsp;constante.'
   },
 ];
 
@@ -109,7 +109,7 @@ export default function TimelineImagesSection() {
             />
             <div className="block md:hidden px-8 -mt-56 pb-0 text-center relative z-10">
               <p className="text-[#1B5E3B] font-bold text-sm mb-1">{SLIDES[current].title}</p>
-              <p className="text-black text-xs leading-relaxed">{SLIDES[current].text}</p>
+              <p className="text-black text-xs leading-relaxed" dangerouslySetInnerHTML={{ __html: SLIDES[current].text }} />
             </div>
             {/* Desktop image */}
             <img

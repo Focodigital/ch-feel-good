@@ -122,14 +122,7 @@ export default function HeroSection({ get }) {
           ))}
         </div>
 
-        <motion.div
-          style={{ opacity: subOpacity }}
-          className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 text-center"
-        >
-          <p className="text-white/80 text-sm md:text-base font-light tracking-widest uppercase">
-            Uma onda de refresco
-          </p>
-        </motion.div>
+
 
         <motion.div
           style={{ opacity: chevronOpacity }}

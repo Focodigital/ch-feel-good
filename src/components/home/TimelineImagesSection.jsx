@@ -86,11 +86,11 @@ export default function TimelineImagesSection() {
 
   return (
     <section
-      className="bg-white w-full overflow-hidden py-6"
+      className="bg-white w-full overflow-hidden pt-6 pb-2"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{marginBottom: 0}}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
             key={current}
@@ -107,7 +107,7 @@ export default function TimelineImagesSection() {
               alt={SLIDES[current].year}
               className="w-full h-auto block md:hidden"
             />
-            <div className="block md:hidden px-6 pt-3 pb-2 text-center">
+            <div className="block md:hidden px-6 pt-1 pb-0 text-center">
               <p className="text-[#1B5E3B] font-bold text-base mb-1">{SLIDES[current].title}</p>
               <p className="text-[#1B5E3B] text-sm leading-relaxed">{SLIDES[current].text}</p>
             </div>
@@ -122,7 +122,7 @@ export default function TimelineImagesSection() {
       </div>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 mt-4">
+      <div className="flex justify-center gap-2 mt-2">
         {SLIDES.map((_, i) => (
           <button
             key={i}

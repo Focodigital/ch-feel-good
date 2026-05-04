@@ -89,8 +89,10 @@ export default function HeroSection({ get }) {
           style={{ scale: 1.0 }}
           aria-hidden="true"
         >
+          {/* Desktop video */}
           <iframe
-            src="https://www.youtube.com/embed/yHpSL2hUSu0?autoplay=1&mute=1&loop=1&playlist=yHpSL2hUSu0&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0"
+            className="hidden md:block"
+            src="https://www.youtube.com/embed/xgKFEhcks8E?autoplay=1&mute=1&loop=1&playlist=xgKFEhcks8E&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0"
             style={{
               border: 'none',
               pointerEvents: 'none',
@@ -105,7 +107,27 @@ export default function HeroSection({ get }) {
             }}
             allow="autoplay; encrypted-media; fullscreen"
             allowFullScreen
-            title="Hero background video"
+            title="Hero background video desktop"
+          />
+          {/* Mobile video */}
+          <iframe
+            className="block md:hidden"
+            src="https://www.youtube.com/embed/LoHnn-H79Uw?autoplay=1&mute=1&loop=1&playlist=LoHnn-H79Uw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0"
+            style={{
+              border: 'none',
+              pointerEvents: 'none',
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: 'max(100vh * 9 / 16, 100%)',
+              height: 'max(100%, calc(100vw * 16 / 9))',
+              minWidth: '100%',
+              minHeight: '100%',
+            }}
+            allow="autoplay; encrypted-media; fullscreen"
+            allowFullScreen
+            title="Hero background video mobile"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
         </motion.div>

@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-const LOGO_URL = 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png';
+const LOGO_URL = 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/dcfef3d4d_LogoFeelGood300dpi.png';
 
 const PHRASES = [
   'Viva o momento',

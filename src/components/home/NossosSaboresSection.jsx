@@ -6,7 +6,7 @@ const PRODUCTS = [
   {
     id: 1,
     name: 'Chá Verde Original',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/5edb2f68c_img-01-cha-verde.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/01a678d79_CHA_01.png',
     color: '#2D8B5E',
     bg: '#EBF5EE',
     url: 'https://chafeelgood.com.br/cha-verde/',
@@ -14,7 +14,7 @@ const PRODUCTS = [
   {
     id: 2,
     name: 'Chá Vermelho Amora',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3881d69ea_img-02-cha-amora.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/6a75ff789_CHA_02.png',
     color: '#C0392B',
     bg: '#FAE8E6',
     url: 'https://chafeelgood.com.br/cha-vermelho-amora/',
@@ -22,7 +22,7 @@ const PRODUCTS = [
   {
     id: 3,
     name: 'Chá Branco Lichia',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/47837ffb6_img-03-cha-lichia.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7d80a3193_CHA_03.png',
     color: '#B8A020',
     bg: '#FAF6E6',
     url: 'https://chafeelgood.com.br/cha-branco-lichia/',
@@ -30,7 +30,7 @@ const PRODUCTS = [
   {
     id: 4,
     name: 'Chá Branco Pitaya',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/49801b323_img-04-cha-pitaya.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d5b5c61ef_CHA_04.png',
     color: '#D63384',
     bg: '#FAE6F2',
     url: 'https://chafeelgood.com.br/cha-branco-pitaya/',
@@ -38,7 +38,7 @@ const PRODUCTS = [
   {
     id: 5,
     name: 'Chá Verde Laranja e Gengibre',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/b17907813_img-05-cha-laranja.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8f8e68b3e_CHA_05.png',
     color: '#E67E22',
     bg: '#FBF1E6',
     url: 'https://chafeelgood.com.br/cha-verde-laranja-gengibre/',
@@ -46,7 +46,7 @@ const PRODUCTS = [
   {
     id: 6,
     name: 'Chá Verde Yuzu',
-    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d6b2a18bc_img-06-cha-yuzu.png',
+    img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/fc0b74462_CHA_06.png',
     color: '#D4AC0D',
     bg: '#FBF8E6',
     url: 'https://chafeelgood.com.br/cha-verde-yuzu/',

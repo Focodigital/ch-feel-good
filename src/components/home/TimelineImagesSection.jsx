@@ -122,7 +122,7 @@ export default function TimelineImagesSection() {
       </div>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 mt-2 mb-[30%]">
+      <div className="flex justify-center gap-2 mt-2 mb-[30%] md:mb-4">
         {SLIDES.map((_, i) => (
           <button
             key={i}

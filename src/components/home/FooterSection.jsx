@@ -9,12 +9,17 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
 
 
       {/* Ingredients image — flush above footer, no gap */}
-      <div className={`w-full block leading-none ${imageBg}`}>
+      <div className={`w-full block leading-none relative overflow-hidden ${imageBg}`}>
         <img
           src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/7e62596d2_img-rodape-cortada.png"
           alt="Ingredientes naturais Feel Good"
           className="w-full h-auto block"
           style={{ display: 'block', marginBottom: 0 }}
+        />
+        {/* Cover the icon in the top-right corner of the image */}
+        <div
+          className={`absolute top-0 right-0 w-16 h-16 ${imageBg}`}
+          style={{ backgroundBlendMode: 'normal' }}
         />
       </div>
 

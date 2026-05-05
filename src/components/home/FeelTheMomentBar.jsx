@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const BADGES = [
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/23f6b9590_img-01-zero-acucar.png', label: 'Zero Açúcar' },
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/0c83a0c2d_img-02-baixo-sodio.png', label: 'Baixo em Sódio' },
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/9cb509d43_img-03-zero-conservante.png', label: 'Zero Conservantes' },
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3140cb352_img-07-sem-gluten.png', label: 'Sem Glúten' },
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/a32ed89fa_img-06-zero-calorias.png', label: 'Zero Calorias' },
-  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/8dade7497_img-04-vitamina-c.png', label: 'Fonte de Vitamina C' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ff5b0c6cc_ATRIBITO_01.png', label: 'Zero Açúcar' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/3a027cf28_ATRIBUTO_02.png', label: 'Baixíssimo em Sódio' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/431b24941_ATRIBUTO_03.png', label: 'Zero Conservantes' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/718af9d5b_ATRIBUTO_04.png', label: 'Sem Glúten' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/ba8219d32_ATRIBUTO_05.png', label: 'Zero Calorias' },
+  { img: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/842a9aa55_ATRIBUTO_06.png', label: 'Fonte de Vitamina C' },
 ];
 
 export default function FeelTheMomentBar() {

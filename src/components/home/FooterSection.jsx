@@ -22,7 +22,7 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        <div className="grid md:grid-cols-3 gap-12 mb-16">
           {/* Logo & Description */}
           <div>
             <img src={get('logo') || 'https://chafeelgood.com.br/wp-content/uploads/2025/01/Logo-Feel-Good.png'} alt="Feel Good" className="h-14 mb-6" />
@@ -45,26 +45,11 @@ export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
             </div>
           </div>
 
-          {/* Produtos Column 1 */}
+          {/* Produtos — todos os 6 na coluna do meio */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-6">Produtos</h3>
             <ul className="space-y-3">
-              {products.slice(0, 3).map(p => (
-                <li key={p.id}>
-                  <Link to={createPageUrl('ProductDetail') + `?id=${p.id}`}
-                    className="text-white/50 hover:text-white text-sm transition-colors">
-                    {p.tea_type} - {p.flavor}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Produtos Column 2 */}
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white/80 mb-6">Produtos</h3>
-            <ul className="space-y-3">
-              {products.slice(3).map(p => (
+              {products.map(p => (
                 <li key={p.id}>
                   <Link to={createPageUrl('ProductDetail') + `?id=${p.id}`}
                     className="text-white/50 hover:text-white text-sm transition-colors">

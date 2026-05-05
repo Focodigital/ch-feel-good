@@ -6,10 +6,7 @@ import { Facebook, Instagram, Phone, Mail } from 'lucide-react';
 export default function FooterSection({ get, products, imageBg = 'bg-white' }) {
   return (
     <footer className="relative bg-[#0F3A24] text-white">
-      {/* Decorative image */}
-      <div className="absolute top-0 right-0 w-48 h-48 opacity-10">
-        <img src="https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d62a6e476_image.png" alt="" className="w-full h-full object-contain" />
-      </div>
+
 
       {/* Ingredients image — flush above footer, no gap */}
       <div className={`w-full block leading-none ${imageBg}`}>

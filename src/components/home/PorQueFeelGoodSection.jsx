@@ -51,7 +51,7 @@ export default function PorQueFeelGoodSection() {
   return (
     <section className="w-full bg-white py-12 md:py-16 px-4" aria-label="Por que escolher Feel Good?">
       <h2
-        className="text-center font-nunito font-extrabold text-[#1B5E3B] mb-8 md:mb-12"
+        className="text-center font-spectral font-extrabold text-[#1B5E3B] mb-8 md:mb-12"
         style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
       >
         Por que escolher Feel Good?

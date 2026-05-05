@@ -7,6 +7,7 @@ module.exports = {
   		fontFamily: {
   			playfair: ['Nunito', 'sans-serif'],
   			nunito: ['Nunito', 'sans-serif'],
+  			spectral: ['Spectral', 'serif'],
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

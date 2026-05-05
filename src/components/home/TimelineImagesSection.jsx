@@ -108,7 +108,7 @@ export default function TimelineImagesSection() {
               className="w-full h-auto block md:hidden"
             />
             <div className="block md:hidden px-8 -mt-56 pb-0 text-center relative z-10">
-              <p className="text-[#1B5E3B] font-bold text-sm mb-1">{SLIDES[current].title}</p>
+              <p className="text-[#1B5E3B] font-spectral font-extrabold text-sm mb-1">{SLIDES[current].title}</p>
               <p className="text-black text-xs leading-relaxed" dangerouslySetInnerHTML={{ __html: SLIDES[current].text }} />
             </div>
             {/* Desktop image */}

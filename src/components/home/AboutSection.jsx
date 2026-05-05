@@ -18,7 +18,7 @@ export default function AboutSection({ get }) {
           >
             <h2
               id="sobre-title"
-              className="font-nunito font-extrabold text-[#1B5E3B] leading-tight"
+              className="font-spectral font-extrabold text-[#1B5E3B] leading-tight"
               style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)' }}
             >
               Uma folha.<br />

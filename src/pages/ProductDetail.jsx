@@ -139,7 +139,7 @@ export default function ProductDetail() {
         </div>
       </section>
 
-      <FooterSection get={get} products={allProducts} />
+      <FooterSection get={get} products={allProducts} imageBg="bg-[#F8F6F0]" />
     </div>
   );
 }

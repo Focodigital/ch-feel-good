@@ -90,6 +90,7 @@ export default function NossosSaboresSection({ products: dbProducts = [] }) {
       <h2
         className="text-center font-spectral font-extrabold text-[#1B5E3B] mb-10"
         style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
+        style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}
       >
         Nossos Sabores
       </h2>

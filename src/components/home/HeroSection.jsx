@@ -67,13 +67,6 @@ function PhraseItem({ text, scrollYProgress, index, total }) {
 
 export default function HeroSection({ get }) {
   const containerRef = useRef(null);
-  const [hideOverlay, setHideOverlay] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setHideOverlay(true), 6000);
-    return () => clearTimeout(timer);
-  }, []);
-
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -96,11 +89,14 @@ export default function HeroSection({ get }) {
           aria-hidden="true"
         >
           {/* Desktop video */}
-          <iframe
+          <video
             className="hidden md:block"
-            src="https://www.youtube.com/embed/xgKFEhcks8E?autoplay=1&mute=1&loop=1&playlist=xgKFEhcks8E&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0"
+            src="https://srv1285-files.hstgr.io/67950405a273d3b5/files/public_html/VideoFG/VIDEO_FG_HORIZONTAL_1920x1080.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
             style={{
-              border: 'none',
               pointerEvents: 'none',
               position: 'absolute',
               top: '50%',
@@ -110,44 +106,30 @@ export default function HeroSection({ get }) {
               height: 'max(100%, calc(100vw * 9 / 16))',
               minWidth: '100%',
               minHeight: '100%',
+              objectFit: 'cover',
             }}
-            allow="autoplay; encrypted-media; fullscreen"
-            allowFullScreen
-            title="Hero background video desktop"
           />
           {/* Mobile video */}
-          <iframe
+          <video
             className="block md:hidden"
-            src="https://www.youtube.com/embed/LoHnn-H79Uw?autoplay=1&mute=1&loop=1&playlist=LoHnn-H79Uw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=0&disablekb=1&iv_load_policy=3&fs=0&vq=hd1080"
+            src="https://srv1285-files.hstgr.io/67950405a273d3b5/files/public_html/VideoFG/VIDEO_FG_VERTICAL_1080x1920.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
             style={{
-              border: 'none',
               pointerEvents: 'none',
               position: 'absolute',
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: 'max(100vh * 9 / 16, 100%)',
-              height: 'max(100%, calc(100vw * 16 / 9))',
-              minWidth: '100%',
-              minHeight: '100%',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
             }}
-            allow="autoplay; encrypted-media; fullscreen"
-            allowFullScreen
-            title="Hero background video mobile"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white" />
-          {/* Thumbnail cover to hide YouTube controls on mobile — fades out after video starts */}
-          <div
-            className="block md:hidden absolute inset-0 bg-black transition-opacity duration-1000"
-            style={{
-              opacity: hideOverlay ? 0 : 1,
-              pointerEvents: 'none',
-              zIndex: 9999,
-              backgroundImage: 'url(https://img.youtube.com/vi/LoHnn-H79Uw/maxresdefault.jpg)',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          />
+
         </motion.div>
 
         <div className="relative z-10 w-full h-screen flex items-center justify-center" style={{ pointerEvents: 'none' }}>

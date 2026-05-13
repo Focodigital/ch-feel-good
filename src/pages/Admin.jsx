@@ -159,6 +159,7 @@ export default function Admin() {
             <TabsTrigger value="products" className="gap-2"><Package className="w-4 h-4" /> Produtos</TabsTrigger>
             <TabsTrigger value="blog" className="gap-2"><FileText className="w-4 h-4" /> Blog</TabsTrigger>
             <TabsTrigger value="stores" className="gap-2"><MapPin className="w-4 h-4" /> Pontos de Venda</TabsTrigger>
+            <TabsTrigger value="tracking" className="gap-2">📊 Integrações</TabsTrigger>
           </TabsList>
 
           <TabsContent value="content">
@@ -172,6 +173,9 @@ export default function Admin() {
           </TabsContent>
           <TabsContent value="stores">
             <StoresTab stores={stores} queryClient={queryClient} />
+          </TabsContent>
+          <TabsContent value="tracking">
+            <TrackingTab siteContents={siteContents} queryClient={queryClient} />
           </TabsContent>
         </Tabs>
       </div>
@@ -712,6 +716,83 @@ function BlogPostForm({ post, onSave }) {
       <Button onClick={() => onSave(data)} className="w-full bg-[#1B5E3B] hover:bg-[#0F3A24]">
         <Save className="w-4 h-4 mr-2" /> Salvar Post
       </Button>
+    </div>
+  );
+}
+
+const TRACKING_FIELDS = [
+  {
+    key: 'tracking_gtag_id',
+    label: 'Google Analytics / Google Ads — ID (G-XXXXXXXX ou AW-XXXXXXXXXX)',
+    placeholder: 'Ex: G-ABC123XYZ ou AW-123456789',
+    help: 'Coloque o ID do Google Analytics 4 ou Google Ads. O script gtag.js será injetado automaticamente.',
+  },
+  {
+    key: 'tracking_facebook_pixel_id',
+    label: 'Facebook / Meta Pixel — ID',
+    placeholder: 'Ex: 1234567890123456',
+    help: 'Somente o número do Pixel. O código fbq será injetado automaticamente.',
+  },
+];
+
+function TrackingTab({ siteContents, queryClient }) {
+  const [values, setValues] = useState({});
+  const [saved, setSaved] = useState({});
+
+  useEffect(() => {
+    const initial = {};
+    TRACKING_FIELDS.forEach(f => {
+      const found = siteContents.find(c => c.section_key === f.key);
+      initial[f.key] = found?.value || '';
+    });
+    setValues(initial);
+  }, [siteContents]);
+
+  const handleSave = async (field) => {
+    const existing = siteContents.find(c => c.section_key === field.key);
+    if (existing) {
+      await base44.entities.SiteContent.update(existing.id, { value: values[field.key] });
+    } else {
+      await base44.entities.SiteContent.create({
+        section_key: field.key,
+        section_name: field.label,
+        content_type: 'text',
+        value: values[field.key],
+      });
+    }
+    queryClient.invalidateQueries({ queryKey: ['admin-content'] });
+    setSaved(s => ({ ...s, [field.key]: true }));
+    setTimeout(() => setSaved(s => ({ ...s, [field.key]: false })), 2000);
+    toast.success('Salvo! Recarregue o site para ver o efeito.');
+  };
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+        <p className="font-semibold mb-1">💡 Como funciona</p>
+        <p>Os scripts de rastreamento são injetados automaticamente no site com base nos IDs que você cadastrar aqui. Não é necessário editar código.</p>
+      </div>
+
+      {TRACKING_FIELDS.map(field => (
+        <Card key={field.key}>
+          <CardContent className="p-5 space-y-3">
+            <Label className="text-sm font-semibold text-gray-800">{field.label}</Label>
+            <Input
+              value={values[field.key] || ''}
+              onChange={e => setValues(v => ({ ...v, [field.key]: e.target.value }))}
+              placeholder={field.placeholder}
+            />
+            <p className="text-xs text-gray-500">{field.help}</p>
+            <Button
+              size="sm"
+              onClick={() => handleSave(field)}
+              className="bg-[#1B5E3B] hover:bg-[#0F3A24]"
+            >
+              <Save className="w-3 h-3 mr-1" /> {saved[field.key] ? 'Salvo!' : 'Salvar'}
+            </Button>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }

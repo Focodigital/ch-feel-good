@@ -94,7 +94,7 @@ export default function Admin() {
         return;
       }
       const user = await base44.auth.me();
-      const ALLOWED_EMAILS = ['marcellasvv@gmail.com'];
+      const ALLOWED_EMAILS = ['marcellasvv@gmail.com', 'falacriatua@gmail.com'];
       if (user?.role !== 'admin' && !ALLOWED_EMAILS.includes(user?.email)) {
         window.location.href = createPageUrl('Home');
         return;

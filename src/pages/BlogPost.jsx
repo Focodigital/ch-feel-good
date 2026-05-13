@@ -1,4 +1,5 @@
 import React from 'react';
+import 'react-quill/dist/quill.snow.css';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
@@ -129,7 +130,11 @@ export default function BlogPost() {
           transition={{ delay: 0.3 }}
           className="prose prose-lg max-w-none prose-headings:font-playfair prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
         >
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          <div
+            className="ql-editor"
+            style={{ padding: 0, fontSize: '1.125rem', lineHeight: '1.75', color: '#374151' }}
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
         </motion.div>
       </article>
 

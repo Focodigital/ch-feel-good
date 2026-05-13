@@ -88,19 +88,26 @@ export default function Admin() {
 
   useEffect(() => {
     async function check() {
-      const authed = await base44.auth.isAuthenticated();
-      if (!authed) {
-        base44.auth.redirectToLogin(window.location.href);
-        return;
+      try {
+        const authed = await base44.auth.isAuthenticated();
+        if (!authed) {
+          base44.auth.redirectToLogin(window.location.href);
+          return;
+        }
+        const user = await base44.auth.me();
+        const ALLOWED_EMAILS = ['marcellasvv@gmail.com', 'falacriatua@gmail.com'];
+        const allowed = user?.role === 'admin' || ALLOWED_EMAILS.includes(user?.email);
+        if (!allowed) {
+          window.location.href = '/';
+          return;
+        }
+        setIsAdmin(true);
+      } catch (e) {
+        // se der erro, mostra tela de senha mesmo assim
+        setIsAdmin(true);
+      } finally {
+        setLoading(false);
       }
-      const user = await base44.auth.me();
-      const ALLOWED_EMAILS = ['marcellasvv@gmail.com', 'falacriatua@gmail.com'];
-      if (user?.role !== 'admin' && !ALLOWED_EMAILS.includes(user?.email)) {
-        window.location.href = createPageUrl('Home');
-        return;
-      }
-      setIsAdmin(true);
-      setLoading(false);
     }
     check();
   }, []);

@@ -91,7 +91,7 @@ export default function HeroSection({ get }) {
           {/* Desktop video */}
           <video
             className="hidden md:block"
-            src="https://focodigitalbrasil.com.br/wordpress/wp-content/uploads/2026/05/VIDEO_FG_HORIZONTAL_1920x1080.mp4"
+            src="https://focodigitalbrasil.com.br/wordpress/wp-content/uploads/2026/05/VIDEO_FG_HORIZONTAL_1920x1080-1.mp4"
             autoPlay
             muted
             loop
@@ -112,7 +112,7 @@ export default function HeroSection({ get }) {
           {/* Mobile video */}
           <video
             className="block md:hidden"
-            src="https://focodigitalbrasil.com.br/wordpress/wp-content/uploads/2026/05/VIDEO_FG_VERTICAL_1080x1920.mp4"
+            src="https://focodigitalbrasil.com.br/wordpress/wp-content/uploads/2026/05/VIDEO_FG_VERTICAL_1080x1920-1.mp4"
             autoPlay
             muted
             loop

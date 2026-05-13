@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ReactQuill from 'react-quill';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -665,7 +666,26 @@ function BlogPostForm({ post, onSave }) {
       <div><Label>Título</Label><Input value={data.title||''} onChange={e => set('title', e.target.value)} /></div>
       <div><Label>Slug (URL amigável)</Label><Input value={data.slug||''} onChange={e => set('slug', e.target.value)} placeholder="ex: beneficios-cha-verde" /></div>
       <div><Label>Resumo</Label><Textarea value={data.excerpt||''} onChange={e => set('excerpt', e.target.value)} rows={2} /></div>
-      <div><Label>Conteúdo (markdown)</Label><Textarea value={data.content||''} onChange={e => set('content', e.target.value)} rows={8} /></div>
+      <div>
+        <Label>Conteúdo</Label>
+        <div className="mt-1 border rounded-md overflow-hidden">
+          <ReactQuill
+            theme="snow"
+            value={data.content || ''}
+            onChange={v => set('content', v)}
+            modules={{
+              toolbar: [
+                [{ header: [1, 2, 3, false] }],
+                ['bold', 'italic', 'underline'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['blockquote', 'link'],
+                ['clean'],
+              ],
+            }}
+            style={{ minHeight: '250px' }}
+          />
+        </div>
+      </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
           <Label>Categoria</Label>

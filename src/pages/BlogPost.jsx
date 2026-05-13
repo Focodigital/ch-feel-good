@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Clock, Calendar, ArrowLeft, Tag } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+
 import FooterSection from '@/components/home/FooterSection';
 import useSiteContent from '@/components/home/useSiteContent';
 
@@ -129,7 +129,7 @@ export default function BlogPost() {
           transition={{ delay: 0.3 }}
           className="prose prose-lg max-w-none prose-headings:font-playfair prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
         >
-          <ReactMarkdown>{post.content}</ReactMarkdown>
+          <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </motion.div>
       </article>
 

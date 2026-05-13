@@ -1,0 +1,9 @@
+{
+  "name": "Ch\u00e1 Feel Good",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

@@ -81,59 +81,46 @@ function PasswordGate({ onUnlock }) {
 }
 
 export default function Admin() {
-  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    async function check() {
-      try {
-        const authed = await base44.auth.isAuthenticated();
-        if (!authed) {
-          base44.auth.redirectToLogin(window.location.href);
-          return;
-        }
-        const user = await base44.auth.me();
-        const ALLOWED_EMAILS = ['marcellasvv@gmail.com', 'falacriatua@gmail.com'];
-        const allowed = user?.role === 'admin' || ALLOWED_EMAILS.includes(user?.email);
-        if (!allowed) {
-          window.location.href = '/';
-          return;
-        }
-        setIsAdmin(true);
-      } catch (e) {
-        // se der erro, mostra tela de senha mesmo assim
-        setIsAdmin(true);
-      } finally {
+    // Apenas verifica se está autenticado; a proteção real é a senha
+    base44.auth.isAuthenticated().then(authed => {
+      if (!authed) {
+        base44.auth.redirectToLogin(window.location.href);
+      } else {
         setLoading(false);
       }
-    }
-    check();
+    }).catch(() => {
+      // Se falhar, mostra a tela de senha mesmo assim
+      setLoading(false);
+    });
   }, []);
 
   const { data: siteContents = [] } = useQuery({
     queryKey: ['admin-content'],
     queryFn: () => base44.entities.SiteContent.list(),
-    enabled: isAdmin,
+    enabled: unlocked,
   });
 
   const { data: products = [] } = useQuery({
     queryKey: ['admin-products'],
     queryFn: () => base44.entities.Product.list(),
-    enabled: isAdmin,
+    enabled: unlocked,
   });
 
   const { data: stores = [] } = useQuery({
     queryKey: ['admin-stores'],
     queryFn: () => base44.entities.StoreLocation.list(),
-    enabled: isAdmin,
+    enabled: unlocked,
   });
 
   const { data: blogPosts = [] } = useQuery({
     queryKey: ['admin-blog'],
     queryFn: () => base44.entities.BlogPost.list('-published_date'),
-    enabled: isAdmin,
+    enabled: unlocked,
   });
 
   if (loading) {

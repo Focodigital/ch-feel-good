@@ -1,0 +1,32 @@
+{
+  "name": "SiteContent",
+  "type": "object",
+  "properties": {
+    "section_key": {
+      "type": "string",
+      "description": "Unique key identifying the content section (e.g. hero_title, about_text)"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "image",
+        "video"
+      ],
+      "description": "Type of content"
+    },
+    "value": {
+      "type": "string",
+      "description": "The actual content value (text string or URL for image/video)"
+    },
+    "section_name": {
+      "type": "string",
+      "description": "Friendly name for the section displayed in admin"
+    }
+  },
+  "required": [
+    "section_key",
+    "content_type",
+    "value"
+  ]
+}

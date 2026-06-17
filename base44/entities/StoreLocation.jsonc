@@ -1,0 +1,55 @@
+{
+  "name": "StoreLocation",
+  "type": "object",
+  "properties": {
+    "store_name": {
+      "type": "string",
+      "description": "Name of the store/market"
+    },
+    "store_type": {
+      "type": "string",
+      "enum": [
+        "supermercado",
+        "mercado",
+        "loja_conveniencia",
+        "emporio",
+        "atacado",
+        "outro"
+      ],
+      "description": "Type of store"
+    },
+    "city": {
+      "type": "string",
+      "description": "City name"
+    },
+    "state": {
+      "type": "string",
+      "description": "State abbreviation (e.g. SP, RJ)"
+    },
+    "address": {
+      "type": "string",
+      "description": "Full street address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "website": {
+      "type": "string",
+      "description": "Store website URL"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude for map"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude for map"
+    }
+  },
+  "required": [
+    "store_name",
+    "city",
+    "state"
+  ]
+}

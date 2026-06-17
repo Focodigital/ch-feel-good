@@ -1,0 +1,51 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product name e.g. Ch\u00e1 Verde Sabor Laranja e Gengibre"
+    },
+    "tea_type": {
+      "type": "string",
+      "description": "Type of tea e.g. Ch\u00e1 Verde, Ch\u00e1 Branco, Ch\u00e1 Vermelho"
+    },
+    "flavor": {
+      "type": "string",
+      "description": "Flavor name e.g. Laranja e Gengibre"
+    },
+    "description": {
+      "type": "string",
+      "description": "Full product description"
+    },
+    "description_secondary": {
+      "type": "string",
+      "description": "Secondary description paragraph"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Main product image URL"
+    },
+    "nutrition_image_url": {
+      "type": "string",
+      "description": "Nutrition table image URL"
+    },
+    "ingredients": {
+      "type": "string",
+      "description": "Full ingredients text"
+    },
+    "color": {
+      "type": "string",
+      "description": "Accent color for the product card (hex)"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order"
+    }
+  },
+  "required": [
+    "name",
+    "tea_type",
+    "flavor"
+  ]
+}

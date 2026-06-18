@@ -41,18 +41,8 @@ export default function Produtos() {
                     to={createPageUrl('ProductDetail') + `?id=${product.id}`}
                     className="block group text-center"
                   >
-                    {/* Card with leaf watermark */}
+                    {/* Card */}
                     <div className="relative flex items-center justify-center h-80 rounded-2xl overflow-hidden">
-                      {/* Leaf watermark */}
-                      <div
-                        className="absolute inset-0 flex items-center justify-center"
-                        style={{ color: product.color || '#4caf7d', opacity: 0.18 }}
-                      >
-                        <svg viewBox="0 0 220 220" className="w-72 h-72" fill="currentColor">
-                          <path d="M110 15 C75 15, 20 55, 20 120 C20 170, 60 205, 110 205 C160 205, 200 170, 200 120 C200 55, 145 15, 110 15Z"/>
-                          <path d="M95 25 C55 40, 15 80, 25 135 C35 185, 75 210, 110 205" fill="none" stroke="currentColor" strokeWidth="6" opacity="0.5"/>
-                        </svg>
-                      </div>
                       {product.image_url ? (
                         <img
                           src={product.image_url}
@@ -63,11 +53,7 @@ export default function Produtos() {
                         <div className="w-24 h-24 bg-[#1B5E3B]/10 rounded-full" />
                       )}
                     </div>
-                    {/* Number + Name */}
-                    <div className="mt-3 flex items-center justify-center gap-2">
-                      <span className="text-2xl font-bold text-[#1B5E3B]/30 font-playfair leading-none">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+                    <div className="mt-3 flex items-center justify-center">
                       <p className="text-base text-gray-700 font-medium">
                         {product.tea_type} {product.flavor}
                       </p>

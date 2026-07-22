@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const NAV_ITEMS = [
   { label: 'Sobre', page: 'Sobre', anchor: '' },
   { label: 'Produtos', page: 'Produtos', anchor: '' },
-  { label: 'História', page: 'Home', anchor: 'historia' },
+  { label: 'História', page: 'Sobre', anchor: '' },
   { label: 'Novidades', page: 'Blog', anchor: '' },
   { label: 'Feel The Moment', page: 'Home', anchor: 'feel-the-moment' },
   { label: 'Onde encontrar', page: 'Home', anchor: 'onde-encontrar' },
@@ -63,6 +63,8 @@ export default function Layout({ children, currentPageName }) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 100);
+    } else {
+      window.scrollTo(0, 0);
     }
   }, [location]);
 

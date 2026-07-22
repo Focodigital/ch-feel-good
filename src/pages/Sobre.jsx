@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import FooterSection from '../components/home/FooterSection';
 import useSiteContent from '../components/home/useSiteContent';
@@ -7,6 +7,16 @@ import { base44 } from '@/api/base44Client';
 
 export default function Sobre() {
   const { get } = useSiteContent();
+
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    const t = setTimeout(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.style.scrollBehavior = '';
+    }, 50);
+    return () => clearTimeout(t);
+  }, []);
 
   const { data: products = [] } = useQuery({
     queryKey: ['products'],

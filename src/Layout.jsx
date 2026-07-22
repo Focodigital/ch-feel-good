@@ -64,7 +64,7 @@ export default function Layout({ children, currentPageName }) {
         }
       }, 100);
     } else {
-      window.scrollTo(0, 0);
+      setTimeout(() => window.scrollTo(0, 0), 0);
     }
   }, [location]);
 

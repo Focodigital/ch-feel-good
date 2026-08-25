@@ -114,14 +114,14 @@ export default function BlogPost() {
         </div>
       </section>
 
-      {/* Featured Image */}
-      {post.featured_image && (
-        <div className="max-w-5xl mx-auto px-6 -mt-10">
+      {/* Featured Image + Content */}
+      <div className="max-w-5xl mx-auto px-6 -mt-10">
+        {post.featured_image && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="rounded-2xl overflow-hidden shadow-2xl"
+            className="md:float-left md:mr-8 md:mb-6 md:w-2/5 rounded-2xl overflow-hidden shadow-2xl"
           >
             <img
               src={post.featured_image}
@@ -129,24 +129,22 @@ export default function BlogPost() {
               className="w-full h-auto object-contain"
             />
           </motion.div>
-        </div>
-      )}
-
-      {/* Content */}
-      <article className="max-w-4xl mx-auto px-6 py-16">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="prose prose-lg max-w-none prose-headings:font-playfair prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
-        >
-          <div
-            className="ql-editor"
-            style={{ padding: 0, fontSize: '1.125rem', lineHeight: '1.75', color: '#374151' }}
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        </motion.div>
-      </article>
+        )}
+        <article className="py-8 md:py-16">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="prose prose-lg max-w-none prose-headings:font-playfair prose-headings:text-[#1B5E3B] prose-p:text-gray-700 prose-a:text-[#0D9488] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#1B5E3B] prose-img:rounded-xl prose-img:shadow-lg"
+          >
+            <div
+              className="ql-editor"
+              style={{ padding: 0, fontSize: '1.125rem', lineHeight: '1.75', color: '#374151' }}
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+          </motion.div>
+        </article>
+      </div>
 
       {/* Related Posts */}
       {otherPosts.length > 0 && (

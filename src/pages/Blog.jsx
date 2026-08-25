@@ -119,7 +119,7 @@ export default function Blog() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.05 }}
               >
-                <Link to={createPageUrl('BlogPost') + `?id=${post.id}`}>
+                <Link to={`/BlogPost/${post.slug || post.id}`}>
                   <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col">
                     <div className="relative h-64 overflow-hidden">
                       <img

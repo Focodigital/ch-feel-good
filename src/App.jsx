@@ -7,6 +7,7 @@ import PageNotFound from './lib/PageNotFound';
 import Sobre from './pages/Sobre';
 import Produtos from './pages/Produtos';
 import ProductDetail from './pages/ProductDetail';
+import BlogPost from './pages/BlogPost';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { useEffect } from 'react';
@@ -90,6 +91,7 @@ const AuthenticatedApp = () => {
       <Route path="/Sobre" element={<LayoutWrapper currentPageName="Sobre"><Sobre /></LayoutWrapper>} />
       <Route path="/Produtos" element={<LayoutWrapper currentPageName="Produtos"><Produtos /></LayoutWrapper>} />
       <Route path="/ProductDetail" element={<LayoutWrapper currentPageName="ProductDetail"><ProductDetail /></LayoutWrapper>} />
+      <Route path="/BlogPost/:slug" element={<LayoutWrapper currentPageName="BlogPost"><BlogPost /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

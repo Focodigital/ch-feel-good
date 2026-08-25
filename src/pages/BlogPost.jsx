@@ -2,7 +2,7 @@ import React from 'react';
 import 'react-quill/dist/quill.snow.css';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { Clock, Calendar, ArrowLeft, Tag } from 'lucide-react';
@@ -11,17 +11,27 @@ import FooterSection from '@/components/home/FooterSection';
 import useSiteContent from '@/components/home/useSiteContent';
 
 export default function BlogPost() {
+  const { slug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get('id');
   const { get } = useSiteContent();
 
   const { data: post, isLoading } = useQuery({
-    queryKey: ['blog-post', postId],
+    queryKey: ['blog-post', slug || postId],
     queryFn: async () => {
-      const posts = await base44.entities.BlogPost.filter({ id: postId });
-      return posts[0];
+      if (slug) {
+        let posts = await base44.entities.BlogPost.filter({ slug });
+        if (posts[0]) return posts[0];
+        posts = await base44.entities.BlogPost.filter({ id: slug });
+        return posts[0];
+      }
+      if (postId) {
+        const posts = await base44.entities.BlogPost.filter({ id: postId });
+        return posts[0];
+      }
+      return null;
     },
-    enabled: !!postId,
+    enabled: !!slug || !!postId,
   });
 
   const { data: relatedPosts = [] } = useQuery({
@@ -116,7 +126,7 @@ export default function BlogPost() {
             <img
               src={post.featured_image}
               alt={post.title}
-              className="w-full h-[400px] md:h-[500px] object-cover"
+              className="w-full h-auto object-contain"
             />
           </motion.div>
         </div>
@@ -148,7 +158,7 @@ export default function BlogPost() {
 
             <div className="grid md:grid-cols-2 gap-8">
               {otherPosts.map((relatedPost) => (
-                <Link key={relatedPost.id} to={createPageUrl('BlogPost') + `?id=${relatedPost.id}`}>
+                <Link key={relatedPost.id} to={`/BlogPost/${relatedPost.slug || relatedPost.id}`}>
                   <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full">
                     <div className="relative h-56 overflow-hidden">
                       <img

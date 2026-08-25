@@ -38,7 +38,7 @@ export default function BlogSection({ posts }) {
               transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <Link
-                to={createPageUrl('BlogPost') + `?id=${post.id}`}
+                to={`/BlogPost/${post.slug || post.id}`}
                 aria-label={`Ler post: ${post.title}${post.reading_time ? `, tempo de leitura: ${post.reading_time} minutos` : ''}`}
               >
                 <div className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col">

@@ -52,7 +52,7 @@ export default function NovidadesSection() {
             return (
               <motion.a
                 key={post.id}
-                href={`/BlogPost?id=${post.id}`}
+                href={`/BlogPost/${post.slug || post.id}`}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}

@@ -72,7 +72,7 @@ export default function FindStoreSection() {
         </div>
 
         {/* Desktop: grid normal */}
-        <div className="hidden md:grid grid-cols-3 lg:grid-cols-6 gap-8 md:gap-6 items-center justify-center mb-12">
+        <div className="hidden md:flex flex-wrap justify-center gap-8 md:gap-10 items-center mb-12">
           {STORE_LOGOS.map((store, i) => (
             <motion.div
               key={store.name}

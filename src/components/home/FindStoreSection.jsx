@@ -3,8 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const STORE_LOGOS = [
   { name: 'Muffato', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/95c8d906d_Muffato-Logo-Vectorsvg-.png', site: 'https://www.muffato.com.br' },
-  { name: 'GPA', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/87d93964b_GPA_logo_2013svg.png', site: 'https://www.gpabr.com' },
-  { name: 'Yamauchi', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/294e2b996_logo-yamauchi-novo.png', site: 'https://www.yamauchi.com.br' },
+  { name: 'Pão de Açúcar', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/09c5e2318_pao-de-acucar-logo-0-1536x1536.png', site: 'https://www.paodeacucar.com' },
   { name: 'St. Marche', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/1c4db0b0c_st-marche.png', site: 'https://www.stmarche.com.br' },
   { name: 'Mambo', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/08fd31a10_mambo.png', site: 'https://www.mambo.com.br' },
   { name: 'Carrefour', logo: 'https://media.base44.com/images/public/69c3ee41235ee37f37e0e32e/d41a8521e_Designsemnome1.png', site: 'https://www.carrefour.com.br' },
